@@ -38,12 +38,10 @@ public class EnemyController : MonoBehaviour
         {
             PlayerHealth playerHealth = collision.gameObject.GetComponent<PlayerHealth>();
             if (playerHealth != null)
-            {
                 playerHealth.TomarDano();
-            }
             
-            // Opcional: O inimigo desaparece após atacar
-            Destroy(gameObject);
+            // TO DO: ELIMINAR ISTO O inimigo desaparece após atacar
+            //Destroy(gameObject);
         }
     }
 }

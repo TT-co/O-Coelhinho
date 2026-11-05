@@ -1,21 +1,105 @@
 using UnityEngine;
+using UnityEngine.UI;
+using System.Collections.Generic;
+using System.Collections; 
 
 public class PlayerHealth : MonoBehaviour
 {
-    public int vidas = 3;
+    [Header("Sistema de Vidas (3 Corações)")]
+    public int maxCoracoes = 3;
+    private int coracoesAtuais;
+    public int maxPeluches = 5;
+    private int peluchesAtuais;
 
+    [Header("UI - Corações")]
+    public List<Image> coracoesUI; //lista com as imagens dos corações no Canvas
+    public List<Image> peluchesUI; //lista com as imagens dos peluches no Canvas
+
+    private float tempoImunidade = 1f;
+
+    //troca de peluche
+    private SpriteRenderer spriteRenderer;
+    private bool aPiscar = false;
+
+    void Start()
+    {
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        coracoesAtuais = maxCoracoes;
+        peluchesAtuais = maxPeluches;
+        AtualizarUI();
+    }
 
     public void TomarDano()
     {
-        vidas--;
-        Debug.Log("Perdeste um coração! Vidas restantes: " + vidas);
+        if (aPiscar) return; // Se estiver imune/a piscar, ignora novo dano
 
-        // atualizar a UI dos corações 
-        
-        if (vidas <= 0)
+        coracoesAtuais--;
+        AtualizarUI();
+        Debug.Log("Perdeste um coração! Corações restantes: " + coracoesAtuais);
+
+        if (coracoesAtuais <= 0)
         {
-            Debug.Log("O peluche esgotou as vidas! Game Over temporário.");
-            // Lógica de perder um peluche da equipa ou reiniciar do checkpoint
+            //perdeu todos os corações, perde um peluche!
+            peluchesAtuais--;
+            AtualizarUI();
+            Debug.Log("Perdeste um peluche! Peluches restantes: " + peluchesAtuais);
+
+            if (peluchesAtuais <= 0)
+            {
+                MorrerTotalmente();
+                return;
+            }
+            else
+            {
+                //repõe os corações para o próximo peluche
+                coracoesAtuais = maxCoracoes;
+                AtualizarUI();
+
+                //inicia o efeito de piscar e imunidade
+                StartCoroutine(EfeitoPiscar());
+            }
         }
+    }
+
+    void AtualizarUI()
+    {
+        //atualiza os corações
+        for (int i = 0; i < coracoesUI.Count; i++)
+        {
+            if (coracoesUI[i] != null)
+                coracoesUI[i].gameObject.SetActive(i < coracoesAtuais);
+        }
+
+        //atualiza os peluches
+        for (int i = 0; i < peluchesUI.Count; i++)
+        {
+            if (peluchesUI[i] != null)
+                peluchesUI[i].gameObject.SetActive(i < peluchesAtuais);
+        }
+    }
+
+    IEnumerator EfeitoPiscar()
+    {
+        aPiscar = true;
+        float tempoDecorrido = 0f;
+        float duracaoPele = 0.2f; //velocidade do piscar
+
+        while (tempoDecorrido < tempoImunidade)
+        {
+            //alterna a visibilidade do sprite para criar o efeito de piscar
+            spriteRenderer.enabled = !spriteRenderer.enabled;
+            yield return new WaitForSeconds(duracaoPele);
+            tempoDecorrido += duracaoPele;
+        }
+
+        //garante que o sprite fica visível no fim
+        spriteRenderer.enabled = true;
+        aPiscar = false;
+    }
+
+    void MorrerTotalmente()
+    {
+        Debug.Log("Game Over! Todos os peluches esgotados.");
+        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
     }
 }

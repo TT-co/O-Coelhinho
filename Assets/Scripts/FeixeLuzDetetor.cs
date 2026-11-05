@@ -40,7 +40,7 @@ public class FeixeLuzDetector : MonoBehaviour
             }
             else
             {
-                jaAtivouAlarme = false; // Reseta o alarme quando a câmara desliga
+                jaAtivouAlarme = false; //resetar alarme quando a câmara desliga
             }
         }
     }
@@ -52,14 +52,8 @@ public class FeixeLuzDetector : MonoBehaviour
             jaAtivouAlarme = true;
             Debug.Log("ALERTA DA CÂMARA! A detetar jogador e a invocar inimigo fora do ecrã!");
             
-            // 1. Tira vida ao jogador
-            PlayerHealth playerHealth = collision.GetComponent<PlayerHealth>();
-            if (playerHealth != null)
-            {
-                playerHealth.TomarDano();
-            }
 
-            // 2. Calcula dinamicamente o limite direito da Main Camera para o spawn
+            // 1. Calcula dinamicamente o limite direito da Main Camera para o spawn
             if (inimigoPrefab != null)
             {
                 Camera cam = Camera.main;
