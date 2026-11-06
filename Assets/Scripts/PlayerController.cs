@@ -6,85 +6,86 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Vector2 screenBounds;
 
-    public float speed = 8f;
-    public float jumpForce = 12f;
-    private bool isGrounded;
+    public float speed = 8f, jumpForce = 12f;
+    private bool isGrounded = true;
 
     //variaveis jogador
-    /*private Vector3 playerPos, scalePlayer;
-    private float playerWidth;*/
+    private Vector3 playerPos, scalePlayer;
+    private float playerWidth;
+
+    //limites camara
+    private Camera cam;
+    private float minX, maxX;
+
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-        //playerWidth = GetComponent<SpriteRenderer>().bounds.size.x/2; 
+        playerWidth = GetComponent<SpriteRenderer>().bounds.size.x/2; 
 
+        cam = Camera.main;
 
-        screenBounds = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, Screen.height, Camera.main.transform.position.z));
-
-        // Congela a rotação para o boneco não tombar ao andar ou bater nas paredes
+        //congelar rotação para o boneco não tombar ao andar ou bater nas paredes
         rb.freezeRotation = true;
     }
 
     void Update()
-    {
-        //playerPos = transform.position;
-        //scalePlayer = transform.localScale;
-        
+    { 
         //saltos
-        if ((Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow)))
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
         {
             Debug.Log("A tentar saltar!");
-            rb.linearVelocity = new Vector2(25f, rb.linearVelocity.x);
+            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
         }
-            
-        /*float movV = Input.GetAxis("Vertical");
-        rb.linearVelocity = new Vector2(movV * jumpForce, rb.linearVelocity.x);*/
-            
+   
     }
 
     void FixedUpdate() 
     {
+        //se o jogador tentar andar para fora do ecrã atual, impedimos o movimento de avançar naquela direção
+        if (playerPos.x <= minX && Input.GetAxis("Horizontal") < 0) return;
+        if (playerPos.x >= maxX && Input.GetAxis("Horizontal") > 0) return;
+
         //movimento horizontal limpo e fluido
-        float moveInput = Input.GetAxisRaw("Horizontal");
+        float moveInput = Input.GetAxis("Horizontal");
         rb.linearVelocity = new Vector2(moveInput * speed, rb.linearVelocity.y);
-
-        /*float moveInput = Input.GetAxis("Horizontal");
-        float movV = Input.GetAxis("Vertical");
-        
-        if(moveInput > 0 || moveInput < 0) 
-            playerPos += new Vector3(moveInput * speed * Time.deltaTime, 0.0f, 0.0f);
-
-        if(movV > 0 || movV < 0) 
-            playerPos += new Vector3(0.0f, movV * speed * Time.deltaTime, 0.0f);*/
 
         //vira o boneco para a esquerda ou direita
         if (moveInput > 0) spriteRenderer.flipX = false;
         else if (moveInput < 0) spriteRenderer.flipX = true;
-
-        /*transform.localScale = scalePlayer;
-        transform.position = playerPos;*/
     }
 
-    /*void LateUpdate()
+    void LateUpdate()
     {
-        //manter a posição do jogador restrita dentro dos limites da camara
+        if (cam == null) 
+            return;
+
+        //converte as bordas esquerda e direita da câmara (Viewport 0 e 1) para coordenadas do mundo
+        minX = cam.ViewportToWorldPoint(new Vector3(0, 0, cam.nearClipPlane)).x + playerWidth;
+        maxX = cam.ViewportToWorldPoint(new Vector3(1, 0, cam.nearClipPlane)).x - playerWidth;
+
         playerPos = transform.position;
-        playerPos.x = Mathf.Clamp(playerPos.x, -screenBounds.x + playerWidth, screenBounds.x - playerWidth);
-        //Debug.Log("Player Clamp (" + playerPos.x + ")");
 
+        //prende o jogador estritamente dentro da vista atual da câmara
+        playerPos.x = Mathf.Clamp(playerPos.x, minX, maxX);
         transform.position = playerPos;
-    }*/
-
-    // Isto deteta automaticamente se estás a tocar no chão (sem precisar de configurar nada no Inspector!)
-    /*private void OnCollisionStay2D(Collision2D collision)
-    {
-        isGrounded = true;
     }
 
-    private void OnCollisionExit2D(Collision2D collision)
+    //isto deteta automaticamente se está a tocar no chão
+    void OnCollisionEnter2D(Collision2D collision)
     {
-        isGrounded = false;
-    }*/
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            isGrounded = true;
+        }
+    }
+
+    void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground"))
+        {
+            isGrounded = false;
+        }
+    }
 }

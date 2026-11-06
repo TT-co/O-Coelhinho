@@ -2,46 +2,107 @@ using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {
-    public float speed = 3f;
-    private Transform player;
+    public enum EstadoInimigo { Patrulha, Perseguicao, Ataque }
+    public EstadoInimigo estadoAtual;
+
+    [Header("Movimento & Patrulha")]
+    public float velPatrulha = 2f;
+    public float velPerseguicao = 4f;
+    private Transform[] pontosPatrulha; 
+    private int idxAtualPonto = 0;
+
+    [Header("Deteção & Combate")]
+    private Transform jogador; 
+    public float raioDeteccao = 6f; 
+    public float raioAtaque = 3f;    
+    private EnemyAttack ataque; 
+
+    private SpriteRenderer sr;
 
     void Start()
     {
-        // Encontra automaticamente o jogador na cena através da tag "Player"
+        sr = GetComponent<SpriteRenderer>();
+        ataque = GetComponent<EnemyAttack>();
+
         GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-        if (playerObj != null)
+        if (playerObj != null) 
+            jogador = playerObj.transform;
+
+        Debug.Log(estadoAtual);
+
+        if (estadoAtual != EstadoInimigo.Perseguicao)
         {
-            player = playerObj.transform;
+            ConfigurarPatrulhaFixa();
+            estadoAtual = EstadoInimigo.Patrulha;
         }
+    }
+
+    void ConfigurarPatrulhaFixa()
+    {
+        GameObject pontoA = new GameObject(gameObject.name + "_PontoA");
+        GameObject pontoB = new GameObject(gameObject.name + "_PontoB");
+
+        pontoA.transform.position = transform.position + Vector3.left * 3f;
+        pontoB.transform.position = transform.position + Vector3.right * 3f;
+
+        pontosPatrulha = new Transform[] { pontoA.transform, pontoB.transform };
     }
 
     void Update()
     {
-        if (player != null)
-        {
-            // Move o inimigo horizontalmente na direção do jogador
-            Vector3 direction = (player.position - transform.position).normalized;
-            transform.position += new Vector3(direction.x, 0, 0) * speed * Time.deltaTime;
+        if (jogador == null) return;
 
-            // Opcional: Virar o sprite para a direção em que anda (se tiveres escala X)
-            if (direction.x > 0)
-                transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
-            else if (direction.x < 0)
-                transform.localScale = new Vector3(-Mathf.Abs(transform.localScale.x), transform.localScale.y, transform.localScale.z);
+        float distanciaAoJogador = Vector2.Distance(transform.position, jogador.position);
+
+        switch (estadoAtual)
+        {
+            case EstadoInimigo.Patrulha:
+                Patrulhar();
+                if (distanciaAoJogador <= raioDeteccao)
+                    estadoAtual = EstadoInimigo.Perseguicao;
+
+                break;
+
+            case EstadoInimigo.Perseguicao:
+                Perseguir(); 
+                
+                if (distanciaAoJogador <= raioAtaque)
+                    estadoAtual = EstadoInimigo.Ataque;
+                else if (distanciaAoJogador > raioDeteccao * 1.5f)
+                    estadoAtual = EstadoInimigo.Patrulha;
+
+                break;
+
+            case EstadoInimigo.Ataque:
+                Perseguir();
+                sr.flipX = jogador.position.x > transform.position.x? false : true;
+
+                if (distanciaAoJogador > raioAtaque)
+                    estadoAtual = EstadoInimigo.Perseguicao;
+
+                break;
         }
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    void Patrulhar()
     {
-        // Se tocar no jogador, causa dano e destrói o inimigo (ou empurra)
-        if (collision.gameObject.CompareTag("Player"))
-        {
-            PlayerHealth playerHealth = collision.gameObject.GetComponent<PlayerHealth>();
-            if (playerHealth != null)
-                playerHealth.TomarDano();
-            
-            // TO DO: ELIMINAR ISTO O inimigo desaparece após atacar
-            //Destroy(gameObject);
-        }
+        if (pontosPatrulha == null || pontosPatrulha.Length == 0) 
+            return;
+
+        Transform pontoDestino = pontosPatrulha[idxAtualPonto];
+        transform.position = Vector2.MoveTowards(transform.position, pontoDestino.position, velPatrulha * Time.deltaTime);
+
+        sr.flipX = (pontoDestino.position.x < transform.position.x);
+
+        if (Vector2.Distance(transform.position, pontoDestino.position) < 0.2f)
+            idxAtualPonto = (idxAtualPonto + 1) % pontosPatrulha.Length;
+    }
+
+    void Perseguir()
+    {
+        Vector2 destino = new Vector2(jogador.position.x, transform.position.y);
+        transform.position = Vector2.MoveTowards(transform.position, destino, velPerseguicao * Time.deltaTime);
+
+        sr.flipX = (jogador.position.x < transform.position.x);
     }
 }

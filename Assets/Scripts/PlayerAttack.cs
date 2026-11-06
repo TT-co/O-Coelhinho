@@ -34,20 +34,19 @@ public class PlayerAttack : MonoBehaviour
         //detetar perigo na área
         Collider2D[] alvos = Physics2D.OverlapCircleAll(pontoAtaque.position, raioAtaque, camadaInimigo);
 
-        foreach (Collider2D inimigo in alvos)
+        foreach (Collider2D alvo in alvos)
         {
-            //se a tesoura acertar numa agulha do inimigo, destrói a agulha (defesa bem-sucedida!)
-            EnemyProjectile agulha = inimigo.GetComponent<EnemyProjectile>();
-            if (agulha != null)
+            //se a tesoura acertar numa agulha do inimigo, destrói a agulha NÃO FUNCIONA CORRIGIR
+            if (alvo.CompareTag("Agulha"))
             {
                 Debug.Log("PAH na agulha!!!");
-                Destroy(agulha.gameObject);
+                Destroy(alvo.gameObject);
                 continue;
             }
 
             //se for o inimigo em si
             Debug.Log("Acertaste no inimigo");
-            Destroy(inimigo.gameObject);
+            Destroy(alvo.gameObject);
         }
     }
 
