@@ -53,8 +53,8 @@ public class EnemyAttack : MonoBehaviour
             GameObject novaAgulha = Instantiate(prefabAgulha, pontoAtaque.position, rotacaoDisparo);
 
             Collider2D colisorAgulha = novaAgulha.GetComponent<Collider2D>();
-            if (colisorAgulha != null && colisorProprio != null)
-                Physics2D.IgnoreCollision(colisorAgulha, colisorProprio);
+            /*if (colisorAgulha != null && colisorProprio != null)
+                Physics2D.IgnoreCollision(colisorAgulha);*/
             
 
             Rigidbody2D rbAgulha = novaAgulha.GetComponent<Rigidbody2D>();

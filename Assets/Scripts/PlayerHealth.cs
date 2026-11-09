@@ -41,7 +41,6 @@ public class PlayerHealth : MonoBehaviour
         {
             //perdeu todos os corações, perde um peluche!
             peluchesAtuais--;
-            AtualizarUI();
             Debug.Log("Perdeste um peluche! Peluches restantes: " + peluchesAtuais);
 
             if (peluchesAtuais <= 0)
@@ -75,6 +74,9 @@ public class PlayerHealth : MonoBehaviour
         {
             if (peluchesUI[i] != null)
                 peluchesUI[i].gameObject.SetActive(i < peluchesAtuais);
+
+            if (CharacterSelector.Instance != null)
+                CharacterSelector.Instance.MudarParaProximoPeluche(peluchesAtuais);
         }
     }
 
@@ -95,11 +97,18 @@ public class PlayerHealth : MonoBehaviour
         //garante que o sprite fica visível no fim
         spriteRenderer.enabled = true;
         aPiscar = false;
-    }
+    } 
 
     void MorrerTotalmente()
     {
         Debug.Log("Game Over! Todos os peluches esgotados.");
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+
+         //ativa o painel de Game Over, pausando o jogo
+        /*if (painelGameOver != null) 
+        {
+            painelGameOver.SetActive(true);
+            Time.timeScale = 0f;
+        }*/
     }
 }
