@@ -1,10 +1,19 @@
 fileFormatVersion: 2
-guid: b6ca227a9917b8442b0e2212ae7c3079
+guid: 9104a239a9d5ffa4784a4e38a0be1ece
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4058550494250037259
-    second: Gamba_0
+      213: -457429295724147589
+    second: pz_memoria_vitorias_0
+  - first:
+      213: -2403877834101204301
+    second: pz_memoria_vitorias_1
+  - first:
+      213: -4284999890390070935
+    second: pz_memoria_vitorias_2
+  - first:
+      213: -2111297087632634376
+    second: pz_memoria_vitorias_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +46,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -113,13 +122,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Gamba_0
+      name: pz_memoria_vitorias_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1088
-        height: 1445
+        x: 46
+        y: 9
+        width: 36
+        height: 110
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +137,74 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b0072c0eb2ed25830800000000000000
-      internalID: 4058550494250037259
+      spriteID: b7c4186aa72e6a9f0800000000000000
+      internalID: -457429295724147589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pz_memoria_vitorias_1
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 9
+        width: 36
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ba56fe98d5b3aed0800000000000000
+      internalID: -2403877834101204301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pz_memoria_vitorias_2
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 9
+        width: 36
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96946b67d4f9884c0800000000000000
+      internalID: -4284999890390070935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pz_memoria_vitorias_3
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 9
+        width: 36
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fd07542c7a23b2e0800000000000000
+      internalID: -2111297087632634376
       vertices: []
       indices: 
       edges: []
@@ -148,7 +223,10 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Gamba_0: 4058550494250037259
+      pz_memoria_vitorias_0: -457429295724147589
+      pz_memoria_vitorias_1: -2403877834101204301
+      pz_memoria_vitorias_2: -4284999890390070935
+      pz_memoria_vitorias_3: -2111297087632634376
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -42,10 +42,12 @@ public class CharacterSelector : MonoBehaviour
 
 
     //preenche os quadrados 1 a 4 de forma aleatória com os restantes peluches
-    void AtualizarSlots()
+    /*void AtualizarSlots()
     {
         if (peluches.Length == 0) 
             return;
+
+        Sprite[] ordemPeluches = new Sprite[peluches.Length];
 
         //atualiza imediatamente o quadrado 5 (o último slot) com o peluche que o jogador acabou de escolher
         slotsPeluches[4].gameObject.SetActive(true);
@@ -65,12 +67,51 @@ public class CharacterSelector : MonoBehaviour
                 slotsPeluches[i].gameObject.SetActive(true);
             }
         }
+
+        peluches = ordemPeluches;
+    }*/
+
+    // Preenche os quadrados e opcionalmente reordena a lista principal de peluches
+    void AtualizarSlots()
+    {
+        if (peluches.Length == 0) 
+            return;
+
+        Sprite[] ordemPeluches = new Sprite[peluches.Length];
+        
+        int idx = pelucheEscolhido;
+        
+        //calculamos qual é o sprite que deve ir para o primeiro slot (i = 0)
+        for (int i = 3; i >= 0; i--)
+        {
+            idx--;
+            if (idx < 0) 
+                idx = peluches.Length - 1;
+        }
+
+        for (int i = 0; i < peluches.Length; i++)
+        {
+            ordemPeluches[i] = peluches[idx];
+
+            //atualizamos logo o UI do slot correspondente
+            if (i < slotsPeluches.Length)
+            {
+                slotsPeluches[i].sprite = ordemPeluches[i];
+                slotsPeluches[i].gameObject.SetActive(true);
+            }
+
+            //avança para o próximo peluche na lista circular
+            idx = (idx + 1) % peluches.Length;
+        }
+
+        peluches = ordemPeluches;
+        pelucheEscolhido = peluches.Length - 1; 
     }
 
     public void MudarParaProximoPeluche(int idPeluchesRestantes)
     {
-        // Exemplo: se peluchesRestantes for 4, mudas para o índice correspondente
-        // Podes ajustar a lógica do índice conforme a ordem que tens na tua lista/array de sprites
+        Debug.Log(idPeluchesRestantes);
+        //Exemplo: se peluchesRestantes for 4, muda para o índice correspondente
         if (jogadorSpriteRenderer != null && idPeluchesRestantes >= 0 && idPeluchesRestantes < peluches.Length)
             jogadorSpriteRenderer.sprite = peluches[idPeluchesRestantes];
         

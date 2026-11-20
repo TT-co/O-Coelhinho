@@ -36,5 +36,12 @@ public class InteracaoPuzzle : MonoBehaviour
         if (collision.CompareTag("Player")) jogadorNaArea = false;
     }
 
-    protected virtual void AbrirInterfacePuzzle() {}
+    protected virtual void AbrirInterfacePuzzle()
+    {
+        /*//pausa o tempo do jogo (congela inimigos, movimento do jogador e físicas baseadas em tempo)
+        Time.timeScale = 0f;
+        
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;*/
+    }
 }

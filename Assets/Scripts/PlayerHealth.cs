@@ -23,6 +23,12 @@ public class PlayerHealth : MonoBehaviour
 
     void Start()
     {
+        // Garante que se o jogador morrer antes do primeiro checkpoint, renasce no início do nível
+        if (CheckpointManager.checkpoint != null)
+        {
+            CheckpointManager.checkpoint.DefinirPontoInicial(transform.position);
+        }
+
         spriteRenderer = GetComponent<SpriteRenderer>();
         coracoesAtuais = maxCoracoes;
         peluchesAtuais = maxPeluches;
@@ -102,7 +108,12 @@ public class PlayerHealth : MonoBehaviour
     void MorrerTotalmente()
     {
         Debug.Log("Game Over! Todos os peluches esgotados.");
-        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+        if (CheckpointManager.checkpoint != null)
+        {
+            CheckpointManager.checkpoint.RespawnJogador(this.gameObject);
+        }
+        else 
+            UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
 
          //ativa o painel de Game Over, pausando o jogo
         /*if (painelGameOver != null) 
