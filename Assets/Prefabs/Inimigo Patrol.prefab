@@ -43,8 +43,8 @@ GameObject:
   - component: {fileID: 6120360730322936733}
   - component: {fileID: 8685030815290892618}
   - component: {fileID: 5432867645442655340}
-  - component: {fileID: 433362252827476253}
-  - component: {fileID: 3016836775508875337}
+  - component: {fileID: 3065983893601482772}
+  - component: {fileID: 7856556617035634104}
   m_Layer: 9
   m_Name: Inimigo Patrol
   m_TagString: Untagged
@@ -191,7 +191,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &433362252827476253
+--- !u!114 &3065983893601482772
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -200,13 +200,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 7351971251344077763}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9d9675e25a82294a88a49945ce85d22, type: 3}
+  m_Script: {fileID: 11500000, guid: 9b2abfcf873c1f44598e10175121653e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
   prefabAgulha: {fileID: 1303153269846911317, guid: 372693f2ebbab944cb66f24ccd527a96, type: 3}
   pontoAtaque: {fileID: 5425677747761577721}
   tempoEntreDisparos: 2
---- !u!114 &3016836775508875337
+  velocidadeProjetil: 10
+--- !u!114 &7856556617035634104
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -215,11 +216,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 7351971251344077763}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc48a591d20843a488bd6786df5d68ac, type: 3}
+  m_Script: {fileID: 11500000, guid: f07c3176961665f44930beb3a4a2c704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPatrol
-  velocidade: 6
-  estadoAtual: 0
-  distanciaPatrulha: 3
+  velocidade: 3
+  vidaMaxima: 1
+  respawnCheckpoint: 1
+  distanciaPatrulha: 6
+  margemChegada: 0.2
   raioDeteccao: 6
-  raioAtaque: 3
+  raioAtaque: 6

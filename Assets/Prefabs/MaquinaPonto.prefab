@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4378412702063345691}
   - component: {fileID: 5323395069582838496}
-  - component: {fileID: 6670456608458875104}
   - component: {fileID: 6237398041717144131}
+  - component: {fileID: 7500405225615774756}
   m_Layer: 0
   m_Name: MaquinaPonto
   m_TagString: Untagged
@@ -93,18 +93,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &6670456608458875104
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 547895725847357793}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3c73fe8c5272d64fbd0ce0de8e8db53, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MaquinaPonto
 --- !u!61 &6237398041717144131
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -151,3 +139,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &7500405225615774756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 547895725847357793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a401fc38603dc564baed6cbc7f586def, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MaquinaPonto
+  somBaterPonto: {fileID: 0}

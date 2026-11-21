@@ -2,35 +2,32 @@ using UnityEngine;
 
 public class PuzzleFrequencia : InteracaoPuzzle
 {
-    public GameObject painelUI;
-    private float frequenciaAtual = 0f;
-    private float frequenciaAlvo = 50f;
+    [Header("Frequência")]
+    public float frequenciaAlvo = 50f;
+    public float tolerancia = 5f;
+    public float velocidade = 20f;
+    public float minimo = 0f;
+    public float maximo = 100f;
 
-    protected override void AbrirInterfacePuzzle()
+    private float frequenciaAtual;
+
+    protected override void AoAbrir()
     {
-        if (painelUI != null) 
-            painelUI.SetActive(true);
+        frequenciaAtual = minimo;
     }
 
-    void Update()
+    //chamado pela classe base enquanto o painel está aberto (sem Update próprio!)
+    protected override void AtualizarPuzzle()
     {
-        if (painelUI != null && painelUI.activeSelf)
-        {
-            //exemplo de controlo por input
-            if (Input.GetKey(KeyCode.LeftArrow)) 
-                frequenciaAtual -= Time.deltaTime * 20f;
+        float direcao = 0f;
+        if (Input.GetKey(KeyCode.LeftArrow)) direcao -= 1f;
+        if (Input.GetKey(KeyCode.RightArrow)) direcao += 1f;
 
-            if (Input.GetKey(KeyCode.RightArrow)) 
-                frequenciaAtual += Time.deltaTime * 20f;
+        //unscaledDeltaTime porque o jogo está em pausa (timeScale = 0) durante o puzzle
+        frequenciaAtual = Mathf.Clamp(frequenciaAtual + direcao * velocidade * Time.unscaledDeltaTime, minimo, maximo);
 
-            if (Input.GetKeyDown(KeyCode.Return)) //Enter para confirmar
-            {
-                if (Mathf.Abs(frequenciaAtual - frequenciaAlvo) < 5f)
-                {
-                    painelUI.SetActive(false);
-                    ConcluirPuzzle();
-                }
-            }
-        }
+        //Enter para confirmar
+        if (Input.GetKeyDown(KeyCode.Return) && Mathf.Abs(frequenciaAtual - frequenciaAlvo) < tolerancia)
+            ConcluirPuzzle();
     }
 }

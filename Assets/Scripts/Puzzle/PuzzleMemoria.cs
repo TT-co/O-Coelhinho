@@ -5,125 +5,135 @@ using UnityEngine.UI;
 
 public class PuzzleMemoria : InteracaoPuzzle
 {
-    [Header("UI do Minijogo")]
-    public GameObject painelUI; 
+    [Header("Minijogo")]
     private Button[] botoesCores;
+    public int passosPorSequencia = 4;
+    public int sequenciasNecessarias = 3;
 
-    private List<int> sequenciaCorreta = new List<int>();
-    private List<int> sequenciaJogador = new List<int>();
+    private Color[] coresOriginais;
+    private readonly List<int> sequenciaCorreta = new List<int>();
+    private readonly List<int> sequenciaJogador = new List<int>();
     private bool aMostrarSequencia = false;
     private int idxVitorias = 0;
 
-    protected override void AbrirInterfacePuzzle()
+    protected override void AoAbrir()
     {
-        if (painelUI != null)
+        if (painelUI == null) 
+            return;
+
+        botoesCores = painelUI.GetComponentsInChildren<Button>(true);
+
+        //guarda as cores originais uma só vez, para as conseguir repor sempre
+        if (coresOriginais == null || coresOriginais.Length != botoesCores.Length)
         {
-            painelUI.SetActive(true);
-            botoesCores = painelUI.GetComponentsInChildren<Button>(true);
-            IniciarNovoJogo();
+            coresOriginais = new Color[botoesCores.Length];
+            for (int i = 0; i < botoesCores.Length; i++)
+                coresOriginais[i] = botoesCores[i].image.color;
+        }
+
+        GerarSequencia();
+        StartCoroutine(MostrarSequencia());
+    }
+
+    protected override void AoFechar()
+    {
+        //se o jogador desistir a meio, pára tudo e repõe o estado visual
+        StopAllCoroutines();
+        aMostrarSequencia = false;
+        RestaurarCores();
+    }
+
+    void GerarSequencia()
+    {
+        sequenciaCorreta.Clear();
+
+        for (int i = 0; i < passosPorSequencia; i++)
+            sequenciaCorreta.Add(Random.Range(0, botoesCores.Length));
+    }
+
+    public void TentarJogarBotao(int indexBotao)
+    {
+        if (aMostrarSequencia) 
+            return;
+
+        int posicao = sequenciaJogador.Count;
+        sequenciaJogador.Add(indexBotao);
+
+        if (indexBotao != sequenciaCorreta[posicao])
+        {
+            StartCoroutine(FeedbackErro());
+            return;
+        }
+
+        //ainda faltam passos nesta sequência
+        if (sequenciaJogador.Count < sequenciaCorreta.Count) 
+            return;
+
+        idxVitorias++;
+
+        if (idxVitorias >= sequenciasNecessarias)
+            StartCoroutine(FinalizarComSucesso());
+        else
+        {
+            GerarSequencia();
+            StartCoroutine(MostrarSequencia());
         }
     }
 
-    void IniciarNovoJogo()
+    IEnumerator MostrarSequencia()
     {
-        Debug.Log("A iniciar...");
-        sequenciaCorreta.Clear();
+        aMostrarSequencia = true;
         sequenciaJogador.Clear();
 
-        //gera uma sequência aleatória de 4 passos usando os botões disponíveis
-        for (int i = 0; i < 4; i++)
-        {
-            int randomIndex = Random.Range(0, botoesCores.Length);
-            sequenciaCorreta.Add(randomIndex);
-        }
-
-        //começa a mostrar a sequência ao jogador
-        StartCoroutine(MostrarSequenciaRoutine());
-    }
-
-    IEnumerator MostrarSequenciaRoutine()
-    {
-        Debug.Log("a mostrar...");
-
-        aMostrarSequencia = true;
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSecondsRealtime(0.5f);
 
         foreach (int index in sequenciaCorreta)
         {
-            //acende o botão correspondente (ex: muda a cor temporariamente)
-            Button btn = botoesCores[index];
-            Color corOriginal = btn.image.color;
-            btn.image.color = Color.white;
+            botoesCores[index].image.color = Color.white;
+            yield return new WaitForSecondsRealtime(0.6f);
 
-            yield return new WaitForSeconds(0.6f);
-            btn.image.color = corOriginal;
-
-            yield return new WaitForSeconds(0.3f);
+            botoesCores[index].image.color = coresOriginais[index];
+            yield return new WaitForSecondsRealtime(0.3f);
         }
 
         aMostrarSequencia = false;
     }
 
-    public void TentarJogarBotao(int indexBotao)
-    {
-        if (aMostrarSequencia) return;
-
-        sequenciaJogador.Add(indexBotao);
-
-        //verifica se o jogador se enganou na tecla atual
-        int indiceAtual = sequenciaJogador.Count - 1;
-        if (sequenciaJogador[indiceAtual] != sequenciaCorreta[indiceAtual])
-        {
-            Debug.Log("Errado! A reiniciar sequência...");
-            idxVitorias = 0;
-            sequenciaJogador.Clear();
-            StartCoroutine(FeedbackErro());
-            return;
-        }
-
-        //se chegou ao fim da sequência e acertou tudo
-        if (sequenciaJogador.Count == sequenciaCorreta.Count)
-        {
-            Debug.Log("Sequência correta!");
-            idxVitorias++;
-
-            IniciarNovoJogo();
-            
-            if(idxVitorias == 3)
-                StartCoroutine(FinalizarComSucesso());
-        }
-    }
-
     IEnumerator FeedbackErro()
     {
-        Color[] coresOriginais = new Color[botoesCores.Length];
-        for (int i = 0; i < botoesCores.Length; i++)
-            coresOriginais[i] = botoesCores[i].image.color;
-        
-        bool vermelho = false;
+        idxVitorias = 0;
+
         for (int i = 0; i < 6; i++)
         {
-            vermelho = !vermelho;
+            Color cor = (i % 2 == 0) ? Color.red : Color.white;
+
             foreach (var btn in botoesCores)
-                if (btn && btn.image) btn.image.color = vermelho ? Color.red : Color.white;
+                if (btn != null && btn.image != null) btn.image.color = cor;
 
             yield return new WaitForSecondsRealtime(0.07f);
         }
 
-        for (int i = 0; i < botoesCores.Length; i++)
-            botoesCores[i].image.color = coresOriginais[i];
-  
-        StartCoroutine(MostrarSequenciaRoutine());
+        RestaurarCores();
+
+        //volta a mostrar a mesma sequência, mas a contagem de sequências certas recomeça do zero
+        yield return MostrarSequencia();
     }
 
     IEnumerator FinalizarComSucesso()
     {
-        Debug.Log("SUCESSO!!");
-        yield return new WaitForSeconds(0.5f);
+        //aMostrarSequencia = true;
+        yield return new WaitForSecondsRealtime(0.5f);
 
-        if (painelUI != null) 
-            painelUI.SetActive(false);
-            
-        ConcluirPuzzle(); //liberta a chave ou abre a porta configurada no UnityEvent!
+        ConcluirPuzzle(); //fecha o painel, liberta o jogador e dispara o UnityEvent
+    }
+
+    void RestaurarCores()
+    {
+        if (botoesCores == null || coresOriginais == null) 
+            return;
+
+        for (int i = 0; i < botoesCores.Length && i < coresOriginais.Length; i++)
+            if (botoesCores[i] != null && botoesCores[i].image != null)
+                botoesCores[i].image.color = coresOriginais[i];
     }
 }

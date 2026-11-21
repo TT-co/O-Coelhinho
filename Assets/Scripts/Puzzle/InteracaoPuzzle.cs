@@ -1,47 +1,86 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class InteracaoPuzzle : MonoBehaviour
+/*
+Base dos puzzles com painel de UI. É um IInteragivel: o PlayerInteractor chama Interagir() ao carregar em E.
+*/
+public abstract class InteracaoPuzzle : MonoBehaviour, IInteragivel
 {
     [Header("Configuração")]
-    public string mensagemInteracao = "Pressiona 'E' para interagir";
-    public UnityEvent aoResolverPuzzle; //TO DO: decidir o que acontece quando o puzzle é concluído (abrir porta, soltar chave, etc.)
-    
-    private bool puzzleResolvido = false;
-    private bool jogadorNaArea = false;
+    public GameObject painelUI;
+    public KeyCode teclaSair = KeyCode.Escape;
+
+    public UnityEvent aoResolverPuzzle;
+
+    private bool puzzleResolvido;
+    private bool interfaceAberta;
+
+    protected bool InterfaceAberta => interfaceAberta;
+
+    public void Interagir(GameObject interagidor)
+    {
+        AbrirInterfacePuzzle();
+    }
 
     void Update()
     {
-        if (jogadorNaArea && !puzzleResolvido && Input.GetKeyDown(KeyCode.E))
-            AbrirInterfacePuzzle();
+        if (!interfaceAberta) return;
+
+        if (Input.GetKeyDown(teclaSair))
+            FecharInterfacePuzzle();
+        else
+            AtualizarPuzzle();
     }
 
+    //public para poderem ser ligados a botões da UI (ex.: botão "Sair")
+    public void AbrirInterfacePuzzle()
+    {
+        if (interfaceAberta || puzzleResolvido) 
+            return;
+
+        interfaceAberta = true;
+        EstadoJogo.Bloquear();
+
+        if (painelUI != null)
+            painelUI.SetActive(true);
+
+        AoAbrir();
+    }
+
+    public void FecharInterfacePuzzle()
+    {
+        if (!interfaceAberta) 
+            return;
+
+        interfaceAberta = false;
+        AoFechar();
+
+        if (painelUI != null)
+            painelUI.SetActive(false);
+
+        EstadoJogo.Libertar();
+    }
 
     public void ConcluirPuzzle()
     {
-        if (puzzleResolvido) return;
-        
+        if (puzzleResolvido) 
+            return;
+
         puzzleResolvido = true;
-        //aoResolverPuzzle?.Invoke(); //dispara o evento configurado no Inspetor
+        FecharInterfacePuzzle();
+
         Debug.Log("Puzzle resolvido com sucesso!");
+        aoResolverPuzzle?.Invoke();
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Player")) jogadorNaArea = true;
-    }
+    protected virtual void AoAbrir() { }
+    protected virtual void AtualizarPuzzle() { }
+    protected virtual void AoFechar() { }
 
-    private void OnTriggerExit2D(Collider2D collision)
+    void OnDestroy()
     {
-        if (collision.CompareTag("Player")) jogadorNaArea = false;
-    }
-
-    protected virtual void AbrirInterfacePuzzle()
-    {
-        /*//pausa o tempo do jogo (congela inimigos, movimento do jogador e físicas baseadas em tempo)
-        Time.timeScale = 0f;
-        
-        Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.None;*/
+        //se o objeto for destruído com o painel aberto, não deixar o jogo preso em pausa
+        if (interfaceAberta)
+            EstadoJogo.Libertar();
     }
 }

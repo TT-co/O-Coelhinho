@@ -11,8 +11,8 @@ GameObject:
   - component: {fileID: 3941600372944988279}
   - component: {fileID: 7247272281690644984}
   - component: {fileID: -800774027885718811}
-  - component: {fileID: -8409380459421482703}
   - component: {fileID: -3904530748841827831}
+  - component: {fileID: 2151511961181586147}
   m_Layer: 10
   m_Name: Agulha
   m_TagString: Agulha
@@ -121,23 +121,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
---- !u!114 &-8409380459421482703
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1303153269846911317}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9af0c84eb18941746827777edc5e5034, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
-  velocidade: 10
-  raioDeteccao: 0.5
-  camadaJogador:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!61 &-3904530748841827831
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -184,3 +167,23 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &2151511961181586147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303153269846911317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d89ca2311ef5414cb30c581f017e584, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
+  dano: 1
+  tempoDeVida: 3
+  camadaJogador:
+    serializedVersion: 2
+    m_Bits: 512
+  camadaObstaculos:
+    serializedVersion: 2
+    m_Bits: 256
