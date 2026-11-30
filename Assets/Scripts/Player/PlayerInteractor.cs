@@ -7,8 +7,18 @@ Trata do "carregar E" para tudo o que seja IInteragivel (portas, puzzles...).
 [RequireComponent(typeof(PlayerInputReader))]
 public class PlayerInteractor : MonoBehaviour
 {
-    private readonly List<IInteragivel> objetos = new List<IInteragivel>();
+    [SerializeField] private float margemPrompt = 0.4f;
+
+    private struct Entrada
+    {
+        public IInteragivel alvo;
+        public Collider2D colisor;
+    }
+
+    private readonly List<Entrada> objetos = new List<Entrada>();
     private PlayerInputReader input;
+
+
 
     void Awake()
     {
@@ -17,43 +27,65 @@ public class PlayerInteractor : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D outro)
     {
-        if (outro.TryGetComponent(out IInteragivel interagivel) && !objetos.Contains(interagivel))
-            objetos.Add(interagivel);
+        if (!outro.TryGetComponent(out IInteragivel interagivel)) 
+            return;
+
+        for (int i = 0; i < objetos.Count; i++)
+            if (objetos[i].alvo == interagivel) return;
+
+        objetos.Add(new Entrada { alvo = interagivel, colisor = outro });
     }
 
     void OnTriggerExit2D(Collider2D outro)
     {
-        if (outro.TryGetComponent(out IInteragivel interagivel))
-            objetos.Remove(interagivel);
+        if (!outro.TryGetComponent(out IInteragivel interagivel)) 
+            return;
+
+        for (int i = objetos.Count - 1; i >= 0; i--)
+            if (objetos[i].alvo == interagivel)
+                objetos.RemoveAt(i);
     }
 
     void Update()
     {
-        if (!input.InteragirPressionado) 
+        //com um puzzle aberto ou numa transição não há prompt nem interação
+        if (EstadoJogo.InputBloqueado) 
             return;
 
-        IInteragivel maisPerto = null;
+        int melhor = -1;
         float melhorDistancia = float.MaxValue;
 
         for (int i = objetos.Count - 1; i >= 0; i--)
         {
+            Component componente = objetos[i].alvo as Component;
+
             //objetos destruídos (ex.: porta aberta) saem da lista
-            Component c = objetos[i] as Component;
-            if (c == null)
+            if (componente == null || objetos[i].colisor == null)
             {
                 objetos.RemoveAt(i);
                 continue;
             }
 
-            float d = ((Vector2)c.transform.position - (Vector2)transform.position).sqrMagnitude;
+            if (!objetos[i].alvo.PodeInteragir) continue;
+
+            float d = ((Vector2)componente.transform.position - (Vector2)transform.position).sqrMagnitude;
+
             if (d < melhorDistancia)
             {
                 melhorDistancia = d;
-                maisPerto = objetos[i];
+                melhor = i;
             }
         }
 
-        if (maisPerto != null)
-            maisPerto.Interagir(gameObject);
+        if (melhor < 0) 
+            return;
+
+        Entrada escolhida = objetos[melhor];
+
+        Bounds limites = escolhida.colisor.bounds;
+        InteracaoUI.Instance.MostrarPrompt(new Vector3(limites.center.x, limites.max.y + margemPrompt, 0f));
+
+        if (input.InteragirPressionado)
+            escolhida.alvo.Interagir(gameObject);
     }
 }

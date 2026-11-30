@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class MaquinaPonto : MonoBehaviour
 {
-    private static readonly Color corInativa = new Color(0.506f, 0.384f, 0.443f); // #816271 (Nyx8)
-    private static readonly Color corAtiva = new Color(0.965f, 0.839f, 0.741f);   // #f6d6bd (Nyx8)
+    [SerializeField] private Sprite spriteInativa;
+    [SerializeField] private Sprite spriteAtiva;
 
     [SerializeField] private AudioSource somBaterPonto;
 
@@ -18,7 +18,7 @@ public class MaquinaPonto : MonoBehaviour
             TryGetComponent(out somBaterPonto);
 
         if (sprite != null)
-            sprite.color = corInativa;
+            sprite.sprite = spriteInativa;
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -33,7 +33,7 @@ public class MaquinaPonto : MonoBehaviour
 
         //feedback imediato
         if (sprite != null)
-            sprite.color = corAtiva;
+            sprite.sprite = spriteAtiva;
 
         if (somBaterPonto != null)
             somBaterPonto.Play();

@@ -45,6 +45,7 @@ GameObject:
   - component: {fileID: 5432867645442655340}
   - component: {fileID: 3065983893601482772}
   - component: {fileID: 7856556617035634104}
+  - component: {fileID: -6712334936030342017}
   m_Layer: 9
   m_Name: Inimigo Patrol
   m_TagString: Untagged
@@ -118,7 +119,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
-  m_Color: {r: 0.8235295, g: 0.4117647, b: 0.1176471, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -219,10 +220,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f07c3176961665f44930beb3a4a2c704, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPatrol
-  velocidade: 3
+  velocidade: 2
   vidaMaxima: 1
   respawnCheckpoint: 1
   distanciaPatrulha: 6
   margemChegada: 0.2
   raioDeteccao: 6
   raioAtaque: 6
+--- !u!95 &-6712334936030342017
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7351971251344077763}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 1f7f3be4fd09a81438ce1c8d14dfb4b6, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

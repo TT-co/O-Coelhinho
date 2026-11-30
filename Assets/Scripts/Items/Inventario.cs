@@ -87,6 +87,11 @@ public class Inventario : MonoBehaviour
         return false;
     }
 
+    public bool ItemSelecionadoE(ItemData item)
+    {
+        return item != null && slots[slotSelecionado].item == item;
+    }
+
     //gasta o item se for o que está selecionado
     public bool UsarItem(ItemData item)
     {

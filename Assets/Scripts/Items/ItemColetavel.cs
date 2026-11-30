@@ -1,18 +1,31 @@
 using UnityEngine;
 
-//TO DO: rever o método utilizado para recolha de items, por enquanto mantive por contacto direto para ser mais rápido e fluido
-// mas podemos trocar para clique de um botão por exemplo (E)
-public class ItemColetavel : MonoBehaviour
+public class ItemColetavel : MonoBehaviour, IInteragivel
 {
     [SerializeField] private ItemData item;
+    [SerializeField] private bool mostrarMensagem = true;
+    [SerializeField] private string mensagem = "Inventário cheio!";
 
-    void OnTriggerEnter2D(Collider2D collision)
+    public bool PodeInteragir => item != null;
+
+    public void Interagir(GameObject player)
     {
-        if (!collision.TryGetComponent(out Inventario inventario)) 
+        if (!player.TryGetComponent(out Inventario inventario)) 
             return;
 
         //se o inventário estiver cheio o item fica no cenário
-        if (inventario.AdicionarItem(item))
-            Destroy(gameObject);
+        if (!inventario.AdicionarItem(item))
+        {
+            InteracaoUI.Instance.MostrarDica(mensagem, 2.5f);
+            return;
+        }
+
+        if(mostrarMensagem)
+        {
+            string nome = string.IsNullOrEmpty(item.nome) ? item.name : item.nome;
+            InteracaoUI.Instance.MostrarDica("Apanhaste: " + nome, 2f);
+        }
+
+        Destroy(gameObject);
     }
 }

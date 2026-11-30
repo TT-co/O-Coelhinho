@@ -54,12 +54,14 @@ public class EnemyProjectile : MonoBehaviour, IDanificavel, IResetavel
 
     void OnTriggerEnter2D(Collider2D outro)
     {
+        Debug.Log(outro);
         //a agulha nasce dentro do collider de quem a disparou: ignorar
         if (atirador != null && outro.transform.IsChildOf(atirador)) 
             return;
 
         if (outro.TryGetComponent(out PlayerHealth jogador))
         {
+            Debug.Log("TESTE");
             jogador.ReceberDano(dano);
             Devolver();
             return;
@@ -72,6 +74,7 @@ public class EnemyProjectile : MonoBehaviour, IDanificavel, IResetavel
     //o ataque do jogador destrói a agulha
     public void ReceberDano(int valor)
     {
+        Debug.Log("destruir agulha");
         Devolver();
     }
 

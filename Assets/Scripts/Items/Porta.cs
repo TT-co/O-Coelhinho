@@ -7,19 +7,28 @@ public class Porta : MonoBehaviour, IInteragivel
 {
     [SerializeField] private ItemData chave;
 
+    [TextArea(2, 4)]
+    [SerializeField] private string mensagem = "Está trancada...";
+
+
     [SerializeField] private bool mudaDeNivel;
     [SerializeField] private string cenaDestino;
 
     [SerializeField] private Transform pontoEscadas;
 
-    public void Interagir(GameObject interagidor)
+    public bool PodeInteragir => true;
+
+
+
+
+    public void Interagir(GameObject player)
     {
-        if (!interagidor.TryGetComponent(out Inventario inventario)) 
+        if (!player.TryGetComponent(out Inventario inventario)) 
             return;
 
         if (!inventario.UsarItem(chave))
         {
-            Debug.Log("Tens de selecionar a chave correta no inventário para abrir esta porta!");
+            InteracaoUI.Instance.MostrarDica(mensagem);
             return;
         }
 

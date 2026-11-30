@@ -10,8 +10,8 @@ public class PlayerController : MonoBehaviour
     public static PlayerController Instance { get; private set; }
 
     [Header("Movimento")]
-    [FormerlySerializedAs("speed")] [SerializeField] private float velocidade = 8f;
-    [FormerlySerializedAs("jumpForce")] [SerializeField] private float forcaSalto = 0.5f;
+    private float velocidade = 5f;
+    [SerializeField] private float forcaSalto = 5f;
 
     [Header("Chão")]
     [SerializeField] private LayerMask camadaChao;
@@ -30,8 +30,11 @@ public class PlayerController : MonoBehaviour
     //movimento por código (ex.: andar sozinho até às escadas); ignora o input
     private bool automatico;
     private float direcaoAutomatica;
-
     private float Horizontal => automatico ? direcaoAutomatica : input.Horizontal;
+
+    //Animação
+    [SerializeField] private Animator animator;
+
 
 
     void Awake()
@@ -90,14 +93,23 @@ public class PlayerController : MonoBehaviour
                 rb.position = new Vector2(Mathf.Clamp(pos.x, minX, maxX), pos.y);
         }
 
+        if(h != 0) 
+            animator.SetBool("isWalking", true);
+        else
+            animator.SetBool("isWalking", false);
+
         rb.linearVelocity = new Vector2(h * velocidade, rb.linearVelocity.y);
 
         if (saltoPedido)
         {
             saltoPedido = false;
-            if (noChao)
+            if (noChao) {
+                animator.SetBool("isJumping", true);
                 rb.AddForce(Vector2.up * forcaSalto, ForceMode2D.Impulse);
+            }
         }
+        else
+            animator.SetBool("isJumping", false);
     }
 
     bool EstaNoChao()

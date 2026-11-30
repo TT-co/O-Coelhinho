@@ -40,6 +40,7 @@ public class HudVidas : MonoBehaviour
 
     void AtualizarPeluches(Peluche[] equipa, int indiceAtivo)
     {
+        Debug.Log("estou aqui");
         int n = equipa.Length;
 
         for (int s = 0; s < slotsPeluches.Length; s++)

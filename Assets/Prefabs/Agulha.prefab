@@ -181,9 +181,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
   dano: 1
   tempoDeVida: 3
-  camadaJogador:
-    serializedVersion: 2
-    m_Bits: 512
   camadaObstaculos:
     serializedVersion: 2
-    m_Bits: 256
+    m_Bits: 384

@@ -10,6 +10,13 @@ public class EnemyAttack : MonoBehaviour
     private float proximoDisparo;
     private bool aAtacar;
 
+    [SerializeField] private Animator animator;
+
+    void Awake()
+    {
+        animator = GetComponent<Animator>();
+    }
+
     //chamado pelo inimigo enquanto está a atacar; o primeiro disparo só sai após um tempo de reação
     public void TentarAtacar(Transform alvo)
     {
@@ -30,16 +37,20 @@ public class EnemyAttack : MonoBehaviour
     //se o inimigo fugir, parar de atacar ou for resetado
     public void PararAtaque()
     {
+        animator.SetBool("isAttacking", false);
         aAtacar = false;
     }
 
     void OnDisable()
     {
+        animator.SetBool("isAttacking", false);
         aAtacar = false;
     }
 
     void Disparar(Vector2 posicaoAlvo)
     {
+        animator.SetBool("isAttacking", true);
+
         if (prefabAgulha == null || pontoAtaque == null) 
             return;
 

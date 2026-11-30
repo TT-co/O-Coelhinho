@@ -16,15 +16,19 @@ public abstract class InteracaoPuzzle : MonoBehaviour, IInteragivel
     private bool interfaceAberta;
 
     protected bool InterfaceAberta => interfaceAberta;
+    public bool PodeInteragir => !puzzleResolvido;
 
-    public void Interagir(GameObject interagidor)
+
+
+    public void Interagir(GameObject player)
     {
         AbrirInterfacePuzzle();
     }
 
     void Update()
     {
-        if (!interfaceAberta) return;
+        if (!interfaceAberta) 
+            return;
 
         if (Input.GetKeyDown(teclaSair))
             FecharInterfacePuzzle();

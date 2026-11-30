@@ -16,10 +16,6 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
     [SerializeField] private float tempoImunidade = 1f;
     [SerializeField] private float duracaoPiscar = 0.2f;
 
-    //TO DO : REMOVER DEPOIS DOS TESTES
-    //Só para testar uma cena diretamente (ex.: nivel2). Deixar VAZIO no nivel1
-    [SerializeField] private Peluche[] equipaDeTeste;
-
     //(coraçõesAtuais, coraçõesMáximos)
     public event Action<int, int> OnCoracoesMudaram;
 
@@ -31,10 +27,14 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
     private int idxAtivo;
     private int coracoesAtuais;
     private bool imune;
+    
+    private Animator animator;
+
 
     void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
+        animator = GetComponent<Animator>();
     }
 
     void Start()
@@ -45,8 +45,8 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
 
         if (SessaoJogo.temEquipa)
             RestaurarDaSessao();
-        else if (equipaDeTeste != null && equipaDeTeste.Length > 0)
-            IniciarEquipa(equipaDeTeste);
+        else if (equipa != null && equipa.Length > 0)
+            IniciarEquipa(equipa);
     }
 
     //recebe os peluches pela ordem em que vão ser usados
@@ -77,6 +77,15 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
             SessaoJogo.Guardar(equipa, idxAtivo, coracoesAtuais);
     }
 
+    //para a UI se sincronizar se for ativada depois do estado já estar definido
+public void ReemitirEstado()
+{
+    if (equipa == null) return;
+
+    OnCoracoesMudaram?.Invoke(coracoesAtuais, maxCoracoes);
+    OnEquipaMudou?.Invoke(equipa, idxAtivo);
+}
+
     void AplicarEstado()
     {
         AplicarPeluche();
@@ -86,10 +95,10 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
 
     public void ReceberDano(int dano)
     {
-        if (equipa == null || imune) 
+        if (equipa == null || imune)  
             return;
 
-        coracoesAtuais -= dano;
+        coracoesAtuais-=dano;
 
         if (coracoesAtuais > 0)
         {
@@ -97,6 +106,8 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
             StartCoroutine(Imunidade());
             return;
         }
+
+        Debug.Log(coracoesAtuais);
 
         PelucheMorreu();
     }
@@ -133,9 +144,14 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
 
     void AplicarPeluche()
     {
-        Sprite sprite = equipa[idxAtivo].sprite;
-        if (sprite != null)
+        Peluche atual = equipa[idxAtivo];
+
+        Sprite sprite = atual.sprite;
+        if (sprite != null && animator != null)
+        {
             sr.sprite = sprite;
+            animator.runtimeAnimatorController = atual.animacoes;
+        }
     }
 
     IEnumerator Imunidade()

@@ -28,6 +28,7 @@ public class GestorNiveis : MonoBehaviour
     }
 
     private const float DuracaoFade = 0.8f;
+    private const float DuracaoFadePassagem = 0.4f;
 
     private CanvasGroup ecraPreto;
     private bool aTransitar;
@@ -91,7 +92,7 @@ public class GestorNiveis : MonoBehaviour
             vida.GuardarNaSessao();
 
         yield return AndarAte(pontoEscadas);
-        yield return Fade(1f);
+        yield return Fade(1f, DuracaoFade);
 
         AsyncOperation carregamento = string.IsNullOrEmpty(cena)
             ? SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex + 1)
@@ -101,7 +102,7 @@ public class GestorNiveis : MonoBehaviour
             yield return null;
 
         yield return null; //deixa a cena nova arrancar (Awake/Start)
-        yield return Fade(0f);
+        yield return Fade(0f, DuracaoFade);
 
         EstadoJogo.Libertar();
         aTransitar = false;
@@ -129,13 +130,13 @@ public class GestorNiveis : MonoBehaviour
     }
 
     //usa tempo real porque o jogo pode estar parado durante a transição
-    IEnumerator Fade(float alvo)
+    IEnumerator Fade(float alvo, float duracao)
     {
         ecraPreto.blocksRaycasts = true;
 
         float inicio = ecraPreto.alpha;
         
-        for (float t = 0f; t < DuracaoFade; t += Time.unscaledDeltaTime)
+        for (float t = 0f; t < duracao; t += Time.unscaledDeltaTime)
         {
             ecraPreto.alpha = Mathf.Lerp(inicio, alvo, t / DuracaoFade);
             yield return null;
@@ -143,5 +144,35 @@ public class GestorNiveis : MonoBehaviour
 
         ecraPreto.alpha = alvo;
         ecraPreto.blocksRaycasts = alvo > 0.5f;
+    }
+
+    // ---------- Passagem dentro da mesma cena ----------
+
+    public void Passagem(Vector2 destino)
+    {
+        if (aTransitar) 
+            return;
+
+        StartCoroutine(PassagemRotina(destino));
+    }
+
+    IEnumerator PassagemRotina(Vector2 destino)
+    {
+        aTransitar = true;
+        EstadoJogo.BloquearApenasInput();
+
+        yield return Fade(1f, DuracaoFadePassagem);
+
+        if (PlayerController.Instance != null)
+            PlayerController.Instance.Teleportar(destino);
+
+        if (CameraFollow.Instance != null)
+            CameraFollow.Instance.SaltarParaAlvo();
+
+        yield return new WaitForSecondsRealtime(0.25f); //um instante no escuro (bom para um som)
+        yield return Fade(0f, DuracaoFadePassagem);
+
+        EstadoJogo.Libertar();
+        aTransitar = false;
     }
 }
