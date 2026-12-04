@@ -68,7 +68,7 @@ public class PlayerAttack : MonoBehaviour
     void Atacar()
     {
         // TO DO : GARANTIR QUE O ATAQUE FUNCIONA NUM ESTADO DE SALTO TAMBÉM
-        animator.SetBool("isAttacking", true);
+        animator.SetTrigger("attack");
         proximoAtaque = Time.time + tempoEntreAtaques;
         //Debug.Log("ATACARRRR");
 

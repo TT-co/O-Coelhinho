@@ -22,8 +22,6 @@ public class CharacterSelector : MonoBehaviour
     [Header("Jogador")]
     [SerializeField] private PlayerHealth jogadorVida;
 
-    [SerializeField] private Animator animator;
-
     private int pelucheEscolhido;
 
     void Start()
@@ -31,8 +29,7 @@ public class CharacterSelector : MonoBehaviour
         //se o nível foi recarregado (game over), não pede a escolha outra vez
         if (SessaoJogo.temEquipa)
         {
-            if (painelMenu != null) 
-                painelMenu.SetActive(false);
+            painelMenu?.SetActive(false);
 
             return;
         }
@@ -40,8 +37,7 @@ public class CharacterSelector : MonoBehaviour
         //pausa o jogo no início para o jogador escolher com calma
         EstadoJogo.Bloquear();
 
-        if (painelMenu != null)
-            painelMenu.SetActive(true);
+        painelMenu?.SetActive(true);
 
         AtualizarVisual();
     }
@@ -87,12 +83,9 @@ public class CharacterSelector : MonoBehaviour
             visuais[i].position = posicoes[slot].position;
             visuais[i].localScale = (slot == 0) ? Vector3.one * 1.2f : Vector3.one * 0.85f;
 
-            if (slot == 0) {
+            if (slot == 0) 
                 visuais[i].SetAsLastSibling();
-                animator = visuais[i].GetComponent<Animator>();
-                Debug.Log(animator);
-                animator.SetBool("isAttacking", true);
-            }
+            
 
             Image img = visuais[i].GetComponent<Image>();
             if (img != null)
@@ -115,8 +108,7 @@ public class CharacterSelector : MonoBehaviour
         //SessaoJogo.equipa = ordem;
         jogadorVida.IniciarEquipa(ordem);
 
-        if (painelMenu != null) 
-            painelMenu.SetActive(false);
+        painelMenu?.SetActive(false);
             
         EstadoJogo.Libertar();
     }
