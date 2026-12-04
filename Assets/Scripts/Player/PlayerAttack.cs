@@ -45,6 +45,13 @@ public class PlayerAttack : MonoBehaviour
     {
         AtualizarPosicaoPontoAtaque();
 
+        //agarrado a uma caixa não ataca
+        if (PlayerController.Instance != null && PlayerController.Instance.AgarrandoCaixa)
+        {
+            animator.SetBool("isAttacking", false);
+            return;
+        }
+
         if (input.AtaquePressionado && Time.time >= proximoAtaque)
             Atacar();
         else

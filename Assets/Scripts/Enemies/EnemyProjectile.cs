@@ -59,7 +59,9 @@ public class EnemyProjectile : MonoBehaviour, IDanificavel, IResetavel
         if (atirador != null && outro.transform.IsChildOf(atirador)) 
             return;
 
-        if (outro.TryGetComponent(out PlayerHealth jogador))
+        PlayerHealth jogador = outro.GetComponentInParent<PlayerHealth>();
+
+        if (jogador != null)
         {
             Debug.Log("TESTE");
             jogador.ReceberDano(dano);

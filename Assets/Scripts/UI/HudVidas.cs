@@ -18,6 +18,8 @@ public class HudVidas : MonoBehaviour
 
         vida.OnCoracoesMudaram += AtualizarCoracoes;
         vida.OnEquipaMudou += AtualizarPeluches;
+
+        vida.ReemitirEstado();
     }
 
     void OnDisable()

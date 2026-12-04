@@ -7,7 +7,7 @@ e também quando se recarrega o nível depois de morrerem os 5 peluches (game ov
 */
 public static class SessaoJogo
 {
-    public static Peluche[] equipa { get; private set; }  //peluches pela ordem de jogo
+    public static Peluche[] equipa { get; set; }  //peluches pela ordem de jogo
     public static int idxAtivo { get; private set; }
     public static int coracoes { get; private set; }
 

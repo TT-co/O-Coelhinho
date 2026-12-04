@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Pedra
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   nome: Pedra
-  sprite: {fileID: 0}
+  sprite: {fileID: -8870327549414350, guid: 3d71ddd5eaa5f7043abd950cbd8c38ca, type: 3}

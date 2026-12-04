@@ -34,6 +34,9 @@ public class PassagemInterativa : MonoBehaviour, IInteragivel
 
     public void Interagir(GameObject player)
     {
+        Debug.Log(itemNecessario);
+        Debug.Log(desbloqueada);
+
         if (!desbloqueada)
         {
             TentarDesbloquear(player); //o jogador carrega outra vez em E para passar
@@ -46,8 +49,9 @@ public class PassagemInterativa : MonoBehaviour, IInteragivel
 
     void TentarDesbloquear(GameObject player)
     {
-        if (!player.TryGetComponent(out Inventario inventario)) 
+        if (!player.TryGetComponent(out Inventario inventario)) { Debug.Log("fail");
             return;
+        }
 
         bool temItem = consumirItem
             ? inventario.UsarItem(itemNecessario)

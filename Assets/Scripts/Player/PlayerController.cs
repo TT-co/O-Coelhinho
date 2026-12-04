@@ -11,7 +11,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Movimento")]
     private float velocidade = 5f;
-    [SerializeField] private float forcaSalto = 5f;
+    [SerializeField] private float forcaSalto = 6f;
 
     [Header("Chão")]
     [SerializeField] private LayerMask camadaChao;
@@ -32,6 +32,11 @@ public class PlayerController : MonoBehaviour
     private float direcaoAutomatica;
     private float Horizontal => automatico ? direcaoAutomatica : input.Horizontal;
 
+
+    //caixa agarrada (E premido)
+    private Caixa caixa;
+    public bool AgarrandoCaixa => caixa != null;
+
     //Animação
     [SerializeField] private Animator animator;
 
@@ -45,9 +50,11 @@ public class PlayerController : MonoBehaviour
         colisor = GetComponent<Collider2D>();
         sr = GetComponent<SpriteRenderer>();
         input = GetComponent<PlayerInputReader>();
+        animator = GetComponent<Animator>();
         cam = Camera.main;
 
         rb.freezeRotation = true; //para o boneco não tombar ao andar ou bater nas paredes
+        colisor.sharedMaterial = new PhysicsMaterial2D("SemAtrito") { friction = 0f, bounciness = 0f };
     }
 
     void Start()
@@ -63,8 +70,16 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (input.SaltoPressionado && noChao)
+        //larga a caixa quando o E é solto
+        if (caixa != null && !input.InteragirSegurado)
+            caixa = null;
+
+        if (input.SaltoPressionado && noChao && caixa == null)
             saltoPedido = true;
+
+        //agarrado a uma caixa o jogador não se vira
+        if (caixa != null)
+            return;
 
         float h = input.Horizontal;
         
@@ -78,6 +93,10 @@ public class PlayerController : MonoBehaviour
     {
         noChao = EstaNoChao();
         float h = input.Horizontal;
+
+        //passo 1: agarrado a uma caixa o jogador fica parado
+        if (caixa != null)
+            h = 0f;
 
         //impede o jogador de sair da vista da câmara
         if (cam != null)
@@ -93,10 +112,11 @@ public class PlayerController : MonoBehaviour
                 rb.position = new Vector2(Mathf.Clamp(pos.x, minX, maxX), pos.y);
         }
 
-        if(h != 0) 
-            animator.SetBool("isWalking", true);
-        else
-            animator.SetBool("isWalking", false);
+
+            animator.SetBool("isWalking", h!= 0);
+        
+
+        animator.SetBool("isPushing", caixa != null);
 
         rb.linearVelocity = new Vector2(h * velocidade, rb.linearVelocity.y);
 
@@ -124,6 +144,7 @@ public class PlayerController : MonoBehaviour
     //usado pelo CheckpointManager ao regressar a um checkpoint
     public void Teleportar(Vector2 destino)
     {
+        caixa = null;
         transform.position = destino;
         rb.position = destino;
         rb.linearVelocity = Vector2.zero;
@@ -142,4 +163,19 @@ public class PlayerController : MonoBehaviour
         automatico = false;
         direcaoAutomatica = 0f;
     }
+
+
+    //chamado pela Caixa quando o jogador carrega em E junto dela
+    public void AgarrarCaixa(Caixa c)
+    {
+        Debug.Log("CAIXA");
+        caixa = c;
+        saltoPedido = false;
+
+        //fica virado para a caixa
+        sr.flipX = c.transform.position.x < transform.position.x;
+    }
+
+
+
 }

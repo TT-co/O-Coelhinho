@@ -8,8 +8,7 @@ public class Porta : MonoBehaviour, IInteragivel
     [SerializeField] private ItemData chave;
 
     [TextArea(2, 4)]
-    [SerializeField] private string mensagem = "Está trancada...";
-
+    private string mensagem = "Está trancada...";
 
     [SerializeField] private bool mudaDeNivel;
     [SerializeField] private string cenaDestino;

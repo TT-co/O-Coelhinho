@@ -43,5 +43,11 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: cadeira
+    uniqueID: 2879063653
+    locked: 0
+  - name: 
+    uniqueID: 2595661825
+    locked: 0
   m_RenderingLayers:
   - Default

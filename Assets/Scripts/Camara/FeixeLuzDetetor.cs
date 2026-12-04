@@ -1,15 +1,7 @@
 using UnityEngine;
 
-/// <summary>
-/// Feixo de luz da câmara de segurança (filho de um SecurityCamera).
-/// NOTA: o ficheiro chama-se FeixeLuzDetector.cs (antes era FeixeLuzDetetor.cs, que não batia
-/// com o nome da classe e por isso o Unity não o aceitava como componente).
-/// </summary>
 public class FeixeLuzDetector : MonoBehaviour, IResetavel
 {
-    [Header("Configuração de Rotação (Varrimento)")]
-    [SerializeField] private float rotationSpeed = 2f;
-    [SerializeField] private float maxAngle = 25f;
 
     [Header("Configuração de Inimigo (Alarme)")]
     [SerializeField] private GameObject inimigoPrefab;
@@ -33,8 +25,6 @@ public class FeixeLuzDetector : MonoBehaviour, IResetavel
 
     void Start()
     {
-        anguloInicial = transform.localEulerAngles.z;
-
         if (camaraPai == null)
         {
             Debug.LogError("FeixeLuzDetector precisa de estar dentro de uma SecurityCamera.", this);
@@ -72,9 +62,6 @@ public class FeixeLuzDetector : MonoBehaviour, IResetavel
     {
         if (!ligada) 
             return;
-
-        float angulo = anguloInicial + Mathf.Sin(Time.time * rotationSpeed) * maxAngle;
-        transform.localRotation = Quaternion.Euler(0f, 0f, angulo);
     }
 
     void OnTriggerEnter2D(Collider2D collision)

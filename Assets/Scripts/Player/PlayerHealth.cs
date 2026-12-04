@@ -18,45 +18,67 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
 
     //(coraçõesAtuais, coraçõesMáximos)
     public event Action<int, int> OnCoracoesMudaram;
+    [SerializeField] private float margemQueda = 2f;
+
+    [SerializeField] private Peluche[] equipaDeTeste;
 
     //(equipa em ordem de jogo, índice do peluche ativo)
     public event Action<Peluche[], int> OnEquipaMudou;
 
     private SpriteRenderer sr;
+    private Camera cam;
     private Peluche[] equipa;
     private int idxAtivo;
     private int coracoesAtuais;
     private bool imune;
     
     private Animator animator;
-
+    private RuntimeAnimatorController controladorBase; //o controller original do Animator
 
     void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
         animator = GetComponent<Animator>();
+
+        if (animator != null)
+            controladorBase = animator.runtimeAnimatorController;
     }
 
     void Start()
     {
+        cam = Camera.main;
+
         //se o jogador morrer antes do primeiro checkpoint, renasce no início do nível
         if (CheckpointManager.checkpoint != null)
             CheckpointManager.checkpoint.DefinirPontoInicial(transform.position);
 
         if (SessaoJogo.temEquipa)
             RestaurarDaSessao();
-        else if (equipa != null && equipa.Length > 0)
-            IniciarEquipa(equipa);
+        else if (equipaDeTeste != null && equipaDeTeste.Length > 0)
+            IniciarEquipa(equipaDeTeste);
+    }
+
+    void Update()
+    {
+        if (equipa == null || cam == null) 
+            return;
+
+        //caiu para fora do ecrã por baixo (a câmara mostra sempre o cenário do nível)
+        float limiteInferior = cam.transform.position.y - cam.orthographicSize - margemQueda;
+
+        if (transform.position.y < limiteInferior)
+            PelucheMorreu();
     }
 
     //recebe os peluches pela ordem em que vão ser usados
     public void IniciarEquipa(Peluche[] ordem)
     {
+        Debug.Log("equipa: " + ordem);
         equipa = ordem;
         idxAtivo = 0;
         coracoesAtuais = maxCoracoes;
 
-        AplicarPeluche();
+        AplicarEstado();
         GuardarNaSessao();
     }
 
@@ -78,13 +100,13 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
     }
 
     //para a UI se sincronizar se for ativada depois do estado já estar definido
-public void ReemitirEstado()
-{
-    if (equipa == null) return;
+    public void ReemitirEstado()
+    {
+        if (equipa == null) return;
 
-    OnCoracoesMudaram?.Invoke(coracoesAtuais, maxCoracoes);
-    OnEquipaMudou?.Invoke(equipa, idxAtivo);
-}
+        OnCoracoesMudaram?.Invoke(coracoesAtuais, maxCoracoes);
+        OnEquipaMudou?.Invoke(equipa, idxAtivo);
+    }
 
     void AplicarEstado()
     {
@@ -126,8 +148,7 @@ public void ReemitirEstado()
         AplicarEstado();
 
         //volta ao último checkpoint e os inimigos recomeçam
-        if (CheckpointManager.checkpoint != null)
-            CheckpointManager.checkpoint.RespawnCheckpoint();
+        CheckpointManager.checkpoint?.RespawnCheckpoint();
 
         StartCoroutine(Imunidade());
     }

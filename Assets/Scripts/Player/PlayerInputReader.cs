@@ -10,7 +10,9 @@ public class PlayerInputReader : MonoBehaviour
 
     public bool SaltoPressionado => !EstadoJogo.InputBloqueado && Input.GetKeyDown(KeyCode.Space);
 
-    public bool AtaquePressionado => !EstadoJogo.InputBloqueado && (Input.GetKeyDown(KeyCode.F) || Input.GetMouseButtonDown(0));
+    public bool AtaquePressionado => !EstadoJogo.InputBloqueado && Input.GetKeyDown(KeyCode.F);
 
     public bool InteragirPressionado => !EstadoJogo.InputBloqueado && Input.GetKeyDown(KeyCode.E);
+
+    public bool InteragirSegurado => !EstadoJogo.InputBloqueado && Input.GetKey(KeyCode.E);
 }
