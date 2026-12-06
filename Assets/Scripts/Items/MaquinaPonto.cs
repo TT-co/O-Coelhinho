@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MaquinaPonto : MonoBehaviour
+public class MaquinaPonto : MonoBehaviour, IInteragivel
 {
     [SerializeField] private Sprite spriteInativa;
     [SerializeField] private Sprite spriteAtiva;
@@ -9,6 +9,8 @@ public class MaquinaPonto : MonoBehaviour
 
     private SpriteRenderer sprite;
     private bool ativado;
+
+    public bool PodeInteragir => true;
 
     void Awake()
     {
@@ -21,21 +23,18 @@ public class MaquinaPonto : MonoBehaviour
             sprite.sprite = spriteInativa;
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    public void Interagir (GameObject player)
     {
-        if (ativado || !other.CompareTag("Player")) 
-            return;
-
         ativado = true;
 
-        if (CheckpointManager.checkpoint != null)
-            CheckpointManager.checkpoint.AtualizarCheckpoint(transform.position);
+        CheckpointManager.checkpoint?.AtualizarCheckpoint(transform.position);
 
         //feedback imediato
         if (sprite != null)
             sprite.sprite = spriteAtiva;
 
-        if (somBaterPonto != null)
-            somBaterPonto.Play();
+        somBaterPonto?.Play();
+
+        InteracaoUI.Instance.MostrarDica("Checkpoint ativado!");
     }
 }

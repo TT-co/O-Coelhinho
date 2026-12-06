@@ -5,15 +5,14 @@ using UnityEngine.Events;
 /*
 Define uma "divisão" para a câmara: enquanto o jogador está dentro desta zona, a câmara nunca mostra nada
 fora dela. Serve para separar áreas (exterior / interior) e para níveis com movimento vertical.
-A área da zona é o BoxCollider2D (trigger) deste objeto. O Unity desenha-a a azul-turquesa no editor.
+A área da zona é o BoxCollider2D (trigger) deste objeto.
 */
 [RequireComponent(typeof(BoxCollider2D))]
 public class ZonaCamara : MonoBehaviour
 {
     private static readonly List<ZonaCamara> zonas = new List<ZonaCamara>();
 
-    [Tooltip("Desligado: a câmara fica à altura do centro da zona (dimensiona a zona com a altura da câmara).\nLigado: a câmara também segue o jogador na vertical, dentro da zona.")]
-    [SerializeField] private bool seguirVertical = false;
+    private bool seguirVertical = false;
     [Tooltip("Ex.: mudar o som ambiente ao entrar (abafar o som do exterior...).")]
     [SerializeField] private UnityEvent aoEntrar;
 

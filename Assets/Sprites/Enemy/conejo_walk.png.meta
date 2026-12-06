@@ -1,31 +1,31 @@
 fileFormatVersion: 2
-guid: b95c1cfbe624b4445b0272d38ffe492d
+guid: 898483bbe4683d34da2a0885f96ff0a0
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3891330978023389267
-    second: conejo_walk__0
+      213: 6478281124274346197
+    second: conejo_walk_2_0
   - first:
-      213: -5322618497572095110
-    second: conejo_walk__1
+      213: -2193440223937974753
+    second: conejo_walk_2_1
   - first:
-      213: -855716331168504012
-    second: conejo_walk__2
+      213: -3494098595590486905
+    second: conejo_walk_2_2
   - first:
-      213: -1060738588742509737
-    second: conejo_walk__3
+      213: 2435579412562161764
+    second: conejo_walk_2_3
   - first:
-      213: 7980613588443644567
-    second: conejo_walk__4
+      213: 8553210179053267062
+    second: conejo_walk_2_4
   - first:
-      213: 4777399385009395033
-    second: conejo_walk__5
+      213: -1638242348746802604
+    second: conejo_walk_2_5
   - first:
-      213: -4478113846102672711
-    second: conejo_walk__6
+      213: 7459256038906780279
+    second: conejo_walk_2_6
   - first:
-      213: -3184207659027873298
-    second: conejo_walk__7
+      213: 1126921325588655562
+    second: conejo_walk_2_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -149,8 +149,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6e55c1ba242338f48ab44cb0b5bffdfe
-      internalID: 842060319
+      spriteID: 2c2194020a1c16048a79752160c8d535
+      internalID: -1829851692
       vertices: []
       indices: 
       edges: []
@@ -171,8 +171,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 57bbe84345bf60a4fb3d1856a8255fc4
-      internalID: 319760844
+      spriteID: b5722f33fc8ffe6428338577056ef3a9
+      internalID: -424014150
       vertices: []
       indices: 
       edges: []
@@ -193,8 +193,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 961674cc3d3854444937544b3f4cd0fe
-      internalID: 1748923617
+      spriteID: 066282ba2267a6c40a9e220321cc44ad
+      internalID: -838685152
       vertices: []
       indices: 
       edges: []
@@ -215,8 +215,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a035f00add7d3041b66c1ccbb4e56e2
-      internalID: 1267557069
+      spriteID: bccf3e021212f1540ab7ca73ed854355
+      internalID: 489430496
       vertices: []
       indices: 
       edges: []
@@ -237,8 +237,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4f62b7ac308490146941d3d19df0a84d
-      internalID: -1098515696
+      spriteID: b7784e1233c17fd4eb3357d56bf08a4c
+      internalID: -536928372
       vertices: []
       indices: 
       edges: []
@@ -259,8 +259,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c9c95fdb2463a0a4d92062cb9b8f6b75
-      internalID: 954278646
+      spriteID: 915e53b32dc6fff46bd7c378639c9262
+      internalID: -351189297
       vertices: []
       indices: 
       edges: []
@@ -281,8 +281,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 48de77abfccfdeb4db6784886a825df7
-      internalID: 1219415228
+      spriteID: cfa27f253d2892a4e9b6b731d7eaef0a
+      internalID: 1683067348
       vertices: []
       indices: 
       edges: []
@@ -303,8 +303,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cee79956631d5394c86888332f5f528d
-      internalID: -1121557116
+      spriteID: 452b8c416aeba2d4990ff4e54891ebc0
+      internalID: -1865186941
       vertices: []
       indices: 
       edges: []
@@ -313,7 +313,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5293d6e8865f1f0438f7390ac75a7ba3
+    spriteID: 513b205a06cce8f4eb8e67d1ef65154b
     internalID: 0
     vertices: []
     indices: 
@@ -325,14 +325,14 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      conejo_walk_0: 842060319
-      conejo_walk_1: 319760844
-      conejo_walk_2: 1748923617
-      conejo_walk_3: 1267557069
-      conejo_walk_4: -1098515696
-      conejo_walk_5: 954278646
-      conejo_walk_6: 1219415228
-      conejo_walk_7: -1121557116
+      conejo_walk_0: -1829851692
+      conejo_walk_1: -424014150
+      conejo_walk_2: -838685152
+      conejo_walk_3: 489430496
+      conejo_walk_4: -536928372
+      conejo_walk_5: -351189297
+      conejo_walk_6: 1683067348
+      conejo_walk_7: -1865186941
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

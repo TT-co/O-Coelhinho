@@ -41,7 +41,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7224921930973978680}
   - component: {fileID: 6120360730322936733}
-  - component: {fileID: 8685030815290892618}
+  - component: {fileID: 8010991095548741200}
   - component: {fileID: 5432867645442655340}
   - component: {fileID: 3065983893601482772}
   - component: {fileID: 7856556617035634104}
@@ -63,7 +63,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 13.02, y: -0.97, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.7345, y: 1.538051, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5425677747761577721}
@@ -118,7 +118,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
+  m_Sprite: {fileID: 7509884208456912815, guid: 5615eaf8b8e99094997860715a0895d3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -128,8 +128,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!70 &8685030815290892618
-CapsuleCollider2D:
+--- !u!61 &8010991095548741200
+BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -162,9 +162,18 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 2}
-  m_Direction: 0
+  m_Offset: {x: -0.09082025, y: 0.069284335}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.4, y: 1.4}
+    newSize: {x: 1, y: 2}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.6841234, y: 1.1288877}
+  m_EdgeRadius: 0
 --- !u!50 &5432867645442655340
 Rigidbody2D:
   serializedVersion: 5
@@ -208,6 +217,7 @@ MonoBehaviour:
   pontoAtaque: {fileID: 5425677747761577721}
   tempoEntreDisparos: 2
   velocidadeProjetil: 10
+  animator: {fileID: 0}
 --- !u!114 &7856556617035634104
 MonoBehaviour:
   m_ObjectHideFlags: 0

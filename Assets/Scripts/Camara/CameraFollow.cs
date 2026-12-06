@@ -2,7 +2,6 @@ using UnityEngine;
 
 /*
 Segue o jogador. Com ZonaCamara na cena, nunca mostra nada fora da zona onde o jogador está.
-Sem zonas, funciona como antes: corredor horizontal limitado pelo sprite do chão, com o Y fixo.
 */
 [RequireComponent(typeof(Camera))]
 public class CameraFollow : MonoBehaviour, IResetavel
@@ -10,17 +9,32 @@ public class CameraFollow : MonoBehaviour, IResetavel
     public static CameraFollow Instance { get; private set; }
     public Transform alvo;
     public float suavizacao = 5f;
-    [SerializeField] private float desvioVertical = 1f;
 
-    [Header("Chão do Corredor")]
-    public SpriteRenderer chaoSpriteRenderer;
+    //salto vertical
+    private float suavizacaoVertical = 4f;
+    private float zonaMortaVertical = 0f; //zona que a camara fica igual, só sobe se passar desta zona
+    private float recentrarVertical = 2f; //velocidade que a camara vai descer para a altura do jogador depois do salto
+    private PlayerController controlador;
+    private float yFoco;        //altura que a câmara está a seguir (suavizada em relação ao jogador)
+    private float yReferencia;  //altura do foco quando a zona começou: aí a câmara fica no centro da zona
 
+    //[SerializeField] private float desvioVertical = 1f;
+
+    //avanco da camara em relação ao jogador (para se visualizar o cenário á frente)
+    private float avanco = 0.33f;
+    private float suavizacaoAvanco = 2.5f;
+
+    //info camara
     private Camera cam;
     private ZonaCamara zonaAtual;
-
     private float posYInicial;
     private float minPermitido = float.NegativeInfinity;
     private float maxPermitido = float.PositiveInfinity;
+
+    private float direcao = 1f; //(positivo -> direita; negativo -> esquerda)
+    private float avancoAtual;
+    private float ultimoXAlvo;
+
 
     void Awake()
     {
@@ -41,16 +55,11 @@ public class CameraFollow : MonoBehaviour, IResetavel
     {
         posYInicial = transform.position.y;
 
-        if (chaoSpriteRenderer != null)
-        {
-            float meiaLargura = cam.orthographicSize * cam.aspect;
-            Bounds limites = chaoSpriteRenderer.bounds;
-            minPermitido = limites.min.x + meiaLargura;
-            maxPermitido = limites.max.x - meiaLargura;
-        }
-
         if (alvo == null && PlayerController.Instance != null)
             alvo = PlayerController.Instance.transform;
+
+        if (alvo != null)
+            controlador = alvo.GetComponent<PlayerController>();
 
         SaltarParaAlvo();
     }
@@ -59,15 +68,66 @@ public class CameraFollow : MonoBehaviour, IResetavel
     {
         if (alvo == null) 
             return;
+        
+        AtualizarAvanco();
+        AtualizarFocoVertical();
 
-        //suavização independente da taxa de frames
-        float t = 1f - Mathf.Exp(-suavizacao * Time.deltaTime);
-        transform.position = Vector3.Lerp(transform.position, PosicaoDesejada(), t);
+        //suavização independente da taxa de frames, mais lenta na vertical
+        Vector3 desejada = PosicaoDesejada();
+        Vector3 posicao = transform.position;
+
+        posicao.x = Mathf.Lerp(posicao.x, desejada.x, 1f - Mathf.Exp(-suavizacao * Time.deltaTime));
+        posicao.y = Mathf.Lerp(posicao.y, desejada.y, 1f - Mathf.Exp(-suavizacaoVertical * Time.deltaTime));
+        posicao.z = desejada.z;
+
+        transform.position = posicao;
+    }
+
+    void AtualizarAvanco()
+    {
+        float dx = alvo.position.x - ultimoXAlvo;
+        ultimoXAlvo = alvo.position.x;
+
+        if (Mathf.Abs(dx) > 0.001f)
+            direcao = Mathf.Sign(dx);
+
+        float t = 1f - Mathf.Exp(-suavizacaoAvanco * Time.deltaTime);
+        avancoAtual = Mathf.Lerp(avancoAtual, AvancoDesejado(), t);
+    }
+
+    float AvancoDesejado()
+    {
+        float meiaLargura = cam.orthographicSize * cam.aspect;
+        return direcao * avanco * meiaLargura;
+    }
+
+    //no chão, o foco volta com calma à altura do jogador -- no ar, só segue se ele sair da zona morta
+    void AtualizarFocoVertical()
+    {
+        bool noChao = controlador == null || controlador.NoChao;
+
+        if (noChao)
+        {
+            float t = 1f - Mathf.Exp(-recentrarVertical * Time.deltaTime);
+            yFoco = Mathf.Lerp(yFoco, alvo.position.y, t);
+            return;
+        }
+
+        float dy = alvo.position.y - yFoco;
+
+        if (dy > zonaMortaVertical)
+            yFoco = alvo.position.y - zonaMortaVertical;
+        else if (dy < -zonaMortaVertical)
+            yFoco = alvo.position.y + zonaMortaVertical;
     }
 
     public void DefinirZona(ZonaCamara zona)
     {
+        if (zona == zonaAtual)
+            return;
+        
         zonaAtual = zona;
+        yReferencia = yFoco;
     }
 
     Vector3 PosicaoDesejada()
@@ -78,15 +138,15 @@ public class CameraFollow : MonoBehaviour, IResetavel
             float meiaLargura = meiaAltura * cam.aspect;
             Bounds b = zonaAtual.Limites;
 
-            float x = ClampSeguro(alvo.position.x, b.min.x + meiaLargura, b.max.x - meiaLargura, b.center.x);
+            float x = ClampSeguro(alvo.position.x + avancoAtual, b.min.x + meiaLargura, b.max.x - meiaLargura, b.center.x);
             float y = zonaAtual.SeguirVertical
-                ? ClampSeguro(alvo.position.y + desvioVertical, b.min.y + meiaAltura, b.max.y - meiaAltura, b.center.y)
+                ? ClampSeguro(b.center.y + (yFoco - yReferencia), b.min.y + meiaAltura, b.max.y - meiaAltura, b.center.y)
                 : b.center.y;
 
             return new Vector3(x, y, -10f);
         }
 
-        return new Vector3(Mathf.Clamp(alvo.position.x, minPermitido, maxPermitido), posYInicial, -10f);
+        return new Vector3(Mathf.Clamp(alvo.position.x + avancoAtual, minPermitido, maxPermitido), posYInicial, -10f);
     }
 
     //se a zona for mais pequena que a vista da câmara, fica centrada em vez de dar erro
@@ -98,10 +158,17 @@ public class CameraFollow : MonoBehaviour, IResetavel
     //salta logo para o jogador, sem deslizar (checkpoint, passagens, arranque do nível)
     public void SaltarParaAlvo()
     {
-        if (alvo == null) return;
+        if (alvo == null) 
+            return;
 
         ZonaCamara zona = ZonaCamara.ProcurarZona(alvo.position);
-        if (zona != null) zonaAtual = zona;
+        if (zona != null) 
+            zonaAtual = zona;
+
+        ultimoXAlvo = alvo.position.x;
+        avancoAtual = AvancoDesejado();
+        yFoco = alvo.position.y;
+        yReferencia = yFoco;
 
         transform.position = PosicaoDesejada();
     }

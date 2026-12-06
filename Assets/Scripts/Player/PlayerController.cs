@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour
 
     private float metadeLargura;
     private bool noChao;
+    public bool NoChao => noChao; //acrescentado para a camara saber quando precisa de subir com o salto do personagem
     private bool saltoPedido;
 
     //movimento por código (ex.: andar sozinho até às escadas); ignora o input
