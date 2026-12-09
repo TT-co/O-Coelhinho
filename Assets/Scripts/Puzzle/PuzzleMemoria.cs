@@ -10,6 +10,9 @@ public class PuzzleMemoria : InteracaoPuzzle
     public int passosPorSequencia = 4;
     public int sequenciasNecessarias = 3;
 
+    [SerializeField] private Image barraEnergia;
+    [SerializeField] private Sprite[] barrasEnergia;
+
     private Color[] coresOriginais;
     private readonly List<int> sequenciaCorreta = new List<int>();
     private readonly List<int> sequenciaJogador = new List<int>();
@@ -51,15 +54,15 @@ public class PuzzleMemoria : InteracaoPuzzle
             sequenciaCorreta.Add(Random.Range(0, botoesCores.Length));
     }
 
-    public void TentarJogarBotao(int indexBotao)
+    public void TentarJogarBotao(int idxBotao)
     {
         if (aMostrarSequencia) 
             return;
 
         int posicao = sequenciaJogador.Count;
-        sequenciaJogador.Add(indexBotao);
+        sequenciaJogador.Add(idxBotao);
 
-        if (indexBotao != sequenciaCorreta[posicao])
+        if (idxBotao != sequenciaCorreta[posicao])
         {
             StartCoroutine(FeedbackErro());
             return;
@@ -70,6 +73,7 @@ public class PuzzleMemoria : InteracaoPuzzle
             return;
 
         idxVitorias++;
+        barraEnergia.sprite = barrasEnergia[idxVitorias];
 
         if (idxVitorias >= sequenciasNecessarias)
             StartCoroutine(FinalizarComSucesso());
@@ -102,6 +106,7 @@ public class PuzzleMemoria : InteracaoPuzzle
     IEnumerator FeedbackErro()
     {
         idxVitorias = 0;
+        barraEnergia.sprite = barrasEnergia[0];
 
         for (int i = 0; i < 6; i++)
         {

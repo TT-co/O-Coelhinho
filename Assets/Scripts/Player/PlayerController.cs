@@ -113,13 +113,16 @@ public class PlayerController : MonoBehaviour
                 rb.position = new Vector2(Mathf.Clamp(pos.x, minX, maxX), pos.y);
         }
 
+        bool agarrado = caixa != null;
+        float velocidadeAtual = agarrado ? velocidade * caixa.FatorVelocidade : velocidade;
 
-            animator.SetBool("isWalking", h!= 0);
-        
-
-        animator.SetBool("isPushing", caixa != null);
+        animator.SetBool("isWalking", h!= 0);
+        animator.SetBool("isPushing", agarrado);
 
         rb.linearVelocity = new Vector2(h * velocidade, rb.linearVelocity.y);
+
+        if (agarrado)
+            caixa.Mover(h * velocidadeAtual);
 
         if (saltoPedido)
         {
@@ -171,12 +174,20 @@ public class PlayerController : MonoBehaviour
     {
         Debug.Log("CAIXA");
         caixa = c;
+        caixa.Agarrar();
         saltoPedido = false;
 
         //fica virado para a caixa
         sr.flipX = c.transform.position.x < transform.position.x;
     }
 
+    public void LargarCaixa()
+    {
+        if (caixa == null) 
+            return;
 
+        caixa.Largar();
+        caixa = null;
+    }
 
 }

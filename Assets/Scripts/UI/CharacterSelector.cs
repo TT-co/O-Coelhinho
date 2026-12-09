@@ -13,6 +13,7 @@ public class CharacterSelector : MonoBehaviour
     [Header("Peluches")]
     [SerializeField] private Peluche[] peluches;
     [SerializeField] private Transform[] visuais; // 3 objetos na mesma ordem de 'peluches'
+    [SerializeField] private Animator animator;
 
     [Header("Posições na Bancada")]
     [SerializeField] private Transform esquerda;
@@ -83,8 +84,12 @@ public class CharacterSelector : MonoBehaviour
             visuais[i].position = posicoes[slot].position;
             visuais[i].localScale = (slot == 0) ? Vector3.one * 1.2f : Vector3.one * 0.85f;
 
-            if (slot == 0) 
+            if (slot == 0) {
                 visuais[i].SetAsLastSibling();
+
+                animator.runtimeAnimatorController = peluches[i].animacoes;
+                animator.SetBool("isAttacking", true);
+            }
             
 
             Image img = visuais[i].GetComponent<Image>();
