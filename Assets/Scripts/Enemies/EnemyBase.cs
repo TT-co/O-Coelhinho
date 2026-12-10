@@ -16,6 +16,7 @@ public abstract class EnemyBase : MonoBehaviour, IDanificavel, IResetavel
     protected EnemyAttack ataque;
 
     protected Vector2 PosicaoInicial { get; private set; }
+    private Animator animator;
 
     private int vidaAtual;
     private bool invocado; //nasceu de um alarme/objeto: é destruído ao voltar ao checkpoint
@@ -25,6 +26,7 @@ public abstract class EnemyBase : MonoBehaviour, IDanificavel, IResetavel
         sr = GetComponent<SpriteRenderer>();
         rb = GetComponent<Rigidbody2D>();
         ataque = GetComponent<EnemyAttack>();
+        animator = GetComponent<Animator>();
 
         rb.freezeRotation = true;
         vidaAtual = vidaMaxima;
@@ -73,8 +75,10 @@ public abstract class EnemyBase : MonoBehaviour, IDanificavel, IResetavel
 
     protected virtual void Morrer()
     {
-        if (invocado || !respawnCheckpoint)
-            Destroy(gameObject);
+        animator.SetTrigger("dead");
+        if (invocado || !respawnCheckpoint) {
+            animator.SetTrigger("dead");
+        }
         else
             gameObject.SetActive(false); //fica desativado e volta no próximo reset
     }

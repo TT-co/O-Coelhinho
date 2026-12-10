@@ -54,8 +54,6 @@ public class PlayerAttack : MonoBehaviour
 
         if (input.AtaquePressionado && Time.time >= proximoAtaque)
             Atacar();
-        else
-            animator.SetBool("isAttacking", false);
     }
 
     void AtualizarPosicaoPontoAtaque()

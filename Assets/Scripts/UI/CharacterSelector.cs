@@ -20,10 +20,17 @@ public class CharacterSelector : MonoBehaviour
     [SerializeField] private Transform centro;
     [SerializeField] private Transform direita;
 
+    [Header("Movimento Circular")]
+    [SerializeField] private float velocidadeTransicao = 8f;
+    [SerializeField] private float arcoVerticalExtra = 10f; // curvatura vertical na passagem (em unidades UI/mundo)
+    [SerializeField] private float escalaDestaque = 1.2f;
+    [SerializeField] private float escalaLateral = 0.85f;
+
     [Header("Jogador")]
     [SerializeField] private PlayerHealth jogadorVida;
 
     private int pelucheEscolhido;
+    private int ultimoDestaque = -1;
 
     void Start()
     {
@@ -40,7 +47,7 @@ public class CharacterSelector : MonoBehaviour
 
         painelMenu?.SetActive(true);
 
-        AtualizarVisual();
+        AtualizarVisual(instantaneo: true);
     }
 
     void Update()
@@ -62,6 +69,8 @@ public class CharacterSelector : MonoBehaviour
         {
             IniciarJogo();
         }
+
+        AnimarVisuais();
     }
 
     //ligar ao OnClick de cada peluche do menu
@@ -71,7 +80,7 @@ public class CharacterSelector : MonoBehaviour
             pelucheEscolhido = id;
     }
 
-    private void AtualizarVisual()
+    private void AtualizarVisual(bool instantaneo = false)
     {
         Transform[] posicoes = { centro, direita, esquerda };
 
@@ -81,20 +90,64 @@ public class CharacterSelector : MonoBehaviour
                 continue;
 
             int slot = (i - pelucheEscolhido + visuais.Length) % visuais.Length;
-            visuais[i].position = posicoes[slot].position;
-            visuais[i].localScale = (slot == 0) ? Vector3.one * 1.2f : Vector3.one * 0.85f;
+            Vector3 destino = posicoes[slot % posicoes.Length].position;
+
+            if (instantaneo)
+                visuais[i].position = destino;
+
+            float escalaAlvo = (slot == 0) ? escalaDestaque : escalaLateral;
+            visuais[i].localScale = instantaneo
+                ? Vector3.one * escalaAlvo
+                : Vector3.Lerp(visuais[i].localScale, Vector3.one * escalaAlvo, Time.unscaledDeltaTime * velocidadeTransicao);
 
             if (slot == 0) {
                 visuais[i].SetAsLastSibling();
 
                 animator.runtimeAnimatorController = peluches[i].animacoes;
-                animator.SetBool("isAttacking", true);
+                animator.SetTrigger("attack");
+                ultimoDestaque = i;
             }
-            
 
             Image img = visuais[i].GetComponent<Image>();
             if (img != null)
                 img.color = (slot == 0) ? Color.white : new Color(0.5f, 0.5f, 0.5f, 1f);
+        }
+    }
+
+    private void AnimarVisuais()
+    {
+        Transform[] posicoes = { centro, direita, esquerda };
+
+        for (int i = 0; i < visuais.Length; i++)
+        {
+            if (visuais[i] == null || posicoes.Length == 0)
+                continue;
+
+            int slot = (i - pelucheEscolhido + visuais.Length) % visuais.Length;
+            Vector3 destino = posicoes[slot % posicoes.Length].position;
+
+            Vector3 atual = visuais[i].position;
+            float distancia = Vector3.Distance(atual, destino);
+            float t = Time.unscaledDeltaTime * velocidadeTransicao;
+
+            Vector3 proxima = Vector3.Lerp(atual, destino, t);
+            if (distancia > 0.5f)
+            {
+                float elevacao = (slot == 0 ? 1f : -0.65f) * arcoVerticalExtra * Mathf.Clamp01(distancia / 150f) * t * 4f;
+                proxima.y += elevacao;
+            }
+
+            visuais[i].position = proxima;
+
+            float escalaAlvo = (slot == 0) ? escalaDestaque : escalaLateral;
+            visuais[i].localScale = Vector3.Lerp(visuais[i].localScale, Vector3.one * escalaAlvo, t);
+
+            Image img = visuais[i].GetComponent<Image>();
+            if (img != null)
+            {
+                Color corAlvo = (slot == 0) ? Color.white : new Color(0.5f, 0.5f, 0.5f, 1f);
+                img.color = Color.Lerp(img.color, corAlvo, t);
+            }
         }
     }
 
@@ -110,7 +163,7 @@ public class CharacterSelector : MonoBehaviour
         for (int k = 0; k < n; k++)
             ordem[k] = peluches[(pelucheEscolhido - k + n) % n];
 
-        //SessaoJogo.equipa = ordem;
+        GuardarJogo.GuardarEscolha(pelucheEscolhido); //SAVE
         jogadorVida.IniciarEquipa(ordem);
 
         painelMenu?.SetActive(false);

@@ -17,6 +17,25 @@ public abstract class InteracaoPuzzle : MonoBehaviour, IInteragivel
 
     protected bool InterfaceAberta => interfaceAberta;
     public bool PodeInteragir => !puzzleResolvido;
+    private bool restaurado; //SAVE: já estava resolvido no checkpoint guardado
+
+
+    //SAVE: as subclasses não devem definir Awake nem Start (usam AoAbrir / AtualizarPuzzle / AoFechar)
+    void Awake()
+    {
+        if (GuardarJogo.FoiUsado(this))
+        {
+            puzzleResolvido = true;
+            restaurado = true;
+        }
+    }
+
+    void Start()
+    {
+        //volta a abrir a porta (ou o que o puzzle abria), como estava no checkpoint
+        if (restaurado)
+            aoResolverPuzzle?.Invoke();
+    }
 
 
 
@@ -71,6 +90,7 @@ public abstract class InteracaoPuzzle : MonoBehaviour, IInteragivel
             return;
 
         puzzleResolvido = true;
+        GuardarJogo.MarcarUsado(this); //SAVE
         FecharInterfacePuzzle();
 
         Debug.Log("Puzzle resolvido com sucesso!");

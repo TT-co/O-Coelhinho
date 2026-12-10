@@ -7,7 +7,7 @@ public class EmissorLaser : MonoBehaviour
     [SerializeField] private LineRenderer linhaLaser;
 
     [Header("Configuração do Raio")]
-    [SerializeField] private float distanciaMaxima = 25f;
+    [SerializeField] private float distanciaMaxima = 15f;
     [SerializeField] private LayerMask camadasBloqueio; // Chão, paredes, caixas
     [SerializeField] private string tagJogador = "Player";
 
@@ -17,14 +17,11 @@ public class EmissorLaser : MonoBehaviour
     {
         if (!laserAtivo || pontoDisparo == null)
         {
-            if (linhaLaser != null) 
-                linhaLaser.enabled = false;
-
+            linhaLaser?.enabled = false;
             return;
         }
 
-        if (linhaLaser != null) 
-            linhaLaser.enabled = true;
+        linhaLaser?.enabled = true;
 
         Vector2 origem = pontoDisparo.position;
         Vector2 direcao = pontoDisparo.right;
@@ -39,12 +36,11 @@ public class EmissorLaser : MonoBehaviour
         RaycastHit2D hitJogador = Physics2D.Raycast(origem, direcao, distanciaAteObstaculo);
         if (hitJogador.collider != null && hitJogador.collider.CompareTag(tagJogador))
         {
-            // Aqui chamas o teu método de dano/morte do jogador
-            // hitJogador.collider.GetComponent<VidaJogador>()?.ReceberDano();
+            hitJogador.collider.GetComponent<VidaJogador>()?.ReceberDano();
             Debug.Log("Jogador atingido pelo laser!");
         }
 
-        // Atualiza o visual do feixe
+        //atualiza o visual do feixe
         if (linhaLaser != null)
         {
             linhaLaser.positionCount = 2;
@@ -56,5 +52,10 @@ public class EmissorLaser : MonoBehaviour
     public void DefinirLaserAtivo(bool ativo)
     {
         laserAtivo = ativo;
+    }
+
+    public void desligarLaser()
+    {
+        linhaLaser.enabled = false;
     }
 }

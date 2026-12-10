@@ -5,7 +5,7 @@ public class EnemyPatrol : EnemyBase
     public enum Estado { Patrulha, Perseguicao }
 
     [Header("Patrulha")]
-    [SerializeField] private float distanciaPatrulha = 6f; //distância para a esquerda e direita a partir do centro
+    [SerializeField] private float distanciaPatrulha = 4f; //distância para a esquerda e direita a partir do centro
     [SerializeField] private float margemChegada = 0.2f;
 
     [Header("Deteção & Ataque")]

@@ -53,6 +53,10 @@ public class CheckpointManager : MonoBehaviour
         ultimaPos = novaPosicao;
         checkpointAtivo = true;
         cenaCheckpoint = SceneManager.GetActiveScene().name;
+        
+        //SAVE
+        if (PlayerController.Instance != null && PlayerController.Instance.TryGetComponent(out PlayerHealth vida))
+            vida.GuardarCheckpoint(novaPosicao);
     }
 
     //morreu um peluche: volta ao checkpoint SEM recarregar a cena e repõe os inimigos

@@ -13,6 +13,9 @@ public class SecurityCamera : MonoBehaviour, IResetavel
     public event Action<bool> OnLigadaMudou;
 
     private Coroutine ciclo;
+    private bool energiaEstabilizada = false;
+
+
 
     void Awake()
     {
@@ -31,10 +34,13 @@ public class SecurityCamera : MonoBehaviour, IResetavel
 
     IEnumerator CicloRoutine()
     {
-        while (true)
+        while (!energiaEstabilizada)
         {
             Definir(true);
             yield return new WaitForSeconds(tempoLigada);
+
+            if (energiaEstabilizada)
+                break;
 
             Definir(false);
             yield return new WaitForSeconds(tempoDesligada);
@@ -54,5 +60,10 @@ public class SecurityCamera : MonoBehaviour, IResetavel
             StopCoroutine(ciclo);
             
         ciclo = StartCoroutine(CicloRoutine());
+    }
+
+    public void energiaOn()
+    {
+        energiaEstabilizada = true;
     }
 }

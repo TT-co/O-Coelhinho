@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "O-Coelhinho.slnx"
+    "dotnet.defaultSolution": "O Coelhinho.slnx"
 }

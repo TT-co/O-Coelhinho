@@ -52,8 +52,10 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
         if (CheckpointManager.checkpoint != null)
             CheckpointManager.checkpoint.DefinirPontoInicial(transform.position);
 
-        if (SessaoJogo.temEquipa)
+        if (SessaoJogo.temEquipa) {
             RestaurarDaSessao();
+            GuardarEntrada(); //SAVE
+        }
         else if (equipaDeTeste != null && equipaDeTeste.Length > 0)
             IniciarEquipa(equipaDeTeste);
     }
@@ -80,6 +82,8 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
 
         AplicarEstado();
         GuardarNaSessao();
+        GuardarJogo.GuardarProgresso(idxAtivo, coracoesAtuais); //SAVE
+        GuardarJogo.LimparUsados(); 
     }
 
     //novo nível (ou game over): volta ao estado com que se entrou no nível
@@ -130,8 +134,8 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
         }
 
         Debug.Log(coracoesAtuais);
-
-        PelucheMorreu();
+        //PelucheMorreu();
+        StartCoroutine(MorrerRoutine());
     }
 
     void PelucheMorreu()
@@ -155,12 +159,9 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
 
     void MorteTotal()
     {
-        Debug.Log("Game Over! Todos os peluches esgotados.");
+        GuardarJogo.LimparCheckpoint(); //SAVE
 
-        if (CheckpointManager.checkpoint != null)
-            CheckpointManager.checkpoint.ReiniciarNivel();
-        else
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        SceneManager.LoadScene("Game Over");
     }
 
     void AplicarPeluche()
@@ -188,5 +189,54 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
 
         sr.enabled = true;
         imune = false;
+    }
+
+    IEnumerator MorrerRoutine()
+    {
+        sr.enabled = true;
+
+        if (animator != null)
+        {
+            animator.ResetTrigger("dead");
+            animator.SetTrigger("dead");
+        }
+
+        yield return new WaitForSecondsRealtime(0.5f);
+
+        PelucheMorreu();
+    }
+
+    //SAVE
+    void GuardarEntrada()
+    {
+        //veio de um "Continuar" com checkpoint: volta ao checkpoint
+        if (GuardarJogo.TomarCheckpointPendente(out Vector2 pos))
+        {
+            PlayerController.Instance.Teleportar(pos);
+
+            if (CheckpointManager.checkpoint != null)
+                CheckpointManager.checkpoint.DefinirPontoInicial(pos);
+
+            if (CameraFollow.Instance != null)
+                CameraFollow.Instance.SaltarParaAlvo();
+
+            return;
+        }
+
+        //início normal do nível: guarda a entrada (e apaga o checkpoint antigo)
+        GuardarJogo.GuardarProgresso(idxAtivo, coracoesAtuais);
+        GuardarJogo.LimparUsados();
+    }
+
+    //SAVE: chamado pelo CheckpointManager quando o jogador toca numa máquina de ponto
+    public void GuardarCheckpoint(Vector2 pos)
+    {
+        if (equipa == null) 
+            return;
+
+        string inventario = TryGetComponent(out Inventario inv) ? inv.Exportar() : "";
+        GuardarJogo.GuardarCheckpoint(pos, idxAtivo, coracoesAtuais, inventario);
+
+        InteracaoUI.Instance.MostrarDica("Progresso guardado", 2f);
     }
 }

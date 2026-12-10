@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ac95f7f96c9e9d418836cb33ea5a405, type: 3}
   m_Name: ChaveInglesa
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  nome: ChaveInglesa
-  sprite: {fileID: 0}
+  nome: Chave Inglesa
+  sprite: {fileID: 9012686680692632931, guid: b7f8d75702dea204bb00425eabb4aa9e, type: 3}

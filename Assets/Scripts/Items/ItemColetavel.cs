@@ -8,6 +8,13 @@ public class ItemColetavel : MonoBehaviour, IInteragivel
 
     public bool PodeInteragir => item != null;
 
+    void Awake() //SAVE
+    {
+        //SAVE: se o item já tinha sido apanhado antes do checkpoint guardado, não volta a aparecer
+        if (GuardarJogo.FoiUsado(this))
+            Destroy(gameObject);
+    }
+
     public void Interagir(GameObject player)
     {
         if (!player.TryGetComponent(out Inventario inventario)) 
@@ -16,9 +23,12 @@ public class ItemColetavel : MonoBehaviour, IInteragivel
         //se o inventário estiver cheio o item fica no cenário
         if (!inventario.AdicionarItem(item))
         {
+            Debug.Log(inventario);
             InteracaoUI.Instance.MostrarDica(mensagem, 2.5f);
             return;
         }
+
+        GuardarJogo.MarcarUsado(this); //SAVE
 
         if(mostrarMensagem)
         {

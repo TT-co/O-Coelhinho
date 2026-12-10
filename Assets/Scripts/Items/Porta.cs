@@ -17,8 +17,12 @@ public class Porta : MonoBehaviour, IInteragivel
 
     public bool PodeInteragir => true;
 
-
-
+    void Awake() //SAVE
+    {
+        //SAVE: uma porta que já tinha sido aberta antes do checkpoint guardado fica aberta
+        if (!mudaDeNivel && GuardarJogo.FoiUsado(this))
+            Destroy(gameObject);
+    }
 
     public void Interagir(GameObject player)
     {
@@ -31,11 +35,12 @@ public class Porta : MonoBehaviour, IInteragivel
             return;
         }
 
-        Debug.Log("Porta aberta com sucesso!");
-
-        if (mudaDeNivel)
+        if (mudaDeNivel) 
             GestorNiveis.Instance.IrPara(cenaDestino, pontoEscadas);
         else
+        {
+            GuardarJogo.MarcarUsado(this); //SAVE
             Destroy(gameObject);
+        }
     }
 }

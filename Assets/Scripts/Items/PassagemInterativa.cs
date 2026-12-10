@@ -30,6 +30,13 @@ public class PassagemInterativa : MonoBehaviour, IInteragivel
     void Awake()
     {
         desbloqueada = itemNecessario == null;
+
+        //SAVE: uma passagem que já tinha sido desbloqueada antes do checkpoint guardado fica desbloqueada
+        if (!desbloqueada && GuardarJogo.FoiUsado(this))
+        {
+            desbloqueada = true;
+            AplicarVisualDesbloqueada();
+        }
     }
 
     public void Interagir(GameObject player)
@@ -61,15 +68,21 @@ public class PassagemInterativa : MonoBehaviour, IInteragivel
         }
 
         desbloqueada = true;
-
-        if (visual != null)
-        {
-            if (spriteDesbloqueada != null) 
-                visual.sprite = spriteDesbloqueada;
-            else 
-                visual.color = corDesbloqueada;
-        }
+        
+        GuardarJogo.MarcarUsado(this); //SAVE
+        AplicarVisualDesbloqueada();
 
         aoDesbloquear?.Invoke();
+    }
+
+    void AplicarVisualDesbloqueada()
+    {
+        if (visual == null) 
+            return;
+
+        if (spriteDesbloqueada != null) 
+            visual.sprite = spriteDesbloqueada;
+        else 
+            visual.color = corDesbloqueada;
     }
 }

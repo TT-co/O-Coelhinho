@@ -40,9 +40,8 @@ public class HudVidas : MonoBehaviour
         }
     }
 
-    void AtualizarPeluches(Peluche[] equipa, int indiceAtivo)
+    void AtualizarPeluches(Peluche[] equipa, int idxAtivo)
     {
-        Debug.Log("estou aqui");
         int n = equipa.Length;
 
         for (int s = 0; s < slotsPeluches.Length; s++)
@@ -53,11 +52,51 @@ public class HudVidas : MonoBehaviour
 
             int k = n - 1 - s; //posição deste slot na ordem de jogo
             bool existe = k >= 0 && k < n;
+            bool visivel = existe && k >= idxAtivo;
 
-            slot.gameObject.SetActive(existe && k >= indiceAtivo);
+            slot.gameObject.SetActive(visivel);
 
-            if (existe)
-                slot.sprite = equipa[k].sprite;
+            if (!visivel)
+                continue;
+
+            Sprite sp = equipa[k].sprite;
+            slot.sprite = sp;
+            slot.preserveAspect = true;
+
+            bool ehAtivo = (k == idxAtivo);
+            slot.color = ehAtivo ? corAtivo : corInativo;
+
+            AplicarProporcao(slot, sp, ehAtivo);
         }
+    }
+
+    // Author: Claude AI
+    private float tamanhoBaseSlot = 28f; // referência base em pixels UI
+    private float escalaMinima = 0.7f;
+    private float escalaMaxima = 0.7f;
+    private float multiplicadorAtivo = 0.85f;
+    private float multiplicadorInativo = 0.85f;
+    private Color corAtivo = Color.white;
+    private Color corInativo = new Color(0.6f, 0.55f, 0.65f, 0.85f);
+
+    private void AplicarProporcao(Image slot, Sprite sp, bool ehAtivo)
+    {
+        if (sp == null)
+            return;
+
+        float w = Mathf.Max(1f, sp.rect.width);
+        float h = Mathf.Max(1f, sp.rect.height);
+        float maiorLado = Mathf.Max(w, h);
+
+        // Proporção controlada em relação ao tamanho original do sprite
+        float proporcao = Mathf.Clamp(maiorLado / Mathf.Max(1f, tamanhoBaseSlot), escalaMinima, escalaMaxima);
+        float destaque = ehAtivo ? multiplicadorAtivo : multiplicadorInativo;
+
+        float largura = w * proporcao;
+        float altura = h * proporcao;
+
+        slot.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, largura);
+        slot.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, altura);
+        slot.rectTransform.localScale = Vector3.one * destaque;
     }
 }

@@ -20,6 +20,8 @@ public class EfeitoFalhaEnergia : MonoBehaviour
 
     [SerializeField] private float velocidadeTransicao = 6f;
 
+    [SerializeField] private bool naZona = false;
+
     [Header("Centro do efeito")]
     [SerializeField] private Vector2 desvioAlvo = Vector2.zero;
 
@@ -28,6 +30,16 @@ public class EfeitoFalhaEnergia : MonoBehaviour
     private SecurityCamera[] camaras;
     private Coroutine transicao;
     private bool efeitoAtivo;
+
+    //efeito luzes e som
+    private float duracaoFlashes = 1.0f;
+    private int numeroFlashes = 3;
+    private float picoFlashIntensidade = 0.35f;
+
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip somFalha;
+    [SerializeField] private ParticleSystem[] faiscasTeto;
+
 
     void Start()
     {
@@ -64,41 +76,6 @@ public class EfeitoFalhaEnergia : MonoBehaviour
         AoMudarCamara(true);
     }
 
-    void OnDestroy()
-    {
-        if (camaras == null) 
-            return;
-
-        foreach (SecurityCamera c in camaras)
-            if (c != null) 
-                c.OnLigadaMudou -= AoMudarCamara;
-    }
-
-    void AoMudarCamara(bool ligada)
-    {
-        bool algumaDesligada = false;
-
-        foreach (SecurityCamera c in camaras)
-        {
-            if (c != null && !c.estaLigada)
-            {
-                algumaDesligada = true;
-                break;
-            }
-        }
-
-        if (algumaDesligada == efeitoAtivo) 
-            return;
-
-        efeitoAtivo = algumaDesligada;
-
-        if (transicao != null) 
-            StopCoroutine(transicao);
-
-        transicao = StartCoroutine(Animar(efeitoAtivo ? intensidadeFalha : intensidadeNormal,
-            efeitoAtivo ? suavidadeFalha : suavidadeNormal));
-    }
-
     //o centro segue o jogador enquanto o efeito estiver visível (inclui o desvanecer)
     void LateUpdate()
     {
@@ -114,6 +91,59 @@ public class EfeitoFalhaEnergia : MonoBehaviour
         vignette.center.Override(new Vector2(Mathf.Clamp01(vp.x), Mathf.Clamp01(vp.y)));
     }
 
+    void OnDestroy()
+    {
+        if (camaras == null) 
+            return;
+
+        foreach (SecurityCamera c in camaras)
+            if (c != null) 
+                c.OnLigadaMudou -= AoMudarCamara;
+    }
+
+    void AoMudarCamara(bool ligada)
+    {
+        bool algumaDesligada = false;
+
+        if(naZona) {
+            foreach (SecurityCamera c in camaras)
+            {
+                if (c != null && !c.estaLigada)
+                {
+                    algumaDesligada = true;
+                    break;
+                }
+            }
+
+            if (algumaDesligada == efeitoAtivo) 
+                return;
+
+            efeitoAtivo = algumaDesligada;
+
+            if (transicao != null) 
+                StopCoroutine(transicao);
+
+            if (efeitoAtivo)
+                transicao = StartCoroutine(SequenciaFalha());
+            else
+            {
+                PararFaiscas();
+                transicao = StartCoroutine(Animar(intensidadeNormal, suavidadeNormal));
+            }
+
+            transicao = StartCoroutine(Animar(efeitoAtivo ? intensidadeFalha : intensidadeNormal,
+                efeitoAtivo ? suavidadeFalha : suavidadeNormal));
+        }
+    }
+
+    public void ZonaInterior(bool dentro)
+    {
+        if (naZona == dentro)
+            return;
+
+        naZona = dentro;
+    }
+
     IEnumerator Animar(float alvoIntensidade, float alvoSuavidade)
     {
         while (Mathf.Abs(vignette.intensity.value - alvoIntensidade) > 0.01f)
@@ -126,5 +156,82 @@ public class EfeitoFalhaEnergia : MonoBehaviour
 
         vignette.intensity.value = alvoIntensidade;
         vignette.smoothness.value = alvoSuavidade;
+    }
+
+    public void DesativarVignette()
+    {
+        vignette.active = false;
+        return;
+    }
+
+
+    private IEnumerator SequenciaFalha()
+    {
+        if (audioSource != null && somFalha != null)
+            audioSource.PlayOneShot(somFalha);
+
+        TocarFaiscas();
+
+        if (vignette != null && numeroFlashes > 0 && duracaoFlashes > 0f)
+        {
+            float passo = duracaoFlashes / (numeroFlashes * 2f);
+            vignette.smoothness.value = Mathf.Max(suavidadeNormal, 0.45f);
+
+            for (int i = 0; i < numeroFlashes; i++)
+            {
+                float t = 0f;
+                while (t < passo)
+                {
+                    if (!efeitoAtivo)
+                    {
+                        PararFaiscas();
+                        yield break;
+                    }
+                    t += Time.deltaTime;
+                    vignette.intensity.value = Mathf.Lerp(intensidadeNormal, picoFlashIntensidade, t / passo);
+                    yield return null;
+                }
+
+                t = 0f;
+                while (t < passo)
+                {
+                    if (!efeitoAtivo)
+                    {
+                        PararFaiscas();
+                        yield break;
+                    }
+                    t += Time.deltaTime;
+                    vignette.intensity.value = Mathf.Lerp(picoFlashIntensidade, intensidadeNormal, t / passo);
+                    yield return null;
+                }
+            }
+        }
+
+        PararFaiscas();
+        yield return Animar(intensidadeFalha, suavidadeFalha);
+    }
+
+    private void TocarFaiscas()
+    {
+        if (faiscasTeto == null) 
+            return;
+
+        foreach (ParticleSystem ps in faiscasTeto)
+        {
+            if (ps != null)
+                ps.Play();
+        }
+    }
+
+    private void PararFaiscas()
+    {
+        if (faiscasTeto == null) 
+            return;
+
+        foreach (ParticleSystem ps in faiscasTeto)
+        {
+            if (ps != null)
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        }
     }
 }
