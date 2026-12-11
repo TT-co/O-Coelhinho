@@ -8,6 +8,9 @@ public class ItemColetavel : MonoBehaviour, IInteragivel
 
     public bool PodeInteragir => item != null;
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip som;
+
     void Awake() //SAVE
     {
         //SAVE: se o item já tinha sido apanhado antes do checkpoint guardado, não volta a aparecer
@@ -36,6 +39,13 @@ public class ItemColetavel : MonoBehaviour, IInteragivel
             InteracaoUI.Instance.MostrarDica("Apanhaste: " + nome, 2f);
         }
 
+        TocarSom(som);
         Destroy(gameObject);
+    }
+
+    public void TocarSom(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
     }
 }

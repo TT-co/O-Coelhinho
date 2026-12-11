@@ -154,3 +154,5 @@ MonoBehaviour:
   item: {fileID: 11400000, guid: 17b197c2650c71844a4514cb0b0acc99, type: 2}
   mostrarMensagem: 1
   mensagem: "Invent\xE1rio cheio!"
+  audioSource: {fileID: 0}
+  som: {fileID: 8300000, guid: 49e685da521e2ff41adee25cf777b13d, type: 3}

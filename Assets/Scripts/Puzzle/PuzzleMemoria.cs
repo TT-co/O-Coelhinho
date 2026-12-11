@@ -19,6 +19,10 @@ public class PuzzleMemoria : InteracaoPuzzle
     private bool aMostrarSequencia = false;
     private int idxVitorias = 0;
 
+    [SerializeField] private AudioClip somBtn;
+
+
+
     protected override void AoAbrir()
     {
         if (painelUI == null) 
@@ -74,6 +78,7 @@ public class PuzzleMemoria : InteracaoPuzzle
 
         idxVitorias++;
         barraEnergia.sprite = barrasEnergia[idxVitorias];
+        TocarSom(somVitoria);
 
         if (idxVitorias >= sequenciasNecessarias)
             StartCoroutine(FinalizarComSucesso());
@@ -93,6 +98,7 @@ public class PuzzleMemoria : InteracaoPuzzle
 
         foreach (int index in sequenciaCorreta)
         {
+            TocarSom(somBtn);
             botoesCores[index].image.color = Color.white;
             yield return new WaitForSecondsRealtime(0.6f);
 
@@ -105,6 +111,7 @@ public class PuzzleMemoria : InteracaoPuzzle
 
     IEnumerator FeedbackErro()
     {
+        TocarSom(somErro);
         idxVitorias = 0;
         barraEnergia.sprite = barrasEnergia[0];
 
@@ -126,7 +133,7 @@ public class PuzzleMemoria : InteracaoPuzzle
 
     IEnumerator FinalizarComSucesso()
     {
-        //aMostrarSequencia = true;
+        TocarSom(somVitoria);
         yield return new WaitForSecondsRealtime(0.5f);
 
         ConcluirPuzzle(); //fecha o painel, liberta o jogador e dispara o UnityEvent

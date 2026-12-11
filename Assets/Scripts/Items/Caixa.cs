@@ -24,6 +24,9 @@ public class Caixa : MonoBehaviour, IInteragivel
     public float DistanciaMaxima => distanciaMaxima;
     public bool PodeInteragir => !agarrada;
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip som;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -66,5 +69,11 @@ public class Caixa : MonoBehaviour, IInteragivel
     {
         Debug.Log("teste");
         rb.linearVelocity = new Vector2(velocidade, rb.linearVelocity.y);
+    }
+
+    public void TocarSom(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
     }
 }

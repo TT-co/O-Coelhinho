@@ -23,6 +23,10 @@ public class PainelEletrico : MonoBehaviour, IInteragivel
 
     public bool PodeInteragir => !energiaRestaurada;
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip som;
+
+
     void Start()
     {
         AtualizarIndicadores();
@@ -47,6 +51,7 @@ public class PainelEletrico : MonoBehaviour, IInteragivel
         }
 
         energiaRestaurada = true;
+        TocarSom(som);
         //EfeitoFalhaEnergia.DesativarVignette();
 
         if (alavancaVisual != null && spriteAlavancaBaixo != null)
@@ -66,5 +71,11 @@ public class PainelEletrico : MonoBehaviour, IInteragivel
 
         if (luzValvulaB != null)
             luzValvulaB.color = bOk ? corLigada : corDesligada;
+    }
+
+    public void TocarSom(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
     }
 }

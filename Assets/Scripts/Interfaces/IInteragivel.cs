@@ -8,4 +8,5 @@ public interface IInteragivel
 {
     void Interagir(GameObject interagidor);
     bool PodeInteragir { get; }
+    void TocarSom(AudioClip clip);
 }

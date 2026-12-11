@@ -40,7 +40,8 @@ public class PlayerController : MonoBehaviour
 
     //Animação
     [SerializeField] private Animator animator;
-
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip somMover, somSaltar;
 
 
     void Awake()
@@ -116,7 +117,13 @@ public class PlayerController : MonoBehaviour
         bool agarrado = caixa != null;
         float velocidadeAtual = agarrado ? velocidade * caixa.FatorVelocidade : velocidade;
 
-        animator.SetBool("isWalking", h!= 0);
+        if(h!=0) {
+            animator.SetBool("isWalking", true);
+            TocarSom(somMover);
+        }
+        else
+            animator.SetBool("isWalking", false);
+
         animator.SetBool("isPushing", agarrado);
 
         rb.linearVelocity = new Vector2(h * velocidade, rb.linearVelocity.y);
@@ -128,6 +135,7 @@ public class PlayerController : MonoBehaviour
         {
             saltoPedido = false;
             if (noChao) {
+                TocarSom(somSaltar);
                 animator.SetBool("isJumping", true);
                 rb.AddForce(Vector2.up * forcaSalto, ForceMode2D.Impulse);
             }
@@ -172,7 +180,6 @@ public class PlayerController : MonoBehaviour
     //chamado pela Caixa quando o jogador carrega em E junto dela
     public void AgarrarCaixa(Caixa c)
     {
-        Debug.Log("CAIXA");
         caixa = c;
         caixa.Agarrar();
         saltoPedido = false;
@@ -188,6 +195,11 @@ public class PlayerController : MonoBehaviour
 
         caixa.Largar();
         caixa = null;
+    }
+
+    private void TocarSom(AudioClip clip)
+    {
+        audioSource.PlayOneShot(clip);
     }
 
 }

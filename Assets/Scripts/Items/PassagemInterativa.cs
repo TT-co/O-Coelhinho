@@ -26,6 +26,11 @@ public class PassagemInterativa : MonoBehaviour, IInteragivel
 
     public bool PodeInteragir => true;
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip somAberto;
+    [SerializeField] private AudioClip somFechado;
+
+
 
     void Awake()
     {
@@ -63,11 +68,15 @@ public class PassagemInterativa : MonoBehaviour, IInteragivel
 
         if (!temItem)
         {
+            if(somFechado != null)
+                TocarSom(somFechado);
+                
             InteracaoUI.Instance.MostrarDica(mensagem);
             return;
         }
 
         desbloqueada = true;
+        TocarSom(somAberto);
         
         GuardarJogo.MarcarUsado(this); //SAVE
         AplicarVisualDesbloqueada();
@@ -84,5 +93,11 @@ public class PassagemInterativa : MonoBehaviour, IInteragivel
             visual.sprite = spriteDesbloqueada;
         else 
             visual.color = corDesbloqueada;
+    }
+
+    public void TocarSom(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
     }
 }

@@ -9,19 +9,30 @@ public class EmissorLaser : MonoBehaviour
     [Header("Configuração do Raio")]
     [SerializeField] private float distanciaMaxima = 15f;
     [SerializeField] private LayerMask camadasBloqueio; // Chão, paredes, caixas
-    [SerializeField] private string tagJogador = "Player";
+    private string tagJogador = "Player";
+
+    private bool energiaLigada = true;
 
     private bool laserAtivo = true;
+
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip som;
+
 
     void Update()
     {
         if (!laserAtivo || pontoDisparo == null)
         {
-            linhaLaser?.enabled = false;
+            if (linhaLaser != null)
+                linhaLaser.enabled = false;
+
             return;
         }
 
-        linhaLaser?.enabled = true;
+        if (linhaLaser != null)
+            linhaLaser.enabled = true;
+
+        TocarSom(som);
 
         Vector2 origem = pontoDisparo.position;
         Vector2 direcao = pontoDisparo.right;
@@ -36,7 +47,7 @@ public class EmissorLaser : MonoBehaviour
         RaycastHit2D hitJogador = Physics2D.Raycast(origem, direcao, distanciaAteObstaculo);
         if (hitJogador.collider != null && hitJogador.collider.CompareTag(tagJogador))
         {
-            hitJogador.collider.GetComponent<VidaJogador>()?.ReceberDano();
+            hitJogador.collider.GetComponent<PlayerHealth>()?.ReceberDano(1);
             Debug.Log("Jogador atingido pelo laser!");
         }
 
@@ -52,10 +63,38 @@ public class EmissorLaser : MonoBehaviour
     public void DefinirLaserAtivo(bool ativo)
     {
         laserAtivo = ativo;
+        if (!laserAtivo && linhaLaser != null)
+            linhaLaser.enabled = false;
+    }
+
+    // Chamar quando o painel elétrico desligar a energia da sala/zona
+    public void DesligarEnergia()
+    {
+        energiaLigada = false;
+        AtualizarEstado();
+    }
+
+    private void AtualizarEstado()
+    {
+        bool ativo = energiaLigada;
+
+        DefinirLaserAtivo(ativo);
+        
+        if (!ativo)
+            desligarLaser();
     }
 
     public void desligarLaser()
     {
-        linhaLaser.enabled = false;
+        laserAtivo = false;
+
+        if (linhaLaser != null)
+            linhaLaser.enabled = false;
+    }
+
+    public void TocarSom(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
     }
 }

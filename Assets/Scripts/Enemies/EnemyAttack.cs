@@ -29,6 +29,7 @@ public class EnemyAttack : MonoBehaviour
         if (Time.time < proximoDisparo) 
             return;
 
+        //TocarSom(somAtaque);
         proximoDisparo = Time.time + tempoEntreDisparos;
 
         Disparar(alvo.position);

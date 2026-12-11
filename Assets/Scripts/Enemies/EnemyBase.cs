@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 
 [RequireComponent(typeof(SpriteRenderer), typeof(Rigidbody2D), typeof(EnemyAttack))]
 public abstract class EnemyBase : MonoBehaviour, IDanificavel, IResetavel
@@ -20,6 +21,11 @@ public abstract class EnemyBase : MonoBehaviour, IDanificavel, IResetavel
 
     private int vidaAtual;
     private bool invocado; //nasceu de um alarme/objeto: é destruído ao voltar ao checkpoint
+
+    [SerializeField] protected AudioSource audioSource;
+    [SerializeField] protected AudioClip somMover;
+    [SerializeField] protected AudioClip somAtaque;
+    [SerializeField] protected AudioClip somDano;
 
     protected virtual void Awake()
     {
@@ -67,17 +73,20 @@ public abstract class EnemyBase : MonoBehaviour, IDanificavel, IResetavel
 
     public virtual void ReceberDano(int dano)
     {
+        TocarSom(somDano);
         vidaAtual -= dano;
 
         if (vidaAtual <= 0)
-            Morrer();
+            StartCoroutine(Morrer());
     }
 
-    protected virtual void Morrer()
+    IEnumerator Morrer()
     {
         animator.SetTrigger("dead");
+        yield return new WaitForSecondsRealtime(0.5f);
+
         if (invocado || !respawnCheckpoint) {
-            animator.SetTrigger("dead");
+            Destroy(gameObject);
         }
         else
             gameObject.SetActive(false); //fica desativado e volta no próximo reset
@@ -104,6 +113,7 @@ public abstract class EnemyBase : MonoBehaviour, IDanificavel, IResetavel
 
     protected void MoverHorizontalmenteAte(float alvoX)
     {
+        TocarSom(somMover);
         float dx = alvoX - rb.position.x;
         float vx = Mathf.Clamp(dx / Time.fixedDeltaTime, -velocidade, velocidade);
         rb.linearVelocity = new Vector2(vx, rb.linearVelocity.y);
@@ -117,5 +127,11 @@ public abstract class EnemyBase : MonoBehaviour, IDanificavel, IResetavel
             sr.flipX = false;
         else if (dx < -0.01f) 
             sr.flipX = true;
+    }
+
+    public void TocarSom(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
     }
 }

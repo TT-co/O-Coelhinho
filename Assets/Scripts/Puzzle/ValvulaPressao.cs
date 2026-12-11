@@ -24,6 +24,9 @@ public class ValvulaPressao : MonoBehaviour, IInteragivel
     public bool EstaNoAlvo => !aRodar && estadoAtual == estadoAlvo;
     public bool PodeInteragir => !aRodar;
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip som;
+
     void Start()
     {
         estadoAtual = Mathf.Clamp(estadoInicial, 0, Mathf.Max(1, numEstados) - 1);
@@ -51,6 +54,7 @@ public class ValvulaPressao : MonoBehaviour, IInteragivel
     {
         aRodar = true;
         EstadoJogo.BloquearApenasInput();
+        TocarSom(som);
 
         estadoAtual = (estadoAtual + 1) % Mathf.Max(1, numEstados);
 
@@ -79,5 +83,11 @@ public class ValvulaPressao : MonoBehaviour, IInteragivel
     {
         Transform alvo = roda != null ? roda : transform;
         alvo.localRotation = Quaternion.Euler(0f, 0f, -estadoAtual * angRotacao);
+    }
+
+    public void TocarSom(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
     }
 }

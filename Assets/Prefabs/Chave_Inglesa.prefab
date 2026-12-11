@@ -108,6 +108,8 @@ MonoBehaviour:
   item: {fileID: 11400000, guid: 786afc39eb7c8be42aefb45794565f89, type: 2}
   mostrarMensagem: 1
   mensagem: "Invent\xE1rio cheio!"
+  audioSource: {fileID: 0}
+  som: {fileID: 8300000, guid: 49e685da521e2ff41adee25cf777b13d, type: 3}
 --- !u!61 &225793465056249511
 BoxCollider2D:
   m_ObjectHideFlags: 0

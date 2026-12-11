@@ -56,7 +56,7 @@ public class EnemyPatrol : EnemyBase
     void Patrulhar()
     {
         float destinoX = DestinoX;
-
+        TocarSom(somMover);
         MoverHorizontalmenteAte(destinoX);
         VirarSpritePara(destinoX);
 

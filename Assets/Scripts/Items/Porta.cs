@@ -17,6 +17,10 @@ public class Porta : MonoBehaviour, IInteragivel
 
     public bool PodeInteragir => true;
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip somAberto;
+    [SerializeField] private AudioClip somFechado;
+
     void Awake() //SAVE
     {
         //SAVE: uma porta que já tinha sido aberta antes do checkpoint guardado fica aberta
@@ -31,10 +35,12 @@ public class Porta : MonoBehaviour, IInteragivel
 
         if (!inventario.UsarItem(chave))
         {
+            TocarSom(somFechado);
             InteracaoUI.Instance.MostrarDica(mensagem);
             return;
         }
 
+        TocarSom(somAberto);
         if (mudaDeNivel) 
             GestorNiveis.Instance.IrPara(cenaDestino, pontoEscadas);
         else
@@ -42,5 +48,11 @@ public class Porta : MonoBehaviour, IInteragivel
             GuardarJogo.MarcarUsado(this); //SAVE
             Destroy(gameObject);
         }
+    }
+
+    public void TocarSom(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
     }
 }

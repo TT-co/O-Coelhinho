@@ -153,4 +153,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MaquinaPonto
   spriteInativa: {fileID: 1656013618358067473, guid: cff7e17add1e8c947b985ed87c60c04c, type: 3}
   spriteAtiva: {fileID: -6691972924466912492, guid: cff7e17add1e8c947b985ed87c60c04c, type: 3}
-  somBaterPonto: {fileID: 0}
+  audioSource: {fileID: 0}
+  som: {fileID: 8300000, guid: a17e4e44c8686ce4fa4ba4a2f76b13ce, type: 3}

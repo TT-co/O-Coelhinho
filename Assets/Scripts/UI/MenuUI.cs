@@ -7,7 +7,8 @@ using System.Collections;
 public class MenuUI: MonoBehaviour
 {
     [Header("Cenas")]
-    [SerializeField] private string cenaInicial = "Nivel2 1";
+    [SerializeField] private string cenaIntro = "CenaIntro";
+    [SerializeField] private string cenaInicial = "Nivel 1";
     [SerializeField] private string cenaMenu = "Menu Inicial";
 
 
@@ -218,7 +219,7 @@ public class MenuUI: MonoBehaviour
     {
         GuardarJogo.ApagarSave();
         LimparEstadoDeJogo();
-        CarregarCena(cenaInicial);
+        CarregarCena(cenaIntro);
     }
 
     public void Sair()

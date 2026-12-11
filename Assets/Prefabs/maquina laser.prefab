@@ -257,7 +257,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4263768305108598592, guid: 02dbd15dae0efd9488352e317f8c176a, type: 3}
+  m_Sprite: {fileID: 6272632073568869858, guid: 4f1f43aa1b7ee7c47859cd4df40ae3a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -284,5 +284,6 @@ MonoBehaviour:
   distanciaMaxima: 25
   camadasBloqueio:
     serializedVersion: 2
-    m_Bits: 0
-  tagJogador: Player
+    m_Bits: 256
+  audioSource: {fileID: 0}
+  som: {fileID: 8300000, guid: 0fdd898d37696424b84852127806e9fe, type: 3}

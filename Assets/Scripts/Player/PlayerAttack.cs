@@ -20,6 +20,8 @@ public class PlayerAttack : MonoBehaviour
     private float proximoAtaque;
 
     [SerializeField] private Animator animator;
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip som;
 
     void Awake()
     {
@@ -65,10 +67,9 @@ public class PlayerAttack : MonoBehaviour
 
     void Atacar()
     {
-        // TO DO : GARANTIR QUE O ATAQUE FUNCIONA NUM ESTADO DE SALTO TAMBÉM
         animator.SetTrigger("attack");
         proximoAtaque = Time.time + tempoEntreAtaques;
-        //Debug.Log("ATACARRRR");
+        TocarSom(som);
 
         int n = Physics2D.OverlapCircle(pontoAtaque.position, raioAtaque, filtro, alvos);
 
@@ -88,5 +89,11 @@ public class PlayerAttack : MonoBehaviour
 
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(pontoAtaque.position, raioAtaque);
+    }
+
+    public void TocarSom(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
     }
 }

@@ -35,6 +35,10 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
     private Animator animator;
     private RuntimeAnimatorController controladorBase; //o controller original do Animator
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip som;
+
+
     void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
@@ -125,6 +129,7 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
             return;
 
         coracoesAtuais-=dano;
+        TocarSom(som);
 
         if (coracoesAtuais > 0)
         {
@@ -205,6 +210,13 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
 
         PelucheMorreu();
     }
+
+    public void TocarSom(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
+    }
+
 
     //SAVE
     void GuardarEntrada()

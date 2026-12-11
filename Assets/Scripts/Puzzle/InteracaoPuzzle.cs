@@ -19,6 +19,10 @@ public abstract class InteracaoPuzzle : MonoBehaviour, IInteragivel
     public bool PodeInteragir => !puzzleResolvido;
     private bool restaurado; //SAVE: já estava resolvido no checkpoint guardado
 
+    [SerializeField] protected AudioSource audioSource;
+    [SerializeField] protected AudioClip somVitoria;
+    [SerializeField] protected AudioClip somErro;
+
 
     //SAVE: as subclasses não devem definir Awake nem Start (usam AoAbrir / AtualizarPuzzle / AoFechar)
     void Awake()
@@ -106,5 +110,11 @@ public abstract class InteracaoPuzzle : MonoBehaviour, IInteragivel
         //se o objeto for destruído com o painel aberto, não deixar o jogo preso em pausa
         if (interfaceAberta)
             EstadoJogo.Libertar();
+    }
+
+    public void TocarSom(AudioClip clip)
+    {
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
     }
 }
