@@ -473,11 +473,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1831361885413511132, guid: 376eef9dae78f984f9676dfc32980484, type: 3}
       propertyPath: m_Size.x
-      value: 0.77539635
+      value: 0.7739078
+      objectReference: {fileID: 0}
+    - target: {fileID: 1831361885413511132, guid: 376eef9dae78f984f9676dfc32980484, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1831361885413511132, guid: 376eef9dae78f984f9676dfc32980484, type: 3}
       propertyPath: m_Offset.x
-      value: -0.0061789304
+      value: -0.0054346323
+      objectReference: {fileID: 0}
+    - target: {fileID: 1831361885413511132, guid: 376eef9dae78f984f9676dfc32980484, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4626453889614140133, guid: 376eef9dae78f984f9676dfc32980484, type: 3}
       propertyPath: m_LocalPosition.x
@@ -529,10 +537,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6670701149753146355, guid: 376eef9dae78f984f9676dfc32980484, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 339218412}
-    - targetCorrespondingSourceObject: {fileID: 6670701149753146355, guid: 376eef9dae78f984f9676dfc32980484, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 339218411}
+      addedObject: {fileID: 339218414}
   m_SourcePrefab: {fileID: 100100000, guid: 376eef9dae78f984f9676dfc32980484, type: 3}
 --- !u!1001 &82184979
 PrefabInstance:
@@ -2380,7 +2385,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6670701149753146355, guid: 376eef9dae78f984f9676dfc32980484, type: 3}
   m_PrefabInstance: {fileID: 51078110}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &339218411
+--- !u!114 &339218414
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2389,40 +2394,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 339218407}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 637d43c94ad9a6e4bab4d11928d4524e, type: 3}
+  m_Script: {fileID: 11500000, guid: 0345c954ef7621a4b95e61e7c3a22a12, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Caixa
-  fatorVelocidade: 0.5
-  distanciaMaxima: 2.5
+  m_EditorClassIdentifier: Assembly-CSharp::ItemColetavel
+  item: {fileID: 11400000, guid: 7480fd60de32b08459c9e0d21c8e4f81, type: 2}
+  mostrarMensagem: 1
+  mensagem: "Invent\xE1rio cheio!"
   audioSource: {fileID: 0}
   som: {fileID: 0}
---- !u!50 &339218412
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 339218407}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 4
 --- !u!1 &351308156
 GameObject:
   m_ObjectHideFlags: 0
@@ -19074,7 +19053,7 @@ MonoBehaviour:
   fatorVelocidade: 0.5
   distanciaMaxima: 2.5
   audioSource: {fileID: 0}
-  som: {fileID: 0}
+  somArrastar: {fileID: 0}
 --- !u!61 &1941700197
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -19868,6 +19847,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1962483013}
     m_Modifications:
+    - target: {fileID: 3477420771419931516, guid: 57965d02d95d42a4faf5001a1d58d435, type: 3}
+      propertyPath: objetoCaixa
+      value: 
+      objectReference: {fileID: 339218407}
+    - target: {fileID: 3477420771419931516, guid: 57965d02d95d42a4faf5001a1d58d435, type: 3}
+      propertyPath: pontoColocacao
+      value: 
+      objectReference: {fileID: 2015587569}
     - target: {fileID: 3477420771419931516, guid: 57965d02d95d42a4faf5001a1d58d435, type: 3}
       propertyPath: lasersAssociados.Array.size
       value: 2

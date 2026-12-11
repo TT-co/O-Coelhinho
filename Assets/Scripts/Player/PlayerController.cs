@@ -86,9 +86,6 @@ public class PlayerController : MonoBehaviour
         if (input.SaltoPressionado && noChao && caixa == null)
             saltoPedido = true;
 
-        if (temporizadorPasso > 0f)
-            temporizadorPasso -= Time.deltaTime;
-
         if (caixa != null)
         {
             float dist = Vector2.Distance(transform.position, caixa.transform.position);
