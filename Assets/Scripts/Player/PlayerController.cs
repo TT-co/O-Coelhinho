@@ -38,6 +38,7 @@ public class PlayerController : MonoBehaviour
     private Caixa caixa;
     public bool AgarrandoCaixa => caixa != null;
 
+
     //Animação
     [SerializeField] private Animator animator;
     [SerializeField] private AudioSource audioSource;
@@ -72,22 +73,36 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        //larga a caixa quando o E é solto
-        if (caixa != null && !input.InteragirSegurado)
-            caixa = null;
+        // larga a caixa quando o E é solto ou se afastar demasiado
+        if (caixa != null)
+        {
+            float dist = Vector2.Distance(transform.position, caixa.transform.position);
+            if (!input.InteragirSegurado || dist > caixa.DistanciaMaxima)
+            {
+                LargarCaixa();
+            }
+        }
 
         if (input.SaltoPressionado && noChao && caixa == null)
             saltoPedido = true;
 
-        //agarrado a uma caixa o jogador não se vira
-        if (caixa != null)
-            return;
+        if (temporizadorPasso > 0f)
+            temporizadorPasso -= Time.deltaTime;
 
-        float h = input.Horizontal;
-        
-        if (h > 0f) 
+        if (caixa != null)
+        {
+            float dist = Vector2.Distance(transform.position, caixa.transform.position);
+            if (!input.InteragirSegurado || dist > caixa.DistanciaMaxima)
+            {
+                LargarCaixa();
+            }
+        }
+
+        float h = Horizontal;
+
+        if (h > 0f)
             sr.flipX = false;
-        else if (h < 0f) 
+        else if (h < 0f)
             sr.flipX = true;
     }
 
@@ -117,19 +132,17 @@ public class PlayerController : MonoBehaviour
         bool agarrado = caixa != null;
         float velocidadeAtual = agarrado ? velocidade * caixa.FatorVelocidade : velocidade;
 
-        if(h!=0) {
-            animator.SetBool("isWalking", true);
-            TocarSom(somMover);
+        if (agarrado)
+        {
+            // O jogador anda à velocidade reduzida e a caixa acompanha exatamente o mesmo deslocamento X
+            float vx = h * velocidadeAtual;
+            rb.linearVelocity = new Vector2(vx, rb.linearVelocity.y);
+            caixa.MoverDeltaX(vx * Time.fixedDeltaTime);
         }
         else
-            animator.SetBool("isWalking", false);
-
-        animator.SetBool("isPushing", agarrado);
-
-        rb.linearVelocity = new Vector2(h * velocidade, rb.linearVelocity.y);
-
-        if (agarrado)
-            caixa.Mover(h * velocidadeAtual);
+        {
+            rb.linearVelocity = new Vector2(h * velocidadeAtual, rb.linearVelocity.y);
+        }
 
         if (saltoPedido)
         {
