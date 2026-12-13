@@ -2,56 +2,68 @@ using UnityEngine;
 
 public class EmissorLaser : MonoBehaviour
 {
-    [Header("Referências")]
     [SerializeField] private Transform pontoDisparo;
     [SerializeField] private LineRenderer linhaLaser;
 
-    [Header("Configuração do Raio")]
     [SerializeField] private float distanciaMaxima = 15f;
-    [SerializeField] private LayerMask camadasBloqueio; // Chão, paredes, caixas
-    private string tagJogador = "Player";
-
-    private bool energiaLigada = true;
-
-    private bool laserAtivo = true;
+    [SerializeField] private LayerMask camadasBloqueio;
+    [SerializeField] private int dano = 1;
+    [SerializeField] private float intervaloDano = 0.5f;
 
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip som;
 
+    private bool energiaLigada = true;
+    private bool laserAtivo = true;
+    private float proximoDano;
+    private bool somTocado;
 
     void Update()
     {
-        if (!laserAtivo || pontoDisparo == null)
+        if (!laserAtivo || !energiaLigada || pontoDisparo == null)
         {
             if (linhaLaser != null)
                 linhaLaser.enabled = false;
 
+            somTocado = false;
             return;
         }
 
         if (linhaLaser != null)
             linhaLaser.enabled = true;
 
-        TocarSom(som);
+        if (!somTocado && audioSource != null && som != null)
+        {
+            audioSource.PlayOneShot(som);
+            somTocado = true;
+        }
 
         Vector2 origem = pontoDisparo.position;
         Vector2 direcao = pontoDisparo.right;
 
-        // Deteta o primeiro obstáculo (chão, parede ou caixa)
         RaycastHit2D hitObstaculo = Physics2D.Raycast(origem, direcao, distanciaMaxima, camadasBloqueio);
         Vector2 pontoFim = hitObstaculo.collider != null ? hitObstaculo.point : origem + direcao * distanciaMaxima;
+        float distancia = Vector2.Distance(origem, pontoFim);
 
-        float distanciaAteObstaculo = Vector2.Distance(origem, pontoFim);
-
-        // Verifica se o jogador está no caminho antes do obstáculo
-        RaycastHit2D hitJogador = Physics2D.Raycast(origem, direcao, distanciaAteObstaculo);
-        if (hitJogador.collider != null && hitJogador.collider.CompareTag(tagJogador))
+        RaycastHit2D[] hits = Physics2D.RaycastAll(origem, direcao, distancia);
+        for (int i = 0; i < hits.Length; i++)
         {
-            hitJogador.collider.GetComponent<PlayerHealth>()?.ReceberDano(1);
-            Debug.Log("Jogador atingido pelo laser!");
+            Collider2D col = hits[i].collider;
+            if (col == null || col.transform == transform || col.transform.IsChildOf(transform))
+                continue;
+
+            IDanificavel alvo = col.GetComponentInParent<IDanificavel>();
+            if (alvo != null)
+            {
+                if (Time.time >= proximoDano)
+                {
+                    alvo.ReceberDano(dano);
+                    proximoDano = Time.time + intervaloDano;
+                }
+                break;
+            }
         }
 
-        //atualiza o visual do feixe
         if (linhaLaser != null)
         {
             linhaLaser.positionCount = 2;
@@ -63,38 +75,27 @@ public class EmissorLaser : MonoBehaviour
     public void DefinirLaserAtivo(bool ativo)
     {
         laserAtivo = ativo;
-        if (!laserAtivo && linhaLaser != null)
-            linhaLaser.enabled = false;
+        if (!laserAtivo)
+        {
+            somTocado = false;
+            if (linhaLaser != null)
+                linhaLaser.enabled = false;
+        }
     }
 
-    // Chamar quando o painel elétrico desligar a energia da sala/zona
     public void DesligarEnergia()
     {
         energiaLigada = false;
-        AtualizarEstado();
+        DefinirLaserAtivo(false);
     }
 
-    private void AtualizarEstado()
+    public void LigarEnergia()
     {
-        bool ativo = energiaLigada;
-
-        DefinirLaserAtivo(ativo);
-        
-        if (!ativo)
-            desligarLaser();
+        energiaLigada = true;
     }
 
     public void desligarLaser()
     {
-        laserAtivo = false;
-
-        if (linhaLaser != null)
-            linhaLaser.enabled = false;
-    }
-
-    public void TocarSom(AudioClip clip)
-    {
-        if (audioSource != null && clip != null)
-            audioSource.PlayOneShot(clip);
+        DefinirLaserAtivo(false);
     }
 }

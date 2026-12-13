@@ -11,7 +11,7 @@ public class PlayerController : MonoBehaviour
 
     [Header("Movimento")]
     private float velocidade = 5f;
-    [SerializeField] private float forcaSalto = 6f;
+    [SerializeField] private float forcaSalto = 7f;
 
     [Header("Chão")]
     [SerializeField] private LayerMask camadaChao;

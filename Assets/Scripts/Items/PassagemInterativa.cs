@@ -46,7 +46,7 @@ public class PassagemInterativa : MonoBehaviour, IInteragivel
 
     public void Interagir(GameObject player)
     {
-        if (!desbloqueada)
+        if (!desbloqueada || (itemNecessario == null && destino == null))
         {
             TentarDesbloquear(player); //o jogador carrega outra vez em E para passar
             return;
@@ -61,12 +61,12 @@ public class PassagemInterativa : MonoBehaviour, IInteragivel
         if (!player.TryGetComponent(out Inventario inventario)) { 
             return;
         }
-
+        
         bool temItem = consumirItem
             ? inventario.UsarItem(itemNecessario)
             : inventario.ItemSelecionadoE(itemNecessario);
 
-        if (!temItem)
+        if ((!temItem && itemNecessario!=null))
         {
             if(somFechado != null)
                 TocarSom(somFechado);
@@ -74,14 +74,16 @@ public class PassagemInterativa : MonoBehaviour, IInteragivel
             InteracaoUI.Instance.MostrarDica(mensagem);
             return;
         }
-
+        
         desbloqueada = true;
         TocarSom(somAberto);
-        
-        GuardarJogo.MarcarUsado(this); //SAVE
-        AplicarVisualDesbloqueada();
 
+        if(temItem)
+            GuardarJogo.MarcarUsado(this); //SAVE
+    
+        AplicarVisualDesbloqueada();
         aoDesbloquear?.Invoke();
+        
     }
 
     void AplicarVisualDesbloqueada()

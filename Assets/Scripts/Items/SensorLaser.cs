@@ -1,80 +1,76 @@
-using System.Collections.Generic;
 using UnityEngine;
 
-public class SensorLaser : MonoBehaviour, IInteragivel
+[RequireComponent(typeof(Collider2D))]
+public class SensorLaser : MonoBehaviour
 {
     [SerializeField] private EmissorLaser[] lasersAssociados;
-  
-    [SerializeField] private bool permitirColocarComE = true;
-    [SerializeField] private GameObject objetoCaixa;
-    [SerializeField] private Transform pontoColocacao;
-
-    [SerializeField] private bool aceitarJogador = true;
-    [SerializeField] private bool aceitarCaixa = true;
-    [SerializeField] private bool aceitarEnemy = true;
-    [SerializeField] private string tagJogador = "Player";
-
-    private readonly HashSet<Collider2D> ativadoresAtivos = new HashSet<Collider2D>();
-    private bool caixaColocadaManualmente;
-
-    public bool PodeInteragir => permitirColocarComE && !caixaColocadaManualmente && objetoCaixa != null;
+    [SerializeField] private float tempoAposSair = 2f;
 
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip som;
 
+    private bool emCima;
+    private float temporizador;
 
-    public void Interagir(GameObject interagidor)
+    void Awake()
     {
-        if (!PodeInteragir)
+        GetComponent<Collider2D>().isTrigger = true;
+    }
+
+    void Update()
+    {
+        if (emCima || temporizador <= 0f)
             return;
 
-        Vector3 destino = pontoColocacao != null ? pontoColocacao.position : transform.position;
-        objetoCaixa.transform.position = destino;
-        objetoCaixa.SetActive(true);
-
-        caixaColocadaManualmente = true;
-        AtualizarLasers();
+        temporizador -= Time.deltaTime;
+        if (temporizador <= 0f)
+        {
+            temporizador = 0f;
+            DefinirLasers(true);
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (!PodeAtivar(other))
+        if (other.transform == transform || other.transform.IsChildOf(transform))
             return;
 
-        ativadoresAtivos.Add(other);
-        AtualizarLasers();
+        emCima = true;
+        temporizador = 0f;
+        DefinirLasers(false);
+
+        if (audioSource != null && som != null)
+            audioSource.PlayOneShot(som);
+    }
+
+    void OnTriggerStay2D(Collider2D other)
+    {
+        if (other.transform == transform || other.transform.IsChildOf(transform))
+            return;
+
+        emCima = true;
+        temporizador = 0f;
+        DefinirLasers(false);
     }
 
     void OnTriggerExit2D(Collider2D other)
     {
-        if (ativadoresAtivos.Remove(other))
-            AtualizarLasers();
+        if (other.transform == transform || other.transform.IsChildOf(transform))
+            return;
+
+        emCima = false;
+        temporizador = tempoAposSair;
     }
 
-    private bool PodeAtivar(Collider2D other)
+    private void DefinirLasers(bool ativo)
     {
-        if (aceitarJogador && other.CompareTag(tagJogador))
-            return true;
-
-        if (aceitarCaixa && (other.GetComponent<Caixa>() != null || other.GetComponentInParent<Caixa>() != null))
-            return true;
-
-        return false;
-    }
-
-    private void AtualizarLasers()
-    {
-        bool deveDesligar = caixaColocadaManualmente || ativadoresAtivos.Count > 0;
+        if (lasersAssociados == null)
+            return;
 
         foreach (EmissorLaser laser in lasersAssociados)
         {
             if (laser != null)
-                laser.DefinirLaserAtivo(!deveDesligar);
+                laser.DefinirLaserAtivo(ativo);
         }
-    }
-
-    public void TocarSom(AudioClip clip)
-    {
-        audioSource.PlayOneShot(clip);
     }
 }

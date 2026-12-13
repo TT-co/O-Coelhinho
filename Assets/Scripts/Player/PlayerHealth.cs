@@ -38,6 +38,9 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip som;
 
+    public int CoracoesAtuais => coracoesAtuais;
+    public event Action OnPelucheMorreu;
+
 
     void Awake()
     {

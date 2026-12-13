@@ -35,15 +35,11 @@ public class CameraFollow : MonoBehaviour, IResetavel
     private float avancoAtual;
     private float ultimoXAlvo;
 
-    [SerializeField] private float suavizacaoZoom = 4f;
-    private float tamanhoPadrao;
-
 
     void Awake()
     {
         Instance = this;
         cam = GetComponent<Camera>();
-        tamanhoPadrao = cam.orthographicSize;
         RegistoResetaveis.Registar(this);
     }
 
@@ -85,16 +81,6 @@ public class CameraFollow : MonoBehaviour, IResetavel
         posicao.z = desejada.z;
 
         transform.position = posicao;
-
-        float tamanhoAlvo = (zonaAtual != null && zonaAtual.TamanhoCamara > 0f)
-            ? zonaAtual.TamanhoCamara
-            : tamanhoPadrao;
-
-        if (!Mathf.Approximately(cam.orthographicSize, tamanhoAlvo))
-        {
-            cam.orthographicSize = Mathf.Lerp(
-                cam.orthographicSize, tamanhoAlvo, 1f - Mathf.Exp(-suavizacaoZoom * Time.deltaTime));
-        }
     }
 
     void AtualizarAvanco()
@@ -185,11 +171,6 @@ public class CameraFollow : MonoBehaviour, IResetavel
         yReferencia = yFoco;
 
         transform.position = PosicaoDesejada();
-
-        float tamanhoAlvo = (zonaAtual != null && zonaAtual.TamanhoCamara > 0f)
-            ? zonaAtual.TamanhoCamara
-            : tamanhoPadrao;
-        cam.orthographicSize = tamanhoAlvo;
     }
 
     //ao regressar a um checkpoint a câmara salta logo para o jogador

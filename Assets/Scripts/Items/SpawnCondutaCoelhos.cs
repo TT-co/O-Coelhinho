@@ -12,7 +12,7 @@ public class SpawnCondutaCoelhos : MonoBehaviour
 
     private Coroutine rotinaSpawn;
     private bool spawnAtivo = false;
-
+    private GameObject inimigoAtual;
 
     public void IniciarSpawn()
     {
@@ -38,18 +38,29 @@ public class SpawnCondutaCoelhos : MonoBehaviour
     {
         while (spawnAtivo)
         {
-            SpawnarAgora();
-            yield return new WaitForSeconds(Mathf.Max(0.1f, 10f));
+            if (InimigoDerrotado())
+                SpawnarAgora();
+
+            yield return new WaitForSeconds(10f);
         }
+    }
+
+    private bool InimigoDerrotado()
+    {
+        if (inimigoAtual == null || !inimigoAtual.activeInHierarchy)
+            return true;
+
+        EnemyBase enemyBase = inimigoAtual.GetComponentInParent<EnemyBase>();
+        if (enemyBase != null && !enemyBase.enabled)
+            return true;
+
+        return false;
     }
 
     public void SpawnarAgora()
     {
-        if (inimigoPrefab == null)
-        {
-            Debug.LogWarning("SpawnCondutaCoelhos: falta atribuir o inimigoPrefab.", this);
+        if (inimigoPrefab == null || !InimigoDerrotado())
             return;
-        }
 
         Transform origem = pontoConduta != null ? pontoConduta : transform;
         float baseX = origem.position.x;
@@ -64,7 +75,7 @@ public class SpawnCondutaCoelhos : MonoBehaviour
         {
             float spawnX = baseX + (i * espacamentoX);
             Vector3 posSpawn = new Vector3(spawnX, posY, 0f);
-            Instantiate(inimigoPrefab, posSpawn, Quaternion.identity);
+            inimigoAtual = Instantiate(inimigoPrefab, posSpawn, Quaternion.identity);
         }
     }
 
