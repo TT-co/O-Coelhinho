@@ -18,6 +18,10 @@ public class ZonaCamara : MonoBehaviour
 
     private BoxCollider2D colisor;
 
+    [SerializeField] private float tamanhoCamara = 0f; // 0 = mantém o tamanho normal da câmara
+
+    public float TamanhoCamara => tamanhoCamara;
+
     public bool SeguirVertical => seguirVertical;
 
     //calculado a partir do transform (não depende do motor de física já ter arrancado)

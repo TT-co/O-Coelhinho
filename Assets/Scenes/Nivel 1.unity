@@ -13796,7 +13796,13 @@ MonoBehaviour:
   audioSource: {fileID: 2076346776}
   somFalha: {fileID: 8300000, guid: 3478dd2aeea83a041a160f97a20defe5, type: 3}
   faiscasTeto:
-  - {fileID: 0}
+  - {fileID: 214088476}
+  - {fileID: 903624806}
+  - {fileID: 1847139406}
+  - {fileID: 799797017}
+  - {fileID: 698421081}
+  - {fileID: 1495287759}
+  - {fileID: 370863408}
 --- !u!114 &519420034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25080,7 +25086,7 @@ Transform:
   m_GameObject: {fileID: 863534139}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.83, y: -1.43, z: 0}
+  m_LocalPosition: {x: -3.39, y: -1.43, z: 0}
   m_LocalScale: {x: 1.3681, y: 1.6136, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -46233,6 +46239,9 @@ MonoBehaviour:
   escalaDestaque: 1.2
   escalaLateral: 0.85
   jogadorVida: {fileID: 863534150}
+  audioSource: {fileID: 1673174329}
+  somMover: {fileID: 8300000, guid: 389f52dda0e492c479c472dc6a743c1b, type: 3}
+  somConfirmar: {fileID: 8300000, guid: 469bad7db424e984a94b6876204cdb46, type: 3}
 --- !u!1 &1896671477
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,12 +1,20 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
+using UnityEngine.EventSystems;
+using System.Collections;
 
 public class VideoController : MonoBehaviour
 {
     [SerializeField] private VideoPlayer videoPlayer;
     [SerializeField] private string nomeProximaCena = "Nivel 1";
     [SerializeField] private bool permitirSaltar = true;
+
+    //Carregamento
+    [SerializeField] private GameObject painelCarregamento;
+    [SerializeField] private RectTransform carregamento;
+    private float velEngrenagem = 180f;
+    private float tempoCarregamento = 0.35f;
 
     private bool aCarregarCena;
 
@@ -48,6 +56,33 @@ public class VideoController : MonoBehaviour
 
         aCarregarCena = true;
         Time.timeScale = 1f;
-        SceneManager.LoadScene(nomeProximaCena);
+
+        if (painelCarregamento == null)
+        {
+            SceneManager.LoadScene(nomeProximaCena);
+            return;
+        }
+
+        painelCarregamento.SetActive(true);
+        StartCoroutine(RotinaCarregarCena(nomeProximaCena));
+    }
+
+    IEnumerator RotinaCarregarCena(string nomeCena)
+    {
+        float tempoDecorrido = 0f;
+
+        AsyncOperation operacao = SceneManager.LoadSceneAsync(nomeCena);
+        operacao.allowSceneActivation = false;
+
+        while (operacao.progress < 0.9f || tempoDecorrido < tempoCarregamento)
+        {
+            tempoDecorrido += Time.unscaledDeltaTime;
+
+            carregamento?.Rotate(0f, 0f, -velEngrenagem * Time.unscaledDeltaTime);
+
+            yield return null;
+        }
+
+        operacao.allowSceneActivation = true;
     }
 }

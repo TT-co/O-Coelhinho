@@ -137,9 +137,15 @@ public class PlayerController : MonoBehaviour
             caixa.MoverDeltaX(vx * Time.fixedDeltaTime);
         }
         else
-        {
             rb.linearVelocity = new Vector2(h * velocidadeAtual, rb.linearVelocity.y);
+        
+        if(h!=0)
+        {
+            TocarSom(somMover);
+            animator.SetBool("isWalking", true);
         }
+        else
+            animator.SetBool("isWalking", false);
 
         if (saltoPedido)
         {

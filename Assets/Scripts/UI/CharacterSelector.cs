@@ -7,18 +7,18 @@ A ordem de jogo é: o escolhido, depois o anterior da lista (circular), e assim 
 */
 public class CharacterSelector : MonoBehaviour
 {
-    [Header("UI")]
     [SerializeField] private GameObject painelMenu;
 
-    [Header("Peluches")]
     [SerializeField] private Peluche[] peluches;
     [SerializeField] private Transform[] visuais; // 3 objetos na mesma ordem de 'peluches'
     [SerializeField] private Animator animator;
+
 
     [Header("Posições na Bancada")]
     [SerializeField] private Transform esquerda;
     [SerializeField] private Transform centro;
     [SerializeField] private Transform direita;
+
 
     [Header("Movimento Circular")]
     [SerializeField] private float velocidadeTransicao = 8f;
@@ -26,8 +26,11 @@ public class CharacterSelector : MonoBehaviour
     [SerializeField] private float escalaDestaque = 1.2f;
     [SerializeField] private float escalaLateral = 0.85f;
 
-    [Header("Jogador")]
     [SerializeField] private PlayerHealth jogadorVida;
+
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip somMover;
+    [SerializeField] private AudioClip somConfirmar; 
 
     private int pelucheEscolhido;
     private int ultimoDestaque = -1;
@@ -57,16 +60,19 @@ public class CharacterSelector : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.LeftArrow))
         {
+            TocarSom(somMover);
             pelucheEscolhido = (pelucheEscolhido - 1 + peluches.Length) % peluches.Length;
             AtualizarVisual();
         }
         else if (Input.GetKeyDown(KeyCode.RightArrow))
         {
+            TocarSom(somMover);
             pelucheEscolhido = (pelucheEscolhido + 1) % peluches.Length;
             AtualizarVisual();
         }
         else if (Input.GetKeyDown(KeyCode.Return))
         {
+            TocarSom(somConfirmar);
             IniciarJogo();
         }
 
@@ -169,5 +175,12 @@ public class CharacterSelector : MonoBehaviour
         painelMenu?.SetActive(false);
             
         EstadoJogo.Libertar();
+    }
+
+    private void TocarSom(AudioClip clip)
+    {
+        Debug.Log("A tentar tocar" + audioSource);
+        if (audioSource != null && clip != null)
+            audioSource.PlayOneShot(clip);
     }
 }
