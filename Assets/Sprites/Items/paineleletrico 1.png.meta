@@ -1,10 +1,22 @@
 fileFormatVersion: 2
-guid: c6114b73a6689b648b10af519a6f0e45
+guid: ff15a357ad351b14c834666f542f5bcc
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -165668901869427220
-    second: boldpixelsx1_0
+      213: -1755559318765270329
+    second: paineleletrico 1_0
+  - first:
+      213: -2642283498668628365
+    second: paineleletrico 1_1
+  - first:
+      213: -211787764654364269
+    second: paineleletrico 1_2
+  - first:
+      213: 1272491015601057190
+    second: paineleletrico 1_3
+  - first:
+      213: -8065222141910671969
+    second: paineleletrico 1_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +49,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -113,13 +125,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: boldpixelsx1_0
+      name: paineleletrico 1_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 145
-        height: 1565
+        x: 4
+        y: 26
+        width: 67
+        height: 79
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +140,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ce56eb1f20d63bdf0800000000000000
-      internalID: -165668901869427220
+      spriteID: 7ca8ed6d91003a7e0800000000000000
+      internalID: -1755559318765270329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paineleletrico 1_1
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 26
+        width: 67
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 376eaf94829b45bd0800000000000000
+      internalID: -2642283498668628365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paineleletrico 1_2
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 31
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 399a00076249f0df0800000000000000
+      internalID: -211787764654364269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paineleletrico 1_3
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 31
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ade6c436dbc8a110800000000000000
+      internalID: 1272491015601057190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: paineleletrico 1_4
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 31
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9d9ccc7133921090800000000000000
+      internalID: -8065222141910671969
       vertices: []
       indices: 
       edges: []
@@ -148,16 +248,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      boldpixelsx1_0: -165668901869427220
+      paineleletrico 1_0: -1755559318765270329
+      paineleletrico 1_1: -2642283498668628365
+      paineleletrico 1_2: -211787764654364269
+      paineleletrico 1_3: 1272491015601057190
+      paineleletrico 1_4: -8065222141910671969
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
   assetBundleName: 
   assetBundleVariant: 
-AssetOrigin:
-  serializedVersion: 1
-  productId: 332078
-  packageName: BoldPixels
-  packageVersion: 1.5.0
-  assetPath: Assets/BoldPixels/Assets/font/boldpixelsx1.png
-  uploadId: 785910

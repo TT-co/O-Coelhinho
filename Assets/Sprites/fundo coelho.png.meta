@@ -1,22 +1,10 @@
 fileFormatVersion: 2
-guid: 51518a98ddb5f9f459756e23cd49d538
+guid: b39c69e3c063c1a49ad5d9ee06102681
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2418798421355010584
-    second: paineleletrico_0
-  - first:
-      213: -1439407586609053172
-    second: paineleletrico_1
-  - first:
-      213: 8057315018158933369
-    second: paineleletrico_2
-  - first:
-      213: 7835044533516754316
-    second: paineleletrico_3
-  - first:
-      213: 1207217706007354151
-    second: paineleletrico_4
+      213: -2677266848831677308
+    second: fundo coelho_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -49,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -125,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: paineleletrico_0
+      name: fundo coelho_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 26
-        width: 67
-        height: 79
+        x: 222
+        y: 0
+        width: 2008
+        height: 3066
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -140,96 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8e5ebdfa6a3be6ed0800000000000000
-      internalID: -2418798421355010584
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: paineleletrico_1
-      rect:
-        serializedVersion: 2
-        x: 79
-        y: 26
-        width: 67
-        height: 79
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c024a212d62360ce0800000000000000
-      internalID: -1439407586609053172
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: paineleletrico_2
-      rect:
-        serializedVersion: 2
-        x: 156
-        y: 31
-        width: 9
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 97588ccc15551df60800000000000000
-      internalID: 8057315018158933369
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: paineleletrico_3
-      rect:
-        serializedVersion: 2
-        x: 169
-        y: 31
-        width: 9
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c8dd1abcd7babbc60800000000000000
-      internalID: 7835044533516754316
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: paineleletrico_4
-      rect:
-        serializedVersion: 2
-        x: 182
-        y: 31
-        width: 9
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 72b51258b16e0c010800000000000000
-      internalID: 1207217706007354151
+      spriteID: 48c557a5cff68dad0800000000000000
+      internalID: -2677266848831677308
       vertices: []
       indices: 
       edges: []
@@ -248,11 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      paineleletrico_0: -2418798421355010584
-      paineleletrico_1: -1439407586609053172
-      paineleletrico_2: 8057315018158933369
-      paineleletrico_3: 7835044533516754316
-      paineleletrico_4: 1207217706007354151
+      fundo coelho_0: -2677266848831677308
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

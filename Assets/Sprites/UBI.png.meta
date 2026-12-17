@@ -1,0 +1,257 @@
+fileFormatVersion: 2
+guid: fb8c314370893064eb789ab184228e25
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6920133374174758130
+    second: UBI_0
+  - first:
+      213: -7930540061516267046
+    second: UBI_1
+  - first:
+      213: -7784883209196363334
+    second: UBI_2
+  - first:
+      213: -3017398914118847961
+    second: UBI_3
+  - first:
+      213: -154329789286032659
+    second: UBI_4
+  - first:
+      213: 5604110188023231018
+    second: UBI_5
+  - first:
+      213: 2346400167483560008
+    second: UBI_6
+  - first:
+      213: -6331201137199024985
+    second: UBI_7
+  - first:
+      213: 3567697153023406945
+    second: UBI_8
+  - first:
+      213: -301782127715452629
+    second: UBI_9
+  - first:
+      213: 6624297096116461342
+    second: UBI_10
+  - first:
+      213: 7766172727193084517
+    second: UBI_11
+  - first:
+      213: -9072560653332699452
+    second: UBI_12
+  - first:
+      213: -7867013034351548107
+    second: UBI_13
+  - first:
+      213: -3492330107778341515
+    second: UBI_14
+  - first:
+      213: 9201880718849676512
+    second: UBI_15
+  - first:
+      213: 7985171822584960126
+    second: UBI_16
+  - first:
+      213: 1611559679593806874
+    second: UBI_17
+  - first:
+      213: -3187684925820483377
+    second: UBI_18
+  - first:
+      213: 2754277441812089736
+    second: UBI_19
+  - first:
+      213: -6407629804572720778
+    second: UBI_20
+  - first:
+      213: -5499454243573576527
+    second: UBI_21
+  - first:
+      213: -5516719336552833972
+    second: UBI_22
+  - first:
+      213: -4265399285660512222
+    second: UBI_23
+  - first:
+      213: 3412328754122811561
+    second: UBI_24
+  - first:
+      213: 3091868567567223956
+    second: UBI_25
+  - first:
+      213: -149513365239873148
+    second: UBI_26
+  - first:
+      213: 7476245285761501938
+    second: UBI_27
+  - first:
+      213: -7252810032389671766
+    second: UBI_28
+  - first:
+      213: 740412440221812027
+    second: UBI_29
+  - first:
+      213: 3489530139478782286
+    second: UBI_30
+  - first:
+      213: 4068817263615442425
+    second: UBI_31
+  - first:
+      213: 497376774991430658
+    second: UBI_32
+  - first:
+      213: 8960646453074171784
+    second: UBI_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: UBI_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1984
+        height: 2028
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0bfcf15c5fb6ff90800000000000000
+      internalID: -6920133374174758130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3a0205e4c53b70448b46e36b2529fee1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1984.0,"y":2028.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      UBI_0: -6920133374174758130
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -179,7 +179,6 @@ public class CharacterSelector : MonoBehaviour
 
     private void TocarSom(AudioClip clip)
     {
-        Debug.Log("A tentar tocar" + audioSource);
         if (audioSource != null && clip != null)
             audioSource.PlayOneShot(clip);
     }

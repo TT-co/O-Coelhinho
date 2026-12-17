@@ -4,7 +4,9 @@ using UnityEngine;
 public class SpawnCondutaCoelhos : MonoBehaviour
 {
     [SerializeField] private GameObject inimigoPrefab;
-    [SerializeField] private Transform pontoConduta; // se ficar vazio, usa este próprio Transform
+    [SerializeField] private Transform pontoConduta; 
+    [SerializeField] private float intervaloSpawn = 10f;
+    [SerializeField] private bool bloquearSeQualquerInimigoExistirNaCena = true;
 
     private float offsetY = 0f;
     private int quantidade = 1;
@@ -38,10 +40,10 @@ public class SpawnCondutaCoelhos : MonoBehaviour
     {
         while (spawnAtivo)
         {
-            if (InimigoDerrotado())
+            if (PodeSpawnarInimigo())
                 SpawnarAgora();
 
-            yield return new WaitForSeconds(10f);
+            yield return new WaitForSeconds(intervaloSpawn);
         }
     }
 
@@ -50,16 +52,43 @@ public class SpawnCondutaCoelhos : MonoBehaviour
         if (inimigoAtual == null || !inimigoAtual.activeInHierarchy)
             return true;
 
-        EnemyBase enemyBase = inimigoAtual.GetComponentInParent<EnemyBase>();
+        EnemyBase enemyBase = inimigoAtual.GetComponentInChildren<EnemyBase>() ?? inimigoAtual.GetComponentInParent<EnemyBase>();
         if (enemyBase != null && !enemyBase.enabled)
             return true;
 
         return false;
     }
 
+    private bool ExisteOutroInimigoAtivoNaCena()
+    {
+        if (!bloquearSeQualquerInimigoExistirNaCena)
+            return false;
+
+        EnemyBase[] inimigos = FindObjectsByType<EnemyBase>(FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+        for (int i = 0; i < inimigos.Length; i++)
+        {
+            EnemyBase eb = inimigos[i];
+            if (eb != null && eb.enabled && eb.gameObject.activeInHierarchy)
+                return true;
+        }
+
+        return false;
+    }
+
+    private bool PodeSpawnarInimigo()
+    {
+        if (!InimigoDerrotado())
+            return false;
+
+        if (ExisteOutroInimigoAtivoNaCena())
+            return false;
+
+        return true;
+    }
+
     public void SpawnarAgora()
     {
-        if (inimigoPrefab == null || !InimigoDerrotado())
+        if (inimigoPrefab == null || !PodeSpawnarInimigo())
             return;
 
         Transform origem = pontoConduta != null ? pontoConduta : transform;
@@ -71,11 +100,18 @@ public class SpawnCondutaCoelhos : MonoBehaviour
 
         posY += offsetY;
 
-        for (int i = 0; i < Mathf.Max(1, quantidade); i++)
+        int totalASpawnar = Mathf.Max(1, quantidade);
+        for (int i = 0; i < totalASpawnar; i++)
         {
             float spawnX = baseX + (i * espacamentoX);
             Vector3 posSpawn = new Vector3(spawnX, posY, 0f);
-            inimigoAtual = Instantiate(inimigoPrefab, posSpawn, Quaternion.identity);
+            GameObject criado = Instantiate(inimigoPrefab, posSpawn, Quaternion.identity);
+
+            //se já existia um inimigo ativo na mesma volta, evita empilhar vários
+            if (i == 0)
+                inimigoAtual = criado;
+            else
+                Destroy(criado);
         }
     }
 

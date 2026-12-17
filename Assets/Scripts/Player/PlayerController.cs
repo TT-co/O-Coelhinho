@@ -192,6 +192,48 @@ public class PlayerController : MonoBehaviour
         direcaoAutomatica = 0f;
     }
 
+    [SerializeField] private float forcaEmpurrao = 7f;
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        bool eInimigo = collision.gameObject.CompareTag("Enemy") ||
+                        collision.gameObject.GetComponentInParent<EnemyBase>() != null;
+
+        if (!eInimigo)
+            return;
+
+        noStay(collision);
+    }
+
+    private void noStay(Collision2D collision)
+    {
+        if (rb == null)
+            return;
+
+        bool jogadorPorCima = false;
+
+        foreach (ContactPoint2D contact in collision.contacts)
+        {
+            if (contact.normal.y < -0.25f)
+            {
+                jogadorPorCima = true;
+                break;
+            }
+        }
+
+        // Fallback caso a normal venha mais inclinada ou o contacto seja pelo topo
+        if (!jogadorPorCima && transform.position.y > collision.transform.position.y + 0.15f)
+        {
+            jogadorPorCima = true;
+        }
+
+        if (jogadorPorCima)
+        {
+            float direcao = (transform.position.x >= collision.transform.position.x) ? 1f : -1f;
+            rb.linearVelocity = new Vector2(direcao * forcaEmpurrao, rb.linearVelocity.y);
+        }
+    }
+
 
     //chamado pela Caixa quando o jogador carrega em E junto dela
     public void AgarrarCaixa(Caixa c)

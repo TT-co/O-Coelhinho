@@ -27,7 +27,7 @@ public abstract class EnemyBase : MonoBehaviour, IDanificavel, IResetavel
     [SerializeField] protected AudioClip somAtaque;
     [SerializeField] protected AudioClip somDano;
 
-    protected int VidaAtual => vidaAtual;
+    public int VidaAtual => vidaAtual;
 
     protected virtual void Awake()
     {

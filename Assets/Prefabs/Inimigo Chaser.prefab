@@ -177,7 +177,7 @@ GameObject:
   - component: {fileID: -1672928986831638929}
   m_Layer: 9
   m_Name: Inimigo Chaser
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -295,7 +295,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 51c877d6faff34e45a08fd32b967d3f6, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

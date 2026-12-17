@@ -82,7 +82,6 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
     //recebe os peluches pela ordem em que vão ser usados
     public void IniciarEquipa(Peluche[] ordem)
     {
-        Debug.Log("equipa: " + ordem);
         equipa = ordem;
         idxAtivo = 0;
         coracoesAtuais = maxCoracoes;

@@ -12,7 +12,6 @@ public class MenuUI: MonoBehaviour
     [SerializeField] private string cenaMenu = "Menu Inicial";
 
 
-    [Header("Botões e Navegação")]
     [SerializeField] private Button[] botoes;
     [SerializeField] private Button btnContinuar; // usado apenas no modo MenuInicial
 
@@ -21,7 +20,6 @@ public class MenuUI: MonoBehaviour
     [SerializeField] private AudioClip somConfirmar; 
 
 
-    [Header("Cores do Texto")]
     [SerializeField] private Color corSelecionado = new Color32(0xF6, 0xD6, 0xBD, 255); // #f6d6bd
     [SerializeField] private Color corNormal = new Color32(0x81, 0x62, 0x71, 255);    // #816271
     [SerializeField] private Color corDesativado = new Color32(0x4E, 0x49, 0x5F, 100);  // #4e495f
@@ -36,6 +34,10 @@ public class MenuUI: MonoBehaviour
     private bool aNovoJogo;
     private int idxPopup = 0;
 
+    //Créditos
+    [SerializeField] private GameObject painelCreditos;
+    [SerializeField] private Button btnVoltar;
+    private bool emCreditos;
 
     //Carregamento
     [SerializeField] private GameObject painelCarregamento;
@@ -77,11 +79,20 @@ public class MenuUI: MonoBehaviour
 
     void Update()
     {
-        if (aNovoJogo && Input.GetKeyDown(KeyCode.Escape))
+        if ((aNovoJogo || emCreditos) && Input.GetKeyDown(KeyCode.Escape))
         {
-            CancelarNovoJogo();
+            Cancelar();
             return;
         }
+
+        if (emCreditos)
+        {
+            if (Input.GetKeyDown(KeyCode.Return)) {
+                Cancelar();
+                return;
+            }
+        }
+
 
         Button[] lista = aNovoJogo ? botoesPopup : botoes;
         int idx = aNovoJogo ? idxPopup : idxAtual;
@@ -206,12 +217,14 @@ public class MenuUI: MonoBehaviour
         ExecutarNovoJogo();
     }
 
-    public void CancelarNovoJogo()
+    public void Cancelar()
     {
         TocarSom(somConfirmar);
         aNovoJogo = false;
+        emCreditos = false;
 
         painelNovoJogo?.SetActive(false);
+        painelCreditos?.SetActive(false);
         AtualizarVisual();
     }
 
@@ -220,6 +233,23 @@ public class MenuUI: MonoBehaviour
         GuardarJogo.ApagarSave();
         LimparEstadoDeJogo();
         CarregarCena(cenaIntro);
+    }
+
+    public void Creditos()
+    {
+        emCreditos = true;
+        painelCreditos?.SetActive(true);
+        DestacarBotaoVoltar(true);
+    }
+
+    private void DestacarBotaoVoltar(bool selecionado)
+    {
+        if (btnVoltar == null)
+            return;
+
+        Text txt = btnVoltar.GetComponentInChildren<Text>();
+        if (txt != null)
+            txt.color = selecionado ? corSelecionado : corNormal;
     }
 
     public void Sair()

@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
@@ -9,11 +10,11 @@ using UnityEngine.UI;
 /// para condizer com o cenário. Quando tiveres arte final, é só trocar as caixas por sprites.
 /// </summary>
 /// 
-/// ///<remarks>
+/// <remarks>
 /// Author: Claude AI
 /// </remarks>
 /// 
-[DefaultExecutionOrder(100)] //corre depois da câmara, para o [E] não tremer
+[DefaultExecutionOrder(100)]
 public class InteracaoUI : MonoBehaviour
 {
     // ---------- Paleta Nyx8 ----------
@@ -24,12 +25,16 @@ public class InteracaoUI : MonoBehaviour
     static readonly Color MalvaEscuro = Cor("816271");  //moldura interior
 
     // ---------- Ajustes da mensagem ----------
-    const bool DicaNoTopo = false;          //false = em baixo, ao centro
-    const float DistanciaDaBorda = 70f;    //distância da mensagem ao topo (ou ao fundo) do ecrã
-    const float OpacidadeFundo = 0.72f;    //0 = invisível, 1 = opaco
+    const bool DicaNoTopo = false;
+    const float DistanciaDaBorda = 70f;
+    const float OpacidadeFundo = 0.72f;
     const float OpacidadeContorno = 0.9f;
     const float LarguraMinima = 320f;
     const float LarguraMaxima = 900f;
+
+    // ---------- Tutorial exclusivo Nível 1 ----------
+    const string NomeCenaNivel1 = "Nivel 1";
+    const float DistanciaAvisoAtaque = 4.5f;
 
     private static InteracaoUI instance;
 
@@ -44,6 +49,8 @@ public class InteracaoUI : MonoBehaviour
         }
     }
 
+    [SerializeField] private Font fontePersonalizada;
+
     private RectTransform canvasRect;
     private GameObject promptGO;
     private RectTransform prompt;
@@ -51,6 +58,17 @@ public class InteracaoUI : MonoBehaviour
     private CanvasGroup painelDica;
     [SerializeField] private Text textoDica;
     private Coroutine rotinaDica;
+
+    // Prompt de tutorial ([1] e [F])
+    private GameObject promptTutorialGO;
+    private RectTransform promptTutorial;
+    private Text textoTeclaTutorial;
+
+    private bool mostrarDicaInventario;
+    private bool inventarioConcluido;
+    private bool ataqueConcluido;
+    private RectTransform slot1Inventario;
+    private Transform jogadorCache;
 
     private Vector3 posicaoPrompt;
     private bool promptPedido;
@@ -70,7 +88,6 @@ public class InteracaoUI : MonoBehaviour
 
     // ---------- API ----------
 
-    //chamar em TODOS os frames enquanto o prompt deve aparecer; se deixar de ser chamado, desaparece sozinho
     public void MostrarPrompt(Vector3 posicaoMundo)
     {
         posicaoPrompt = posicaoMundo;
@@ -81,6 +98,9 @@ public class InteracaoUI : MonoBehaviour
     {
         if (string.IsNullOrEmpty(texto)) return;
 
+        if (texto.StartsWith("Apanhaste", System.StringComparison.OrdinalIgnoreCase))
+            AtivarDicaInventario();
+
         if (rotinaDica != null) StopCoroutine(rotinaDica);
 
         textoDica.text = texto;
@@ -88,34 +108,154 @@ public class InteracaoUI : MonoBehaviour
         rotinaDica = StartCoroutine(DicaRotina(duracao));
     }
 
+    // Chama isto quando o jogador apanha um item (só faz efeito no Nível 1)
+    public void AtivarDicaInventario(RectTransform slot1 = null)
+    {
+        if (SceneManager.GetActiveScene().name != NomeCenaNivel1 || inventarioConcluido)
+            return;
+
+        if (slot1 != null)
+            slot1Inventario = slot1;
+
+        mostrarDicaInventario = true;
+    }
+
     // ---------- Funcionamento ----------
 
     void LateUpdate()
     {
-        bool mostrar = promptPedido;
+        bool mostrar = promptPedido && Time.timeScale > 0f;
         promptPedido = false;
 
         Camera cam = Camera.main;
         if (!mostrar || cam == null)
         {
             if (promptGO.activeSelf) promptGO.SetActive(false);
-            return;
         }
-
-        Vector3 ecra = cam.WorldToScreenPoint(posicaoPrompt);
-        if (ecra.z < 0f)
+        else
         {
-            if (promptGO.activeSelf) promptGO.SetActive(false);
+            Vector3 ecra = cam.WorldToScreenPoint(posicaoPrompt);
+            if (ecra.z < 0f)
+            {
+                if (promptGO.activeSelf) promptGO.SetActive(false);
+            }
+            else
+            {
+                if (!promptGO.activeSelf) promptGO.SetActive(true);
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, ecra, null, out Vector2 local);
+                float flutuar = Mathf.Round(Mathf.Sin(Time.unscaledTime * 4f) * 3f) * 2f;
+                prompt.anchoredPosition = new Vector2(Mathf.Round(local.x), Mathf.Round(local.y + flutuar));
+            }
+        }
+
+        AtualizarTutorialNivel1(cam);
+    }
+
+    private void AtualizarTutorialNivel1(Camera cam)
+    {
+        if (promptTutorialGO == null)
+            return;
+
+        // Garantia absoluta: fora do Nível 1 ou com jogo pausado, nunca mostra
+        if (Time.timeScale <= 0f || SceneManager.GetActiveScene().name != NomeCenaNivel1 || cam == null)
+        {
+            if (promptTutorialGO.activeSelf)
+                promptTutorialGO.SetActive(false);
             return;
         }
 
-        if (!promptGO.activeSelf) promptGO.SetActive(true);
+        // 1) Prioridade ao [1] por cima do slot 1 do inventário ao apanhar item
+        if (mostrarDicaInventario && !inventarioConcluido)
+        {
+            if (Input.GetKeyDown(KeyCode.Alpha1) || Input.GetKeyDown(KeyCode.Keypad1))
+            {
+                inventarioConcluido = true;
+                mostrarDicaInventario = false;
+                promptTutorialGO.SetActive(false);
+                return;
+            }
 
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, ecra, null, out Vector2 local);
+            if (slot1Inventario == null)
+            {
+                GameObject slotObj = GameObject.Find("slot_1");
+                Debug.Log(slotObj);
+                if (slotObj != null) slot1Inventario = slotObj.GetComponent<RectTransform>();
+            }
 
-        //flutua aos "saltinhos" de 2 unidades (estilo pixel art) e fica sempre em posições inteiras
-        float flutuar = Mathf.Round(Mathf.Sin(Time.unscaledTime * 4f) * 3f) * 2f;
-        prompt.anchoredPosition = new Vector2(Mathf.Round(local.x), Mathf.Round(local.y + flutuar));
+            if (slot1Inventario != null)
+            {
+                textoTeclaTutorial.text = "1";
+                if (!promptTutorialGO.activeSelf) promptTutorialGO.SetActive(true);
+
+                Vector3 posEcra = slot1Inventario.position + new Vector3(0f, 35f, 0f);
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, posEcra, null, out Vector2 localUI);
+                float flutuar = Mathf.Round(Mathf.Sin(Time.unscaledTime * 4f) * 3f) * 2f;
+                promptTutorial.anchoredPosition = new Vector2(Mathf.Round(localUI.x), Mathf.Round(localUI.y + flutuar));
+                return;
+            }
+        }
+
+        // 2) [F] por cima do inimigo patrol quando o jogador se aproxima
+        if (!ataqueConcluido)
+        {
+            if (Input.GetKeyDown(KeyCode.F))
+            {
+                ataqueConcluido = true;
+                promptTutorialGO.SetActive(false);
+                return;
+            }
+
+            if (jogadorCache == null)
+            {
+                GameObject p = GameObject.FindGameObjectWithTag("Player");
+                if (p != null) jogadorCache = p.transform;
+            }
+
+            EnemyBase inimigoMaisPerto = EncontrarInimigoProximo();
+            if (inimigoMaisPerto != null)
+            {
+                Vector3 ecraInimigo = cam.WorldToScreenPoint(inimigoMaisPerto.transform.position + new Vector3(0f, 1.4f, 0f));
+                if (ecraInimigo.z >= 0f)
+                {
+                    textoTeclaTutorial.text = "F";
+                    if (!promptTutorialGO.activeSelf) promptTutorialGO.SetActive(true);
+
+                    RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, ecraInimigo, null, out Vector2 localInimigo);
+                    float flutuar = Mathf.Round(Mathf.Sin(Time.unscaledTime * 4f) * 3f) * 2f;
+                    promptTutorial.anchoredPosition = new Vector2(Mathf.Round(localInimigo.x), Mathf.Round(localInimigo.y + flutuar));
+                    return;
+                }
+            }
+        }
+
+        if (promptTutorialGO.activeSelf)
+            promptTutorialGO.SetActive(false);
+    }
+
+    private EnemyBase EncontrarInimigoProximo()
+    {
+        if (jogadorCache == null)
+            return null;
+
+        EnemyBase[] inimigos = FindObjectsByType<EnemyBase>(FindObjectsSortMode.None);
+        EnemyBase maisPerto = null;
+        float menorDist = DistanciaAvisoAtaque;
+
+        for (int i = 0; i < inimigos.Length; i++)
+        {
+            EnemyBase e = inimigos[i];
+            if (e == null || !e.gameObject.activeInHierarchy || e.VidaAtual <= 0)
+                continue;
+
+            float d = Vector2.Distance(jogadorCache.position, e.transform.position);
+            if (d <= menorDist)
+            {
+                menorDist = d;
+                maisPerto = e;
+            }
+        }
+
+        return maisPerto;
     }
 
     IEnumerator DicaRotina(float duracao)
@@ -139,7 +279,6 @@ public class InteracaoUI : MonoBehaviour
         AplicarAlphaDica(alvo);
     }
 
-    //a mensagem desliza um pouco ao aparecer e ao desaparecer
     void AplicarAlphaDica(float alpha)
     {
         painelDica.alpha = alpha;
@@ -149,12 +288,11 @@ public class InteracaoUI : MonoBehaviour
         dicaRect.anchoredPosition = new Vector2(0f, Mathf.Round(y));
     }
 
-    //a caixa acompanha o tamanho do texto (curto = caixa pequena; comprido = mais linhas)
     void AjustarTamanhoDica(string texto)
     {
-        const float margemX = 80f;   //contorno + moldura + espaço, dos dois lados
-        const float margemY = 40f;
-        const float alturaLinha = 34f;
+        const float margemX = 80f;
+        const float margemY = 44f;
+        const float alturaLinha = 46f;
 
         textoDica.horizontalOverflow = HorizontalWrapMode.Overflow;
         float larguraTexto = textoDica.preferredWidth;
@@ -162,7 +300,6 @@ public class InteracaoUI : MonoBehaviour
         float largura = Mathf.Clamp(larguraTexto + margemX, LarguraMinima, LarguraMaxima);
         int linhas = Mathf.Max(1, Mathf.CeilToInt(larguraTexto / (largura - margemX)));
 
-        //quebras de linha escritas no texto contam como linhas
         foreach (char c in texto)
             if (c == '\n') linhas++;
 
@@ -174,8 +311,9 @@ public class InteracaoUI : MonoBehaviour
 
     void Construir()
     {
-        //fonte: se puseres um .ttf/.otf (ex.: pixel font) em Assets/Resources com o nome "UIFonte", é usada aqui
-        Font fonte = Resources.Load<Font>("UIFonte");
+        Font fonte = fontePersonalizada;
+        if (fonte == null) fonte = Resources.Load<Font>("BoldPixels");
+        if (fonte == null) fonte = Resources.Load<Font>("BoldPixels/Assets/font/BoldPixels");
         if (fonte == null) fonte = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         if (fonte == null) fonte = Font.CreateDynamicFontFromOSFont("Arial", 24);
 
@@ -184,7 +322,7 @@ public class InteracaoUI : MonoBehaviour
 
         Canvas canvas = canvasGO.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 500; //abaixo do ecrã preto das transições
+        canvas.sortingOrder = 150;
 
         CanvasScaler escala = canvasGO.GetComponent<CanvasScaler>();
         escala.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
@@ -194,37 +332,58 @@ public class InteracaoUI : MonoBehaviour
         canvasRect = canvasGO.GetComponent<RectTransform>();
 
         ConstruirPrompt(canvasGO.transform, fonte);
+        ConstruirPromptTutorial(canvasGO.transform, fonte);
         ConstruirDica(canvasGO.transform, fonte);
     }
 
-    //tecla [E]: contorno escuro, face creme e "profundidade" de tecla em areia, com uma setinha para o objeto
     void ConstruirPrompt(Transform canvas, Font fonte)
     {
-        RectTransform face = CriarPainel(canvas, "PromptE", new Vector2(60f, 60f), 4f,
+        RectTransform face = CriarPainel(canvas, "PromptE", new Vector2(68f, 68f), 4f,
             Preto, Creme, Creme, 0f, Areia, 8f);
 
         prompt = (RectTransform)face.parent;
         promptGO = prompt.gameObject;
         prompt.pivot = new Vector2(0.5f, 0f);
 
-        //setinha: um quadrado rodado 45 graus, por trás da tecla (só aparece a ponta de baixo)
         RectTransform seta = CriarRetangulo(prompt, "Seta", Preto);
         seta.sizeDelta = new Vector2(20f, 20f);
         seta.anchoredPosition = new Vector2(0f, -30f);
         seta.localRotation = Quaternion.Euler(0f, 0f, 45f);
         seta.SetAsFirstSibling();
 
-        Text letra = CriarTexto(face, "Letra", fonte, 36, FontStyle.Bold);
+        Text letra = CriarTexto(face, "Letra", fonte, 42, FontStyle.Normal);
         letra.text = "E";
         letra.color = Preto;
         Esticar(letra.rectTransform, 0f, 0f);
-        letra.rectTransform.offsetMin = new Vector2(0f, 8f); //acima do relevo da tecla
+        letra.rectTransform.offsetMin = new Vector2(0f, 8f);
 
         promptGO.SetActive(false);
     }
 
-    //mensagem: fundo azul translúcido, contorno escuro e moldura fina em malva, texto creme com sombra.
-    //Contorno e moldura são faixas (e não retângulos cheios por trás), para a transparência não "somar" cores.
+    void ConstruirPromptTutorial(Transform canvas, Font fonte)
+    {
+        RectTransform face = CriarPainel(canvas, "PromptTutorial", new Vector2(68f, 68f), 4f,
+            Preto, Creme, Creme, 0f, Areia, 8f);
+
+        promptTutorial = (RectTransform)face.parent;
+        promptTutorialGO = promptTutorial.gameObject;
+        promptTutorial.pivot = new Vector2(0.5f, 0f);
+
+        RectTransform seta = CriarRetangulo(promptTutorial, "Seta", Preto);
+        seta.sizeDelta = new Vector2(20f, 20f);
+        seta.anchoredPosition = new Vector2(0f, -30f);
+        seta.localRotation = Quaternion.Euler(0f, 0f, 45f);
+        seta.SetAsFirstSibling();
+
+        textoTeclaTutorial = CriarTexto(face, "Letra", fonte, 42, FontStyle.Normal);
+        textoTeclaTutorial.text = "F";
+        textoTeclaTutorial.color = Preto;
+        Esticar(textoTeclaTutorial.rectTransform, 0f, 0f);
+        textoTeclaTutorial.rectTransform.offsetMin = new Vector2(0f, 8f);
+
+        promptTutorialGO.SetActive(false);
+    }
+
     void ConstruirDica(Transform canvas, Font fonte)
     {
         GameObject raizGO = new GameObject("Dica", typeof(RectTransform), typeof(CanvasGroup));
@@ -248,7 +407,7 @@ public class InteracaoUI : MonoBehaviour
         CriarContorno(dicaRect, "Contorno", 0f, 4f, ComAlfa(Preto, OpacidadeContorno));
         CriarContorno(dicaRect, "Moldura", 8f, 2f, ComAlfa(MalvaEscuro, 0.8f));
 
-        textoDica = CriarTexto(dicaRect, "Texto", fonte, 26, FontStyle.Normal);
+        textoDica = CriarTexto(dicaRect, "Texto", fonte, 36, FontStyle.Normal);
         textoDica.color = Creme;
         Esticar(textoDica.rectTransform, 40f, 14f);
 
@@ -285,7 +444,6 @@ public class InteracaoUI : MonoBehaviour
         return go.GetComponent<RectTransform>();
     }
 
-    //quatro faixas que formam um contorno, recuado 'recuo' do limite do pai
     static void CriarContorno(Transform pai, string nome, float recuo, float espessura, Color cor)
     {
         RectTransform moldura = new GameObject(nome, typeof(RectTransform)).GetComponent<RectTransform>();
@@ -306,7 +464,6 @@ public class InteracaoUI : MonoBehaviour
         baixo.sizeDelta = new Vector2(0f, espessura);
         baixo.anchoredPosition = Vector2.zero;
 
-        //as faixas laterais não incluem os cantos (já cobertos pelo topo e pelo fundo)
         RectTransform esquerda = CriarRetangulo(moldura, "Esquerda", cor);
         esquerda.anchorMin = new Vector2(0f, 0f);
         esquerda.anchorMax = new Vector2(0f, 1f);
@@ -322,8 +479,6 @@ public class InteracaoUI : MonoBehaviour
         direita.anchoredPosition = Vector2.zero;
     }
 
-    //caixa com contorno, fundo e duas faixas opcionais (realce em cima, sombra em baixo) para dar relevo.
-    //Devolve a área interior ("Fundo"), onde se põe o conteúdo; o objeto raiz é o pai dela.
     static RectTransform CriarPainel(Transform pai, string nome, Vector2 tamanho, float borda,
                                      Color corBorda, Color corFundo,
                                      Color corRealce, float alturaRealce,

@@ -1,0 +1,584 @@
+fileFormatVersion: 2
+guid: 3dac8cbcb9c3df449b25ecb75ab5d4e2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7644228423902676129
+    second: G3D Lab_0
+  - first:
+      213: 3224586802396058234
+    second: G3D Lab_1
+  - first:
+      213: -6565183211018353564
+    second: G3D Lab_2
+  - first:
+      213: 7606534271883363150
+    second: G3D Lab_3
+  - first:
+      213: -1972439694488273305
+    second: G3D Lab_4
+  - first:
+      213: -6574079315672218046
+    second: G3D Lab_5
+  - first:
+      213: -7282898029623770553
+    second: G3D Lab_6
+  - first:
+      213: -6200188304882485814
+    second: G3D Lab_7
+  - first:
+      213: 4874998528861148619
+    second: G3D Lab_8
+  - first:
+      213: -5045807489408006302
+    second: G3D Lab_9
+  - first:
+      213: 3524432079846992622
+    second: G3D Lab_10
+  - first:
+      213: -2970726856037690236
+    second: G3D Lab_11
+  - first:
+      213: -1861872178397849695
+    second: G3D Lab_12
+  - first:
+      213: -1897568443538687465
+    second: G3D Lab_13
+  - first:
+      213: 6084708778926452270
+    second: G3D Lab_14
+  - first:
+      213: -4776974625054135647
+    second: G3D Lab_15
+  - first:
+      213: -1961414394085974320
+    second: G3D Lab_16
+  - first:
+      213: -250954818891804305
+    second: G3D Lab_17
+  - first:
+      213: -4265420980061149507
+    second: G3D Lab_18
+  - first:
+      213: 7904113523648478064
+    second: G3D Lab_19
+  - first:
+      213: 2862050162865487033
+    second: G3D Lab_20
+  - first:
+      213: -633850697872414916
+    second: G3D Lab_21
+  - first:
+      213: 3749098875539737579
+    second: G3D Lab_22
+  - first:
+      213: 1292975050946227227
+    second: G3D Lab_23
+  - first:
+      213: -514800434109169503
+    second: G3D Lab_24
+  - first:
+      213: 6467440581799824014
+    second: G3D Lab_25
+  - first:
+      213: -3663913123581954498
+    second: G3D Lab_26
+  - first:
+      213: -4428850726567577695
+    second: G3D Lab_27
+  - first:
+      213: 6162241442646577174
+    second: G3D Lab_28
+  - first:
+      213: 3817073618485509445
+    second: G3D Lab_29
+  - first:
+      213: -4436532343174575590
+    second: G3D Lab_30
+  - first:
+      213: -2944892575090679473
+    second: G3D Lab_31
+  - first:
+      213: -7423162915200928764
+    second: G3D Lab_32
+  - first:
+      213: 6685943251683000361
+    second: G3D Lab_33
+  - first:
+      213: -5650987156912149438
+    second: G3D Lab_34
+  - first:
+      213: -1811265263139181525
+    second: G3D Lab_35
+  - first:
+      213: 8482585959668274481
+    second: G3D Lab_36
+  - first:
+      213: -216893546567658262
+    second: G3D Lab_37
+  - first:
+      213: 1057307553595357822
+    second: G3D Lab_38
+  - first:
+      213: -2530564666206660368
+    second: G3D Lab_39
+  - first:
+      213: 4643049380241732139
+    second: G3D Lab_40
+  - first:
+      213: -8704726653047464490
+    second: G3D Lab_41
+  - first:
+      213: 1804417621006650908
+    second: G3D Lab_42
+  - first:
+      213: 1999748950961827404
+    second: G3D Lab_43
+  - first:
+      213: 5329970320686410914
+    second: G3D Lab_44
+  - first:
+      213: -5006812440689366770
+    second: G3D Lab_45
+  - first:
+      213: -8727548773690564633
+    second: G3D Lab_46
+  - first:
+      213: -2473837485641537642
+    second: G3D Lab_47
+  - first:
+      213: 5768292390096562462
+    second: G3D Lab_48
+  - first:
+      213: 4231992691617401143
+    second: G3D Lab_49
+  - first:
+      213: 7408101064166198726
+    second: G3D Lab_50
+  - first:
+      213: -1010444189877460431
+    second: G3D Lab_51
+  - first:
+      213: -4745639929882746181
+    second: G3D Lab_52
+  - first:
+      213: -9191050697217595804
+    second: G3D Lab_53
+  - first:
+      213: -7120784292746143145
+    second: G3D Lab_54
+  - first:
+      213: -2652864265846113518
+    second: G3D Lab_55
+  - first:
+      213: -1891815231998473903
+    second: G3D Lab_56
+  - first:
+      213: -8637599250846837303
+    second: G3D Lab_57
+  - first:
+      213: 1567467269585802715
+    second: G3D Lab_58
+  - first:
+      213: 4850479974512849850
+    second: G3D Lab_59
+  - first:
+      213: 2914899153653992995
+    second: G3D Lab_60
+  - first:
+      213: 4471653011008660080
+    second: G3D Lab_61
+  - first:
+      213: 5171983836776852900
+    second: G3D Lab_62
+  - first:
+      213: -8648005531762353840
+    second: G3D Lab_63
+  - first:
+      213: -3703308654667386416
+    second: G3D Lab_64
+  - first:
+      213: -4055276837682343330
+    second: G3D Lab_65
+  - first:
+      213: 7015496050075930089
+    second: G3D Lab_66
+  - first:
+      213: -879864751334150733
+    second: G3D Lab_67
+  - first:
+      213: -1327432156268320498
+    second: G3D Lab_68
+  - first:
+      213: 2296874378782439200
+    second: G3D Lab_69
+  - first:
+      213: -9101543649726996282
+    second: G3D Lab_70
+  - first:
+      213: 5224695170005296385
+    second: G3D Lab_71
+  - first:
+      213: 1035834376913742315
+    second: G3D Lab_72
+  - first:
+      213: 5399009179194618455
+    second: G3D Lab_73
+  - first:
+      213: -2945292665735847592
+    second: G3D Lab_74
+  - first:
+      213: 9204484753611822643
+    second: G3D Lab_75
+  - first:
+      213: 5662828672028545209
+    second: G3D Lab_76
+  - first:
+      213: 8001879041553561639
+    second: G3D Lab_77
+  - first:
+      213: -6946133329765125706
+    second: G3D Lab_78
+  - first:
+      213: 6262726659968740909
+    second: G3D Lab_79
+  - first:
+      213: -4110412836297235872
+    second: G3D Lab_80
+  - first:
+      213: -7961728029895720364
+    second: G3D Lab_81
+  - first:
+      213: 3206476886663968832
+    second: G3D Lab_82
+  - first:
+      213: -4820381564427425396
+    second: G3D Lab_83
+  - first:
+      213: 6568863830950089126
+    second: G3D Lab_84
+  - first:
+      213: 6295257487031555128
+    second: G3D Lab_85
+  - first:
+      213: -6402490077006284176
+    second: G3D Lab_86
+  - first:
+      213: 3994703713366779888
+    second: G3D Lab_87
+  - first:
+      213: -6204230691324914010
+    second: G3D Lab_88
+  - first:
+      213: 1980136893271752968
+    second: G3D Lab_89
+  - first:
+      213: -8856997370409729895
+    second: G3D Lab_90
+  - first:
+      213: -4545494276330862895
+    second: G3D Lab_91
+  - first:
+      213: -1377937466058191553
+    second: G3D Lab_92
+  - first:
+      213: 1301744836446032682
+    second: G3D Lab_93
+  - first:
+      213: 8951907402138300099
+    second: G3D Lab_94
+  - first:
+      213: 1700479243946647951
+    second: G3D Lab_95
+  - first:
+      213: 2725779578299125367
+    second: G3D Lab_96
+  - first:
+      213: 6573515823409595500
+    second: G3D Lab_97
+  - first:
+      213: 3628976481897055946
+    second: G3D Lab_98
+  - first:
+      213: 4919469912282944902
+    second: G3D Lab_99
+  - first:
+      213: 4066571479431110029
+    second: G3D Lab_100
+  - first:
+      213: 6436591109279144744
+    second: G3D Lab_101
+  - first:
+      213: -5956777980981140601
+    second: G3D Lab_102
+  - first:
+      213: 6820012193964061379
+    second: G3D Lab_103
+  - first:
+      213: -7997740647696343783
+    second: G3D Lab_104
+  - first:
+      213: 6215148556123780321
+    second: G3D Lab_105
+  - first:
+      213: -5223358093694990240
+    second: G3D Lab_106
+  - first:
+      213: -8266955072342255452
+    second: G3D Lab_107
+  - first:
+      213: 5091925367331604579
+    second: G3D Lab_108
+  - first:
+      213: 6721676972609583365
+    second: G3D Lab_109
+  - first:
+      213: 4681620153991174588
+    second: G3D Lab_110
+  - first:
+      213: -4060800350470858200
+    second: G3D Lab_111
+  - first:
+      213: -1752984051306251031
+    second: G3D Lab_112
+  - first:
+      213: 3250751583056168400
+    second: G3D Lab_113
+  - first:
+      213: 3780371002439668512
+    second: G3D Lab_114
+  - first:
+      213: -4610043788435334184
+    second: G3D Lab_115
+  - first:
+      213: 2580753777440708591
+    second: G3D Lab_116
+  - first:
+      213: 1968466304442489655
+    second: G3D Lab_117
+  - first:
+      213: -6237250128655848791
+    second: G3D Lab_118
+  - first:
+      213: -1513376859111183914
+    second: G3D Lab_119
+  - first:
+      213: -6468500110710684756
+    second: G3D Lab_120
+  - first:
+      213: 3182619061820145011
+    second: G3D Lab_121
+  - first:
+      213: 6031558709031176112
+    second: G3D Lab_122
+  - first:
+      213: 1262170938540248805
+    second: G3D Lab_123
+  - first:
+      213: -8822143380323906430
+    second: G3D Lab_124
+  - first:
+      213: -4829127605326511236
+    second: G3D Lab_125
+  - first:
+      213: 2621101522601125919
+    second: G3D Lab_126
+  - first:
+      213: -445091087190489610
+    second: G3D Lab_127
+  - first:
+      213: -6054472089472416320
+    second: G3D Lab_128
+  - first:
+      213: -6875603928219239823
+    second: G3D Lab_129
+  - first:
+      213: -8099632917208261307
+    second: G3D Lab_130
+  - first:
+      213: -8695554748909996326
+    second: G3D Lab_131
+  - first:
+      213: -7288185223301735518
+    second: G3D Lab_132
+  - first:
+      213: -4181444674165297492
+    second: G3D Lab_133
+  - first:
+      213: -7821824244067176178
+    second: G3D Lab_134
+  - first:
+      213: -8404802235413868881
+    second: G3D Lab_135
+  - first:
+      213: -1939642626110854178
+    second: G3D Lab_136
+  - first:
+      213: -2535545757668422256
+    second: G3D Lab_137
+  - first:
+      213: -6152277003827806593
+    second: G3D Lab_138
+  - first:
+      213: -5385656212826720393
+    second: G3D Lab_139
+  - first:
+      213: -8617305519396042256
+    second: G3D Lab_140
+  - first:
+      213: 3221412038630625217
+    second: G3D Lab_141
+  - first:
+      213: 7801188850290802322
+    second: G3D Lab_142
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: G3D Lab_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 3232
+        height: 1216
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4c9ac2041c51a60800000000000000
+      internalID: 7644228423902676129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d30e914773c509744b03238dc6b836ad
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":3232.0,"y":1216.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      G3D Lab_0: 7644228423902676129
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

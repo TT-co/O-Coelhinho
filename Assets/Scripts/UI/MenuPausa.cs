@@ -2,9 +2,10 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class MenuPausa: MonoBehaviour
+public class MenuPausa : MonoBehaviour
 {
     [SerializeField] private GameObject painelPausa;
+    [SerializeField] private GameObject[] paineisBloqueadores;
     [SerializeField] private Button[] botoes;
     [SerializeField] private string nomeCenaMenu = "Menu Inicial";
 
@@ -20,6 +21,7 @@ public class MenuPausa: MonoBehaviour
 
     private bool estaPausado;
     private int idxAtual = 0;
+    private int ultimoFrameBloqueado = -10;
 
     void Start()
     {
@@ -28,18 +30,44 @@ public class MenuPausa: MonoBehaviour
         audioSource ??= GetComponent<AudioSource>();
 
         if (painelPausa != null)
+        {
             painelPausa.SetActive(false);
+
+            //garante que o Canvas do menu de pausa fica sempre por cima de outros Canvas
+            Canvas canvasPausa = painelPausa.GetComponentInParent<Canvas>();
+            if (canvasPausa != null)
+            {
+                canvasPausa.overrideSorting = true;
+                if (canvasPausa.sortingOrder < 200)
+                    canvasPausa.sortingOrder = 200;
+            }
+        }
+    }
+
+    void LateUpdate()
+    {
+        if (!estaPausado && ExistePainelAberto())
+            ultimoFrameBloqueado = Time.frameCount;
     }
 
     void Update()
     {
+        if (!estaPausado && ExistePainelAberto())
+            ultimoFrameBloqueado = Time.frameCount;
+
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             if (estaPausado)
+            {
                 Retomar();
-            else
-                Pausar();
+                return;
+            }
 
+            // Bloqueia se um painel está aberto AGORA ou se acabou de fechar neste frame / frame anterior
+            if (ExistePainelAberto() || Time.frameCount - ultimoFrameBloqueado <= 1)
+                return;
+
+            Pausar();
             return;
         }
 
@@ -60,8 +88,26 @@ public class MenuPausa: MonoBehaviour
         }
     }
 
+    private bool ExistePainelAberto()
+    {
+        if (paineisBloqueadores != null)
+        {
+            for (int i = 0; i < paineisBloqueadores.Length; i++)
+            {
+                GameObject painel = paineisBloqueadores[i];
+                if (painel != null && painel.activeInHierarchy)
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
     public void Pausar()
     {
+        if (ExistePainelAberto())
+            return;
+
         estaPausado = true;
         Time.timeScale = 0f;
         idxAtual = 0;
