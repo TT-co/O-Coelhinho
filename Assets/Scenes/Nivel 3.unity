@@ -1643,17 +1643,17 @@ MonoBehaviour:
   - {fileID: 1876727508}
   - {fileID: 1367071536}
   - {fileID: 751641824}
-  raioAceitacaoPixels: 20
-  mostrarPontosPretos: 1
-  tamanhoPontoPreto: 14
-  corPontoPendente: {r: 0, g: 0, b: 0, a: 1}
-  corPontoConcluido: {r: 0.85, g: 0.18, b: 0.22, a: 1}
-  desenharLinhaVermelha: 1
-  espessuraLinhaVermelha: 6
-  corLinhaVermelha: {r: 0.9, g: 0.15, b: 0.2, a: 1}
-  imagemGuiaMembro: {fileID: 1413160096}
-  parteEncaixadaNoPeluche: {fileID: 0}
-  barraProgresso: {fileID: 0}
+  raioAceitacao: 20
+  mostrarPontos: 1
+  tamPonto: 14
+  corPendente: {r: 0, g: 0, b: 0, a: 1}
+  corFeito: {r: 0.85, g: 0.18, b: 0.22, a: 1}
+  desenharLinha: 1
+  espLinha: 6
+  corLinha: {r: 0.9, g: 0.15, b: 0.2, a: 1}
+  imgGuia: {fileID: 0}
+  partePeluche: {fileID: 0}
+  barra: {fileID: 0}
 --- !u!1 &437669152
 GameObject:
   m_ObjectHideFlags: 0
@@ -1686,7 +1686,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -59.1, y: -344.9}
+  m_AnchoredPosition: {x: 115.7, y: -32.5}
   m_SizeDelta: {x: 3.4986, y: 3.4293}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &497852302
@@ -1816,7 +1816,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2331765927823414560, guid: f4393474be8ea4a4aafe11c06f77b441, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1840,20 +1840,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2142277ee0b272142a14cc306a962e76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MaquinaCostura
-  painelCostura: {fileID: 345357129}
-  costura: {fileID: 0}
-  membros:
-  - nomeMembro: Perna
-    spriteGuia: {fileID: 0}
-    parteNoPeluche: {fileID: 0}
+  painel: {fileID: 345357129}
+  imgPeluche: {fileID: 1413160096}
+  jogo: {fileID: 345357133}
+  partes:
+  - nome: Perna
+    guia: {fileID: 0}
+    parte: {fileID: 0}
   aoConcluir:
     m_PersistentCalls:
       m_Calls: []
-  raioInteracao: 2.2
-  offsetPromptE: {x: 0, y: 1.3, z: 0}
-  personagensPeluches:
-  - {fileID: 863534139}
-  nomesPermitidosFiltro: []
+  raio: 2.2
+  promptOffset: {x: 0, y: 1.3, z: 0}
+  filtroNomes: []
 --- !u!1 &501825203
 GameObject:
   m_ObjectHideFlags: 0
@@ -3677,7 +3676,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1809161650}
-  - {fileID: 1737419835}
   m_Father: {fileID: 2114873694}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &642552880
@@ -3749,7 +3747,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -1829851692, guid: 898483bbe4683d34da2a0885f96ff0a0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3870,25 +3868,64 @@ MonoBehaviour:
   somMover: {fileID: 0}
   somAtaque: {fileID: 8300000, guid: d0e95ccaf88ad4a4a9ca62756938fb9f, type: 3}
   somDano: {fileID: 8300000, guid: bfd955c5f26e8594497d025d2f84abd7, type: 3}
-  distanciaPatrulha: 4
-  margemChegada: 0.2
-  raioDeteccao: 15
-  raioAtaque: 7
-  margemVirarX: 0.6
-  vidaFase2: 6
-  velocidadeFase2: 4.5
-  duracaoPassosAtras: 0.45
-  velocidadePassosAtras: 2
-  duracaoEfeito: 1.5
-  folgaAposEfeito: 1.2
-  triggerEfeito: effect
-  boolSegundaFase: segundaFase
-  triggerMorte: dead
-  corBrilho: {r: 0.69182384, g: 0.20232575, b: 0.21384597, a: 1}
-  intervaloBrilho: 0.18
-  vidaVisual: {fileID: 0}
-  nomeCenaFinal: CenaFinal
-  tempoAntesCenaFinal: 1.8
+  patrolDist: 4
+  arriveTol: 0.2
+  detectRange: 15
+  attackRange: 14
+  turnMargin: 0.6
+  cdPhase1: 1.6
+  cdPhase2: 0.9
+  recoverTime: 0.45
+  stopOnTouch: 1
+  needlePhase2: 1
+  hitPoint: {fileID: 1809161650}
+  hitDistX: 0.6
+  hitRadius: 0.65
+  playerMask:
+    serializedVersion: 2
+    m_Bits: 128
+  needleDmg: 1
+  atkTrigger: attack
+  sfxSrc: {fileID: 609923599}
+  needleClip: {fileID: 8300000, guid: 53a8ad4c228913f4bb4cc0ffaed9622c, type: 3}
+  searchTime: 3
+  searchSpd: 1.6
+  hp1: 2
+  hp2: 6
+  spd2: 2.8
+  bossUi: {fileID: 0}
+  backStepFirst: 1
+  backStepTime: 0.5
+  backStepSpd: 1.8
+  deathState: Dead
+  deathTrigger: dead
+  deathSpd: 0.55
+  deathFallback: 1.2
+  waitToRev: 3
+  revTrigger: invertido
+  revState: 
+  revFallback: 1
+  waitToFx: 2
+  fxTime: 1.5
+  afterFxWait: 1
+  fxTrigger: effect
+  phase2Bool: segundaFase
+  endTrigger: dead
+  zoomCutscene: 1
+  zoomTarget: {fileID: 642552879}
+  zoomSize: 3
+  zoomSpd: 8
+  camSpd: 8
+  camOff: {x: 0, y: 0.3}
+  pushPlayerBack: 1
+  pushTime: 0.75
+  pushSpd: 4
+  walkParam: isWalking
+  idleState: 
+  flashCol: {r: 0.3490566, g: 0.0049394714, b: 0.0049394714, a: 1}
+  flashStep: 0.18
+  endScene: CenaFinal
+  endDelay: 1.5
 --- !u!114 &642552887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3904,8 +3941,10 @@ MonoBehaviour:
   alvoBoss: {fileID: 642552879}
   offsetTopo: {x: 0, y: 1.8, z: 0}
   spriteCoracao: {fileID: -3148942935011723635, guid: 21014f90ef0112142bbc203d6b25f972, type: 3}
-  corCoracaoCheio: {r: 0.95, g: 0.2, b: 0.3, a: 1}
+  corCoracaoCheio: {r: 0.454902, g: 0.34509805, b: 0.34901962, a: 1}
   corCoracaoVazio: {r: 0.25, g: 0.22, b: 0.28, a: 0.55}
+  destacarCorFase2: 0
+  corCoracaoCheioFase2: {r: 0.85, g: 0.15, b: 0.55, a: 1}
   tamanhoCoracao: 28
   espacamento: 6
   escalaCanvas: 0.015
@@ -4289,7 +4328,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -2.5, y: -314.9}
+  m_AnchoredPosition: {x: 177.5, y: -100.4}
   m_SizeDelta: {x: 3.9088, y: 3.4293}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &768707803
@@ -5011,6 +5050,7 @@ MonoBehaviour:
   audioSource: {fileID: 609923599}
   somMover: {fileID: 0}
   somSaltar: {fileID: 8300000, guid: 2ec11cbd014c3a04fbcd92546f82e219, type: 3}
+  forcaEmpurrao: 7
 --- !u!114 &863534152
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5547,7 +5587,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -140.5, y: 188.6}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &1059836578
@@ -5777,7 +5817,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -69.7, y: -302.1}
+  m_AnchoredPosition: {x: 175.6, y: -8.8}
   m_SizeDelta: {x: 3.4986, y: 3.4293}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1076470290
@@ -6808,7 +6848,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -21.1, y: -348.8}
+  m_AnchoredPosition: {x: 118.2, y: -80.5}
   m_SizeDelta: {x: 3.9088, y: 3.4293}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1369007677
@@ -8235,37 +8275,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1735992922}
   m_CullTransparentMesh: 1
---- !u!1 &1737419834
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1737419835}
-  m_Layer: 9
-  m_Name: vida
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1737419835
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1737419834}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.67, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 642552879}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1756012083
 GameObject:
   m_ObjectHideFlags: 0
@@ -8820,7 +8829,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -38.1, y: -312}
+  m_AnchoredPosition: {x: 178.9, y: -52.6}
   m_SizeDelta: {x: 3.4986, y: 3.4293}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1904453394
@@ -9009,7 +9018,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -99.5, y: -318.1}
+  m_AnchoredPosition: {x: 114.3, y: 12.4}
   m_SizeDelta: {x: 3.6353, y: 3.566}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1960552147

@@ -1,0 +1,320 @@
+fileFormatVersion: 2
+guid: ab26b5b51da3eec4ba3368fe7d70c10c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 673977230080922428
+    second: Mestrado P_B reverse_0
+  - first:
+      213: -7082569333161444083
+    second: Mestrado P_B reverse_1
+  - first:
+      213: -1575611987398547812
+    second: Mestrado P_B reverse_2
+  - first:
+      213: 1611228886490658634
+    second: Mestrado P_B reverse_3
+  - first:
+      213: 2709447571898733994
+    second: Mestrado P_B reverse_4
+  - first:
+      213: 838718563209757208
+    second: Mestrado P_B reverse_5
+  - first:
+      213: -1033006916986213659
+    second: Mestrado P_B reverse_6
+  - first:
+      213: -5783345540446194435
+    second: Mestrado P_B reverse_7
+  - first:
+      213: -9189806755985451152
+    second: Mestrado P_B reverse_8
+  - first:
+      213: 1103496717619005145
+    second: Mestrado P_B reverse_9
+  - first:
+      213: -4753880200213336871
+    second: Mestrado P_B reverse_10
+  - first:
+      213: 5589015593269870784
+    second: Mestrado P_B reverse_11
+  - first:
+      213: -3324770440252294270
+    second: Mestrado P_B reverse_12
+  - first:
+      213: -7805741696566114326
+    second: Mestrado P_B reverse_13
+  - first:
+      213: 8445313650630399544
+    second: Mestrado P_B reverse_14
+  - first:
+      213: 5799048217685595583
+    second: Mestrado P_B reverse_15
+  - first:
+      213: -8022621609902703484
+    second: Mestrado P_B reverse_16
+  - first:
+      213: 586631122158696790
+    second: Mestrado P_B reverse_17
+  - first:
+      213: 5393727925537349643
+    second: Mestrado P_B reverse_18
+  - first:
+      213: -8068820878994647730
+    second: Mestrado P_B reverse_19
+  - first:
+      213: -5037133676538678440
+    second: Mestrado P_B reverse_20
+  - first:
+      213: -5670856460517001155
+    second: Mestrado P_B reverse_21
+  - first:
+      213: 6249372583412169900
+    second: Mestrado P_B reverse_22
+  - first:
+      213: 9093653859988783445
+    second: Mestrado P_B reverse_23
+  - first:
+      213: -8083018689602195960
+    second: Mestrado P_B reverse_24
+  - first:
+      213: 7843434504499394197
+    second: Mestrado P_B reverse_25
+  - first:
+      213: -655479009965467613
+    second: Mestrado P_B reverse_26
+  - first:
+      213: -8956466370045508336
+    second: Mestrado P_B reverse_27
+  - first:
+      213: -2787764973647130359
+    second: Mestrado P_B reverse_28
+  - first:
+      213: 5574562606706033798
+    second: Mestrado P_B reverse_29
+  - first:
+      213: -6760462055802443816
+    second: Mestrado P_B reverse_30
+  - first:
+      213: 2048569203956018657
+    second: Mestrado P_B reverse_31
+  - first:
+      213: -916559729711860528
+    second: Mestrado P_B reverse_32
+  - first:
+      213: -5961748930198190637
+    second: Mestrado P_B reverse_33
+  - first:
+      213: -7953939102430164171
+    second: Mestrado P_B reverse_34
+  - first:
+      213: 4514074741515384972
+    second: Mestrado P_B reverse_35
+  - first:
+      213: -900493181402375793
+    second: Mestrado P_B reverse_36
+  - first:
+      213: -4084254571522788088
+    second: Mestrado P_B reverse_37
+  - first:
+      213: -165974506279796916
+    second: Mestrado P_B reverse_38
+  - first:
+      213: -5501243476626167889
+    second: Mestrado P_B reverse_39
+  - first:
+      213: -7233625287311007908
+    second: Mestrado P_B reverse_40
+  - first:
+      213: 2022159274095975838
+    second: Mestrado P_B reverse_41
+  - first:
+      213: -7540695723734712698
+    second: Mestrado P_B reverse_42
+  - first:
+      213: 6491609201102118711
+    second: Mestrado P_B reverse_43
+  - first:
+      213: -1380852202015927431
+    second: Mestrado P_B reverse_44
+  - first:
+      213: 4738735224126699480
+    second: Mestrado P_B reverse_45
+  - first:
+      213: -4231161160599251877
+    second: Mestrado P_B reverse_46
+  - first:
+      213: 6424015697414924518
+    second: Mestrado P_B reverse_47
+  - first:
+      213: 2792163180000360935
+    second: Mestrado P_B reverse_48
+  - first:
+      213: -3535445643592091898
+    second: Mestrado P_B reverse_49
+  - first:
+      213: -8124456859181575997
+    second: Mestrado P_B reverse_50
+  - first:
+      213: 6013369455049741306
+    second: Mestrado P_B reverse_51
+  - first:
+      213: -9221098288572107726
+    second: Mestrado P_B reverse_52
+  - first:
+      213: -3523668786338307060
+    second: Mestrado P_B reverse_53
+  - first:
+      213: -4013132540053532549
+    second: Mestrado P_B reverse_54
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Mestrado P_B reverse_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 4686
+        height: 1770
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c33dca948b27a5900800000000000000
+      internalID: 673977230080922428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 34fa9eb600f25644caeae0e1917b38e8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":4686.0,"y":1770.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Mestrado P_B reverse_0: 673977230080922428
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

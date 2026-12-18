@@ -9,6 +9,8 @@ public class VidaBossUI : MonoBehaviour
     [SerializeField] private Sprite spriteCoracao;
     [SerializeField] private Color corCoracaoCheio = new Color(0.95f, 0.2f, 0.3f, 1f);
     [SerializeField] private Color corCoracaoVazio = new Color(0.25f, 0.22f, 0.28f, 0.55f);
+    [SerializeField] private bool destacarCorFase2 = false;
+    [SerializeField] private Color corCoracaoCheioFase2 = new Color(0.85f, 0.15f, 0.55f, 1f);
     [SerializeField] private float tamanhoCoracao = 28f;
     [SerializeField] private float espacamento = 6f;
     [SerializeField] private float escalaCanvas = 0.015f;
@@ -18,6 +20,7 @@ public class VidaBossUI : MonoBehaviour
     private RectTransform raizVisual;
     private Sprite spriteGerado;
     private int vidaMaxima;
+    private int faseAtual = 1;
 
     void Awake()
     {
@@ -42,9 +45,25 @@ public class VidaBossUI : MonoBehaviour
 
     public void Inicializar(int vidaInicial)
     {
+        faseAtual = 1;
         vidaMaxima = Mathf.Max(1, vidaInicial);
         RecriarCoracoes(vidaMaxima);
         AtualizarVida(vidaMaxima);
+    }
+
+    // Chamado pelo BossEnemy para mostrar apenas os corações da fase atual
+    public void ConfigurarFase(int fase, int vidaNaFase, int maxNaFase)
+    {
+        faseAtual = Mathf.Max(1, fase);
+        int novoMax = Mathf.Max(1, maxNaFase);
+
+        if (vidaMaxima != novoMax || coracoes.Count != novoMax)
+        {
+            vidaMaxima = novoMax;
+            RecriarCoracoes(vidaMaxima);
+        }
+
+        AtualizarVida(vidaNaFase);
     }
 
     public void AtualizarVida(int vidaAtual)
@@ -68,13 +87,15 @@ public class VidaBossUI : MonoBehaviour
             raizVisual.gameObject.SetActive(true);
         }
 
+        Color corCheiaAtual = (destacarCorFase2 && faseAtual >= 2) ? corCoracaoCheioFase2 : corCoracaoCheio;
+
         for (int i = 0; i < coracoes.Count; i++)
         {
             Image img = coracoes[i];
             if (img == null)
                 continue;
 
-            img.color = i < vidaClamped ? corCoracaoCheio : corCoracaoVazio;
+            img.color = i < vidaClamped ? corCheiaAtual : corCoracaoVazio;
         }
     }
 
@@ -144,7 +165,6 @@ public class VidaBossUI : MonoBehaviour
         {
             for (int x = 0; x < tamanho; x++)
             {
-                // Fórmula implícita simples de coração centrada em [0..16]
                 float nx = (x - 7.5f) / 6.5f;
                 float ny = (y - 6.5f) / 6.5f;
                 float a = nx * nx + ny * ny - 1f;

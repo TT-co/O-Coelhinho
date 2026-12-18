@@ -140,8 +140,6 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
             return;
         }
 
-        Debug.Log(coracoesAtuais);
-        //PelucheMorreu();
         StartCoroutine(MorrerRoutine());
     }
 
@@ -252,5 +250,44 @@ public class PlayerHealth : MonoBehaviour, IDanificavel
         GuardarJogo.GuardarCheckpoint(pos, idxAtivo, coracoesAtuais, inventario);
 
         InteracaoUI.Instance.MostrarDica("Progresso guardado", 2f);
+    }
+    
+    public Peluche[] ObterPeluchesMortos()
+    {
+        Peluche[] lista = equipa != null && equipa.Length > 0 ? equipa : SessaoJogo.equipa;
+        int ativo = equipa != null && equipa.Length > 0 ? idxAtivo : SessaoJogo.idxAtivo;
+
+        if (lista == null || lista.Length == 0 || ativo <= 0)
+            return System.Array.Empty<Peluche>();
+
+        int qtd = Mathf.Min(ativo, lista.Length);
+        Peluche[] mortos = new Peluche[qtd];
+        for (int i = 0; i < qtd; i++)
+            mortos[i] = lista[i];
+
+        return mortos;
+    }
+
+    public bool RecuperarPeluche(Peluche alvo)
+    {
+        if (alvo == null || equipa == null || equipa.Length == 0 || idxAtivo <= 0)
+            return false;
+
+        int posAlvo = System.Array.IndexOf(equipa, alvo);
+        if (posAlvo < 0 || posAlvo >= idxAtivo)
+            return false;
+
+        // Traz o peluche recuperado para o lugar do peluche ativo atual e recua idxAtivo
+        Peluche temp = equipa[posAlvo];
+        for (int i = posAlvo; i < idxAtivo - 1; i++)
+            equipa[i] = equipa[i + 1];
+
+        equipa[idxAtivo - 1] = temp;
+        idxAtivo = Mathf.Max(0, idxAtivo - 1);
+        coracoesAtuais = maxCoracoes;
+
+        AplicarEstado();
+        GuardarNaSessao();
+        return true;
     }
 }

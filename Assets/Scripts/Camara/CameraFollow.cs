@@ -178,4 +178,38 @@ public class CameraFollow : MonoBehaviour, IResetavel
     {
         SaltarParaAlvo();
     }
+
+
+    // ***************************************************
+        private Transform focoTemporario;
+    private Vector2 offsetFocoTemporario;
+    private float tamanhoOriginal;
+    private float tamanhoAlvo;
+    private bool emZoomTemporario;
+    private float velocidadeZoomTemporario = 6f;
+
+    public void FocarTemporariamente(Transform novoAlvo, float novoOrthographicSize, Vector2 offset, float velocidadeZoom = 6f)
+    {
+        if (novoAlvo == null || cam == null || !cam.orthographic)
+            return;
+
+        if (!emZoomTemporario)
+            tamanhoOriginal = cam.orthographicSize;
+
+        focoTemporario = novoAlvo;
+        offsetFocoTemporario = offset;
+        tamanhoAlvo = novoOrthographicSize;
+        velocidadeZoomTemporario = velocidadeZoom;
+        emZoomTemporario = true;
+    }
+
+    public void LibertarFocoTemporario(float velocidadeZoom = 6f)
+    {
+        if (!emZoomTemporario)
+            return;
+
+        emZoomTemporario = false;
+        focoTemporario = null;
+        velocidadeZoomTemporario = velocidadeZoom;
+    }
 }

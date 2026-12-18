@@ -5,75 +5,77 @@ using UnityEngine.UI;
 
 public class MinijogoCostura : MonoBehaviour
 {
-    [Header("Guia do Traço em UI")]
-    [Tooltip("Lista ordenada de pontos (RectTransforms) ao longo do desenho que o rato tem de seguir.")]
+    [Header("Guia do Traco")]
     [SerializeField] private List<RectTransform> pontosGuia = new List<RectTransform>();
-    [SerializeField] private float raioAceitacaoPixels = 55f;
+    [SerializeField] private float raioAceitacao = 55f;
 
-    [Header("Visual Automático (Pontos Pretos + Linha Vermelha)")]
-    [SerializeField] private bool mostrarPontosPretos = true;
-    [SerializeField] private float tamanhoPontoPreto = 14f;
-    [SerializeField] private Color corPontoPendente = Color.black;
-    [SerializeField] private Color corPontoConcluido = new Color(0.85f, 0.18f, 0.22f, 1f);
+    [Header("Pontos e Linha")]
+    [SerializeField] private bool mostrarPontos = true;
+    [SerializeField] private float tamPonto = 14f;
+    [SerializeField] private Color corPendente = Color.black;
+    [SerializeField] private Color corFeito = new Color(0.85f, 0.18f, 0.22f, 1f);
 
-    [SerializeField] private bool desenharLinhaVermelha = true;
-    [SerializeField] private float espessuraLinhaVermelha = 6f;
-    [SerializeField] private Color corLinhaVermelha = new Color(0.9f, 0.15f, 0.2f, 1f);
+    [SerializeField] private bool desenharLinha = true;
+    [SerializeField] private float espLinha = 6f;
+    [SerializeField] private Color corLinha = new Color(0.9f, 0.15f, 0.2f, 1f);
 
-    [Header("Feedback Visual (Opcional)")]
-    [SerializeField] private Image imagemGuiaMembro;
-    [SerializeField] private GameObject parteEncaixadaNoPeluche;
-    [SerializeField] private Slider barraProgresso;
+    [Header("Feedback")]
+    [SerializeField] private Image imgGuia;
+    [SerializeField] private GameObject partePeluche;
+    [SerializeField] private Slider barra;
 
     public event Action AoCompletarMembro;
+    public event Action AoCancelar;
 
-    private int indiceAtual;
-    private Camera camaraUI;
+    private readonly List<Image> marcadores = new List<Image>();
+    private readonly List<RectTransform> segmentos = new List<RectTransform>();
+    private RectTransform segRato;
+    private RectTransform area;
     private Canvas canvasPai;
-    private RectTransform areaDesenho;
-
-    private readonly List<Image> marcadoresPontos = new List<Image>();
-    private readonly List<RectTransform> segmentosLinha = new List<RectTransform>();
-    private RectTransform segmentoRato;
+    private Camera camUi;
+    private int idx;
 
     void Awake()
     {
         canvasPai = GetComponentInParent<Canvas>();
         if (canvasPai != null && canvasPai.renderMode != RenderMode.ScreenSpaceOverlay)
-            camaraUI = canvasPai.worldCamera;
+            camUi = canvasPai.worldCamera;
 
-        PrepararAreaVisual();
+        PrepararArea();
     }
 
     void OnEnable()
     {
-        PrepararAreaVisual();
+        PrepararArea();
         ReiniciarTraco();
     }
 
     void OnDisable()
     {
-        LimparVisualTraco();
+        LimparVisual();
     }
 
     public void ConfigurarMembro(Sprite spriteGuia, GameObject objetoPeluche)
     {
-        if (imagemGuiaMembro != null && spriteGuia != null)
-            imagemGuiaMembro.sprite = spriteGuia;
+        if (imgGuia != null)
+        {
+            if (spriteGuia != null) imgGuia.sprite = spriteGuia;
+            imgGuia.gameObject.SetActive(spriteGuia != null);
+        }
 
-        parteEncaixadaNoPeluche = objetoPeluche;
-        if (parteEncaixadaNoPeluche != null)
-            parteEncaixadaNoPeluche.SetActive(false);
+        partePeluche = objetoPeluche;
+        if (partePeluche != null)
+            partePeluche.SetActive(false);
 
         ReiniciarTraco();
     }
 
     public void ReiniciarTraco()
     {
-        indiceAtual = 0;
+        idx = 0;
         AtualizarBarra();
-        ConstruirMarcadoresPontos();
-        AtualizarLinhaVermelha(mostrarRato: false, Vector2.zero);
+        CriarMarcadores();
+        AtualizarLinha(false, Vector2.zero);
     }
 
     void Update()
@@ -81,12 +83,11 @@ public class MinijogoCostura : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Escape))
         {
             gameObject.SetActive(false);
+            AoCancelar?.Invoke();
+            return;
         }
 
-        if (!enabled || !gameObject.activeInHierarchy || pontosGuia == null || pontosGuia.Count == 0)
-            return;
-
-        if (indiceAtual >= pontosGuia.Count)
+        if (!enabled || !gameObject.activeInHierarchy || pontosGuia == null || pontosGuia.Count == 0 || idx >= pontosGuia.Count)
             return;
 
         bool aArrastar = Input.GetMouseButton(0);
@@ -94,22 +95,21 @@ public class MinijogoCostura : MonoBehaviour
 
         if (aArrastar)
         {
-            RectTransform alvoAtual = pontosGuia[indiceAtual];
-            if (alvoAtual != null)
+            RectTransform alvo = pontosGuia[idx];
+            if (alvo != null)
             {
-                Vector2 posPontoScreen = RectTransformUtility.WorldToScreenPoint(camaraUI, alvoAtual.position);
-
-                if (Vector2.Distance(posRato, posPontoScreen) <= raioAceitacaoPixels)
+                Vector2 posPonto = RectTransformUtility.WorldToScreenPoint(camUi, alvo.position);
+                if (Vector2.Distance(posRato, posPonto) <= raioAceitacao)
                 {
-                    if (indiceAtual < marcadoresPontos.Count && marcadoresPontos[indiceAtual] != null)
-                        marcadoresPontos[indiceAtual].color = corPontoConcluido;
+                    if (idx < marcadores.Count && marcadores[idx] != null)
+                        marcadores[idx].color = corFeito;
 
-                    indiceAtual++;
+                    idx++;
                     AtualizarBarra();
 
-                    if (indiceAtual >= pontosGuia.Count)
+                    if (idx >= pontosGuia.Count)
                     {
-                        AtualizarLinhaVermelha(mostrarRato: false, Vector2.zero);
+                        AtualizarLinha(false, Vector2.zero);
                         ConcluirMembro();
                         return;
                     }
@@ -117,84 +117,80 @@ public class MinijogoCostura : MonoBehaviour
             }
         }
 
-        AtualizarLinhaVermelha(aArrastar && indiceAtual > 0, posRato);
+        AtualizarLinha(aArrastar && idx > 0, posRato);
     }
 
-    private void PrepararAreaVisual()
+    private void PrepararArea()
     {
-        if (areaDesenho != null)
+        if (area != null)
             return;
 
         GameObject go = new GameObject("OverlayTracoCostura", typeof(RectTransform));
         go.transform.SetParent(transform, false);
-        areaDesenho = go.GetComponent<RectTransform>();
-        areaDesenho.anchorMin = Vector2.zero;
-        areaDesenho.anchorMax = Vector2.one;
-        areaDesenho.offsetMin = Vector2.zero;
-        areaDesenho.offsetMax = Vector2.zero;
-        areaDesenho.SetAsLastSibling();
+        area = go.GetComponent<RectTransform>();
+        area.anchorMin = Vector2.zero;
+        area.anchorMax = Vector2.one;
+        area.offsetMin = Vector2.zero;
+        area.offsetMax = Vector2.zero;
+        area.SetAsLastSibling();
 
-        if (desenharLinhaVermelha)
+        if (desenharLinha)
         {
-            GameObject segRatoGO = new GameObject("LinhaVermelhaRato", typeof(RectTransform), typeof(Image));
-            segRatoGO.transform.SetParent(areaDesenho, false);
-            segmentoRato = segRatoGO.GetComponent<RectTransform>();
-            segmentoRato.pivot = new Vector2(0f, 0.5f);
-            Image img = segRatoGO.GetComponent<Image>();
-            img.color = corLinhaVermelha;
+            GameObject ratoGo = new GameObject("LinhaVermelhaRato", typeof(RectTransform), typeof(Image));
+            ratoGo.transform.SetParent(area, false);
+            segRato = ratoGo.GetComponent<RectTransform>();
+            segRato.pivot = new Vector2(0f, 0.5f);
+
+            Image img = ratoGo.GetComponent<Image>();
+            img.color = corLinha;
             img.raycastTarget = false;
-            segRatoGO.SetActive(false);
+            ratoGo.SetActive(false);
         }
     }
 
-    private void ConstruirMarcadoresPontos()
+    private void CriarMarcadores()
     {
-        LimparMarcadoresPontos();
-
-        if (!mostrarPontosPretos || areaDesenho == null || pontosGuia == null)
+        LimparMarcadores();
+        if (!mostrarPontos || area == null || pontosGuia == null)
             return;
 
         for (int i = 0; i < pontosGuia.Count; i++)
         {
             RectTransform pt = pontosGuia[i];
-            if (pt == null)
-                continue;
+            if (pt == null) continue;
 
-            GameObject go = new GameObject($"PontoGuiaVisual_{i + 1}", typeof(RectTransform), typeof(Image));
-            go.transform.SetParent(areaDesenho, false);
+            GameObject go = new GameObject($"PontoGuia_{i + 1}", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(area, false);
 
             RectTransform rt = go.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(tamanhoPontoPreto, tamanhoPontoPreto);
+            rt.sizeDelta = new Vector2(tamPonto, tamPonto);
 
-            Vector2 screenPos = RectTransformUtility.WorldToScreenPoint(camaraUI, pt.position);
-            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(areaDesenho, screenPos, camaraUI, out Vector2 localPos))
+            Vector2 screenPos = RectTransformUtility.WorldToScreenPoint(camUi, pt.position);
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(area, screenPos, camUi, out Vector2 localPos))
                 rt.anchoredPosition = localPos;
 
             Image img = go.GetComponent<Image>();
-            img.color = corPontoPendente;
+            img.color = corPendente;
             img.raycastTarget = false;
-
-            marcadoresPontos.Add(img);
+            marcadores.Add(img);
         }
     }
 
-    private void AtualizarLinhaVermelha(bool mostrarRato, Vector2 posRatoScreen)
+    private void AtualizarLinha(bool mostrarRato, Vector2 posRatoScreen)
     {
-        if (!desenharLinhaVermelha || areaDesenho == null || pontosGuia == null)
+        if (!desenharLinha || area == null || pontosGuia == null)
             return;
 
-        int numSegmentosConcluidos = Mathf.Max(0, indiceAtual - 1);
-        GarantirQuantidadeSegmentos(numSegmentosConcluidos);
+        int feitos = Mathf.Max(0, idx - 1);
+        GarantirSegmentos(feitos);
 
-        for (int i = 0; i < segmentosLinha.Count; i++)
+        for (int i = 0; i < segmentos.Count; i++)
         {
-            RectTransform seg = segmentosLinha[i];
-            if (i < numSegmentosConcluidos && pontosGuia[i] != null && pontosGuia[i + 1] != null)
+            RectTransform seg = segmentos[i];
+            if (i < feitos && pontosGuia[i] != null && pontosGuia[i + 1] != null)
             {
                 seg.gameObject.SetActive(true);
-                Vector2 pA = ObterLocalNoOverlay(pontosGuia[i].position);
-                Vector2 pB = ObterLocalNoOverlay(pontosGuia[i + 1].position);
-                PosicionarSegmento(seg, pA, pB, espessuraLinhaVermelha);
+                PosicionarSegmento(seg, ParaLocal(pontosGuia[i].position), ParaLocal(pontosGuia[i + 1].position), espLinha);
             }
             else
             {
@@ -202,97 +198,92 @@ public class MinijogoCostura : MonoBehaviour
             }
         }
 
-        if (segmentoRato != null)
+        if (segRato != null)
         {
-            if (mostrarRato && indiceAtual > 0 && indiceAtual < pontosGuia.Count && pontosGuia[indiceAtual - 1] != null)
+            if (mostrarRato && idx > 0 && idx < pontosGuia.Count && pontosGuia[idx - 1] != null)
             {
-                segmentoRato.gameObject.SetActive(true);
-                Vector2 ultimoPonto = ObterLocalNoOverlay(pontosGuia[indiceAtual - 1].position);
-                RectTransformUtility.ScreenPointToLocalPointInRectangle(areaDesenho, posRatoScreen, camaraUI, out Vector2 ratoLocal);
-                PosicionarSegmento(segmentoRato, ultimoPonto, ratoLocal, espessuraLinhaVermelha);
+                segRato.gameObject.SetActive(true);
+                Vector2 pA = ParaLocal(pontosGuia[idx - 1].position);
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(area, posRatoScreen, camUi, out Vector2 pB);
+                PosicionarSegmento(segRato, pA, pB, espLinha);
             }
             else
             {
-                segmentoRato.gameObject.SetActive(false);
+                segRato.gameObject.SetActive(false);
             }
         }
     }
 
-    private void GarantirQuantidadeSegmentos(int necessarios)
+    private void GarantirSegmentos(int qtd)
     {
-        while (segmentosLinha.Count < necessarios)
+        while (segmentos.Count < qtd)
         {
-            GameObject go = new GameObject($"LinhaVermelha_{segmentosLinha.Count + 1}", typeof(RectTransform), typeof(Image));
-            go.transform.SetParent(areaDesenho, false);
-            go.transform.SetAsFirstSibling(); // fica atrás dos pontos pretos
+            GameObject go = new GameObject($"Linha_{segmentos.Count + 1}", typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(area, false);
+            go.transform.SetAsFirstSibling();
 
             RectTransform rt = go.GetComponent<RectTransform>();
             rt.pivot = new Vector2(0f, 0.5f);
 
             Image img = go.GetComponent<Image>();
-            img.color = corLinhaVermelha;
+            img.color = corLinha;
             img.raycastTarget = false;
-
-            segmentosLinha.Add(rt);
+            segmentos.Add(rt);
         }
     }
 
-    private Vector2 ObterLocalNoOverlay(Vector3 worldPos)
+    private Vector2 ParaLocal(Vector3 worldPos)
     {
-        Vector2 screenPos = RectTransformUtility.WorldToScreenPoint(camaraUI, worldPos);
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(areaDesenho, screenPos, camaraUI, out Vector2 local);
+        Vector2 screenPos = RectTransformUtility.WorldToScreenPoint(camUi, worldPos);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(area, screenPos, camUi, out Vector2 local);
         return local;
     }
 
-    private static void PosicionarSegmento(RectTransform seg, Vector2 pontoA, Vector2 pontoB, float espessura)
+    private static void PosicionarSegmento(RectTransform seg, Vector2 a, Vector2 b, float esp)
     {
-        Vector2 diff = pontoB - pontoA;
-        float distancia = diff.magnitude;
-        float angulo = Mathf.Atan2(diff.y, diff.x) * Mathf.Rad2Deg;
-
-        seg.anchoredPosition = pontoA;
-        seg.sizeDelta = new Vector2(distancia, espessura);
-        seg.localRotation = Quaternion.Euler(0f, 0f, angulo);
+        Vector2 diff = b - a;
+        seg.anchoredPosition = a;
+        seg.sizeDelta = new Vector2(diff.magnitude, esp);
+        seg.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(diff.y, diff.x) * Mathf.Rad2Deg);
     }
 
-    private void LimparMarcadoresPontos()
+    private void LimparMarcadores()
     {
-        for (int i = 0; i < marcadoresPontos.Count; i++)
+        for (int i = 0; i < marcadores.Count; i++)
         {
-            if (marcadoresPontos[i] != null)
-                Destroy(marcadoresPontos[i].gameObject);
+            if (marcadores[i] != null)
+                Destroy(marcadores[i].gameObject);
         }
-        marcadoresPontos.Clear();
+        marcadores.Clear();
     }
 
-    private void LimparVisualTraco()
+    private void LimparVisual()
     {
-        LimparMarcadoresPontos();
-
-        for (int i = 0; i < segmentosLinha.Count; i++)
+        LimparMarcadores();
+        for (int i = 0; i < segmentos.Count; i++)
         {
-            if (segmentosLinha[i] != null)
-                Destroy(segmentosLinha[i].gameObject);
+            if (segmentos[i] != null)
+                Destroy(segmentos[i].gameObject);
         }
-        segmentosLinha.Clear();
+        segmentos.Clear();
 
-        if (segmentoRato != null)
-            segmentoRato.gameObject.SetActive(false);
+        if (segRato != null)
+            segRato.gameObject.SetActive(false);
     }
 
     private void AtualizarBarra()
     {
-        if (barraProgresso == null || pontosGuia == null || pontosGuia.Count == 0)
+        if (barra == null || pontosGuia == null || pontosGuia.Count == 0)
             return;
 
-        barraProgresso.maxValue = pontosGuia.Count;
-        barraProgresso.value = indiceAtual;
+        barra.maxValue = pontosGuia.Count;
+        barra.value = idx;
     }
 
     private void ConcluirMembro()
     {
-        if (parteEncaixadaNoPeluche != null)
-            parteEncaixadaNoPeluche.SetActive(true);
+        if (partePeluche != null)
+            partePeluche.SetActive(true);
 
         AoCompletarMembro?.Invoke();
     }
